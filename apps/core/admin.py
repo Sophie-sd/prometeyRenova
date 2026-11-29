@@ -158,7 +158,8 @@ class FormSubmissionAdmin(UnfoldModelAdmin):
         'set_high_priority',
         'set_normal_priority',
         'set_low_priority',
-        'export_as_csv'
+        'export_as_csv',
+        'send_to_keycrm',
     ]
     
     # ===== СТИЛІ =====
@@ -370,6 +371,109 @@ class FormSubmissionAdmin(UnfoldModelAdmin):
         self.message_user(request, f'✓ Експортовано {queryset.count()} заявок у CSV.')
         return response
     export_as_csv.short_description = "📊 Експортувати у CSV"
+
+    def send_to_keycrm(self, request, queryset):
+        """Надіслати вибрані заявки в KeyCRM. Уже з карткою — пропуск."""
+        import logging
+        import re
+        from django.conf import settings
+        from .keycrm_service import KeyCRMService, sync_submission_to_keycrm
+
+        def error_for_admin(error):
+            text = ' '.join(str(error or 'невідома помилка').split())
+            if text == 'API key not configured':
+                return 'немає API-ключа'
+            secret = getattr(settings, 'KEYCRM_API_KEY', '') or ''
+            if isinstance(secret, str) and len(secret) >= 8 and secret in text:
+                text = text.replace(secret, '***')
+            text = re.sub(r'(?i)\bBearer\s+\S+', 'Bearer ***', text)
+            match = re.match(r'KeyCRM API error (\d+):\s*(.*)', text)
+            if match:
+                status, body = match.group(1), match.group(2).strip()
+                if len(body) > 100:
+                    body = body[:100].rstrip() + '...'
+                return f'HTTP {status}: {body}' if body else f'HTTP {status}'
+            if len(text) > 140:
+                text = text[:140].rstrip() + '...'
+            return text
+
+        if not KeyCRMService().is_configured:
+            self.message_user(
+                request,
+                'KeyCRM не налаштовано: немає API-ключа. Нічого не надіслано.',
+                messages.ERROR,
+            )
+            return
+
+        sent = []
+        skipped = 0
+        failed = []
+        log = logging.getLogger(__name__)
+
+        for pk in list(queryset.values_list('pk', flat=True)):
+            try:
+                fresh = FormSubmission.objects.get(pk=pk)
+            except FormSubmission.DoesNotExist:
+                failed.append((pk, 'заявку не знайдено'))
+                continue
+
+            if fresh.keycrm_card_id or fresh.keycrm_synced:
+                skipped += 1
+                continue
+
+            try:
+                success, card_id, error = sync_submission_to_keycrm(fresh)
+            except Exception as exc:
+                safe = error_for_admin(f'{type(exc).__name__}: {exc}')
+                log.error(
+                    'KeyCRM admin sync failed for submission %s: %s',
+                    fresh.pk,
+                    safe,
+                )
+                failed.append((fresh.pk, 'неочікувана помилка'))
+                continue
+
+            if success and card_id:
+                sent.append((fresh.pk, card_id))
+            else:
+                failed.append((fresh.pk, error_for_admin(error or 'немає id картки')))
+
+        shown_sent = sent[:20]
+        sent_details = ', '.join(f'#{sid} → {cid}' for sid, cid in shown_sent)
+        if len(sent) > len(shown_sent):
+            sent_details = f'{sent_details}, ще {len(sent) - len(shown_sent)}'
+        sent_part = f'Надіслано: {len(sent)}'
+        if sent_details:
+            sent_part = f'{sent_part} ({sent_details})'
+
+        parts = [
+            sent_part,
+            f'Пропущено (вже в KeyCRM): {skipped}',
+        ]
+        if failed:
+            shown_failed = failed[:20]
+            fail_details = '; '.join(f'#{sid}: {err}' for sid, err in shown_failed)
+            if len(failed) > len(shown_failed):
+                fail_details = f'{fail_details}; ще {len(failed) - len(shown_failed)}'
+            parts.append(f'Не надіслано: {len(failed)}. {fail_details}')
+            level = messages.ERROR
+            prefix = ''
+        else:
+            parts.append('Не надіслано: 0')
+            if sent:
+                level = messages.SUCCESS
+                prefix = '✓ '
+            elif skipped:
+                level = messages.WARNING
+                prefix = ''
+            else:
+                level = messages.INFO
+                prefix = ''
+
+        self.message_user(request, prefix + '. '.join(parts) + '.', level)
+
+    send_to_keycrm.short_description = "Надіслати в KeyCRM"
+    send_to_keycrm.allowed_permissions = ('change',)
     
     # ===== CHANGELIST VIEW З СТАТИСТИКОЮ =====
     
