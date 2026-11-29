@@ -286,10 +286,11 @@ def sync_submission_to_keycrm(submission):
     """
     Хелпер: синхронізує FormSubmission з KeyCRM.
     Оновлює keycrm_card_id та keycrm_synced на submission.
+    Повертає (success, card_id, error).
     """
     service = KeyCRMService()
     if not service.is_configured:
-        return
+        return (False, None, "API key not configured")
 
     success, card_id, error = service.create_pipeline_card(submission)
 
@@ -298,5 +299,8 @@ def sync_submission_to_keycrm(submission):
         submission.keycrm_synced = True
         submission.save(update_fields=['keycrm_card_id', 'keycrm_synced'])
         logger.info(f"Submission {submission.id} synced to KeyCRM card {card_id}")
-    elif error:
+        return (True, card_id, None)
+
+    if error:
         logger.error(f"Failed to sync submission {submission.id} to KeyCRM: {error}")
+    return (False, None, error)
