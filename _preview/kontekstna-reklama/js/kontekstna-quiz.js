@@ -2,8 +2,6 @@
 (function () {
     'use strict';
 
-    document.documentElement.classList.add('pl-kr-js');
-
     function boot() {
         initReviews();
         initQuiz();
@@ -54,31 +52,25 @@
     }
 
     function initQuiz() {
-        var root = document.querySelector('[data-kr-quiz]');
         var form = document.getElementById('kr-quiz-form');
-        if (!root || !form) return;
+        if (!form) return;
 
         var steps = Array.prototype.slice.call(form.querySelectorAll('.pl-kr-quiz__step'));
         var bar = form.querySelector('[data-kr-bar]');
         var stepNum = form.querySelector('[data-kr-step]');
         var stepLabel = form.querySelector('[data-kr-step-label]');
-        var lastLabel = form.querySelector('[data-kr-last-label]');
         var nav = form.querySelector('[data-kr-nav]');
         var nextBtn = form.querySelector('[data-kr-next]');
         var skipBtn = form.querySelector('[data-kr-skip]');
         var note = form.querySelector('[data-kr-site-note]');
         var phone = document.getElementById('kr-quiz-phone');
         var phoneError = form.querySelector('[data-kr-phone-error]');
-        var progress = form.querySelector('[data-kr-progress]');
-        var card = root.querySelector('[data-kr-quiz-card]');
-        var closeBtn = root.querySelector('[data-kr-quiz-close]');
-        var scrim = root.querySelector('[data-kr-quiz-scrim]');
         var current = 0;
-        var lastFocus = null;
+        var PHONE_INVALID = 'Введіть коректний номер телефону';
+        var PHONE_FOREIGN = 'Приймаємо лише українські номери +380';
 
         function isQuestion(step) {
-            var kind = step.getAttribute('data-step');
-            return kind !== 'contact' && kind !== 'thanks';
+            return step.getAttribute('data-step') !== 'contact';
         }
 
         function answered(step) {
@@ -92,19 +84,14 @@
             });
 
             var step = steps[index];
-            var kind = step.getAttribute('data-step');
             var question = isQuestion(step);
 
-            if (bar) {
-                bar.setAttribute('data-progress', question ? String(index + 1) : 'done');
-            }
+            if (bar) bar.setAttribute('data-progress', question ? String(index + 1) : 'done');
             if (stepNum && question) stepNum.textContent = String(index + 1);
             if (stepLabel) stepLabel.hidden = !question;
-            if (lastLabel) lastLabel.hidden = kind !== 'contact';
-            if (progress) progress.hidden = kind === 'thanks';
             if (nav) nav.hidden = !question;
             if (nextBtn && question) nextBtn.disabled = !answered(step);
-            if (kind === 'contact') syncNote();
+            if (!question) syncNote();
             current = index;
         }
 
@@ -124,10 +111,19 @@
 
         function phoneMessage() {
             if (!phone) return '';
-            var digits = phone.value.replace(/\D/g, '');
-            if (!digits.length) return 'Внесіть номер телефону';
-            if (digits.length < 7) return 'Введіть коректний номер телефону';
-            return '';
+            var raw = phone.value.trim();
+            var digits = raw.replace(/\D/g, '');
+            if (!digits || /[^\d\s()+\-.]/.test(raw)) return PHONE_INVALID;
+            var intl = raw.charAt(0) === '+' || digits.slice(0, 2) === '00';
+            if (digits.slice(0, 2) === '00') digits = digits.slice(2);
+            var national;
+            if (digits.indexOf('380') === 0) national = digits.slice(3);
+            else if ('380'.indexOf(digits) === 0) return PHONE_INVALID;
+            else if (intl) return PHONE_FOREIGN;
+            else if (digits.slice(0, 2) === '80' && digits.length === 11) national = digits.slice(2);
+            else national = digits;
+            if (national.charAt(0) === '0') national = national.slice(1);
+            return national.length === 9 ? '' : PHONE_INVALID;
         }
 
         function setPhoneError(message) {
@@ -147,39 +143,6 @@
             phone.setAttribute('aria-describedby', 'kr-quiz-phone-error');
         }
 
-        function focusables() {
-            return Array.prototype.filter.call(
-                root.querySelectorAll('button, a[href], input'),
-                function (el) {
-                    if (el.disabled || el.closest('[hidden]')) return false;
-                    return el.getClientRects().length > 0;
-                }
-            );
-        }
-
-        function openQuiz(from) {
-            lastFocus = from || null;
-            root.classList.add('is-open');
-            if (card) {
-                card.setAttribute('role', 'dialog');
-                card.setAttribute('aria-modal', 'true');
-                card.setAttribute('aria-labelledby', 'kr-quiz-dialog-title');
-            }
-            document.documentElement.classList.add('pl-kr-lock');
-            var target = closeBtn || focusables()[0];
-            if (target) target.focus();
-        }
-
-        function closeQuiz() {
-            root.classList.remove('is-open');
-            if (card) {
-                card.removeAttribute('role');
-                card.removeAttribute('aria-modal');
-            }
-            document.documentElement.classList.remove('pl-kr-lock');
-            if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
-        }
-
         form.addEventListener('change', function (e) {
             var input = e.target;
             if (!input || input.type !== 'radio') return;
@@ -197,11 +160,6 @@
                 return;
             }
             setPhoneError('');
-            var thanks = -1;
-            steps.forEach(function (step, i) {
-                if (step.getAttribute('data-step') === 'thanks') thanks = i;
-            });
-            if (thanks >= 0) show(thanks);
         });
 
         form.addEventListener('keydown', function (e) {
@@ -216,39 +174,6 @@
         if (phone) phone.addEventListener('input', function () { setPhoneError(''); });
         if (nextBtn) nextBtn.addEventListener('click', function () { go(true); });
         if (skipBtn) skipBtn.addEventListener('click', function () { go(false); });
-        if (closeBtn) closeBtn.addEventListener('click', closeQuiz);
-        if (scrim) scrim.addEventListener('click', closeQuiz);
-
-        document.addEventListener('click', function (e) {
-            var link = e.target.closest && e.target.closest('a[href="#kr-quiz"]');
-            if (!link) return;
-            openQuiz(link);
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (!root.classList.contains('is-open')) return;
-            if (e.key === 'Escape') {
-                closeQuiz();
-                return;
-            }
-            if (e.key !== 'Tab') return;
-            var items = focusables();
-            if (!items.length) return;
-            var first = items[0];
-            var last = items[items.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        });
-
-        if (window.location.hash === '#kr-quiz') openQuiz(null);
-        window.addEventListener('hashchange', function () {
-            if (window.location.hash === '#kr-quiz') openQuiz(null);
-        });
 
         show(0);
     }
