@@ -34,6 +34,7 @@ urlpatterns = [
     path('tz-dlia-saitu/', tz_views.TzGeneratorView.as_view(), name='tz_generator'),
     path('telegram-bot/', views.TelegramBotView.as_view(), name='telegram_bot'),
     path('rozrobka-sajtiv/', views.RozrobkaSajtivView.as_view(), name='rozrobka_sajtiv'),
+    path('kontekstna-reklama/', views.KontekstnaReklamaView.as_view(), name='kontekstna_reklama'),
     path(_('dorobka-sajtu/'), RedirectView.as_view(pattern_name='home', permanent=True, query_string=True)),
     # ru перекладає slug на dorabotka-sajta/; старий /ru/dorobka-sajtu/ лишається 301 на головну.
     path('dorobka-sajtu/', RedirectView.as_view(pattern_name='home', permanent=True, query_string=True)),

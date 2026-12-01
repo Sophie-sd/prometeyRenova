@@ -44,6 +44,7 @@ PAGE_LANGUAGES: dict[str, tuple[str, ...]] = {
     # EN copy of rozrobka is translated and indexable. The other two EN landings stay noindex.
     'internet_shop_v2': ('uk', 'ru'),
     'rozrobka_sajtiv': ('uk', 'ru', 'en'),
+    'kontekstna_reklama': ('uk',),
 }
 
 BLOG_DETAIL = 'blog:blog_detail'

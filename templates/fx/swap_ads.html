@@ -1,0 +1,5 @@
+{% load fx_tags %}
+{% include 'fx/kr_prices.html' with what='setup' oob=True %}
+{% include 'fx/kr_prices.html' with what='manage' oob=True %}
+{% include 'fx/kr_prices.html' with what='faq' oob=True %}
+{% currency_switcher "dark" "ads" True %}
