@@ -23,13 +23,8 @@ html:has(.pl-kr-body) {
     box-sizing: border-box;
 }
 
-.pl-kr-body h1,
-.pl-kr-body h2,
-.pl-kr-body h3,
-.pl-kr-body p,
-.pl-kr-body ul,
-.pl-kr-body ol,
-.pl-kr-body figure {
+/* :where keeps this at (0,1,0). A tag selector here would beat later margin-top on p/ul/ol. */
+.pl-kr-body :where(h1, h2, h3, p, ul, ol, figure) {
     margin: 0;
 }
 
