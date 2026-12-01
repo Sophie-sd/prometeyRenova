@@ -905,6 +905,19 @@ span.pl-kr-btn {
     display: none;
 }
 
+/* Question steps share one min-height so the card and the section background stay put.
+   Inter 500, local woff2. 320 card text box is 246px (288 quiz − 40 padding − 2 border).
+   Q5 at 4 lines: 4×(22×1.15) + 14 + 5×44 + 4×14 = 391.2. Last line is 244.6px,
+   so a 5th line is 5×25.3 + 14 + 276 = 416.5; line boxes at 26px make 420. → 424.
+   ≥1024 the quiz is 520px and Q5 is 2 lines: 2×25.3 + 14 + 276 = 340.6 → 352. */
+.pl-kr-quiz__stage {
+    min-height: 424px;
+}
+
+.pl-kr-quiz__stage:not(:has(.pl-kr-quiz__step:not([hidden]))) {
+    display: none;
+}
+
 .pl-kr-quiz__question {
     font-size: 22px;
     font-weight: 500;
@@ -1055,7 +1068,8 @@ span.pl-kr-btn {
 }
 
 .pl-kr-quiz__nav {
-    display: flex;
+    display: grid;
+    grid-template-columns: 44px 1fr 1fr;
     gap: 14px;
     margin-top: 14px;
 }
@@ -1065,9 +1079,34 @@ span.pl-kr-btn {
 }
 
 .pl-kr-quiz__nav .pl-kr-btn {
-    flex: 1 1 0;
+    width: 100%;
     min-width: 0;
     min-height: 44px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.pl-kr-quiz__nav .pl-kr-quiz__prev {
+    flex: 0 0 44px;
+    padding: 0;
+    font-size: 18px;
+}
+
+.pl-kr-quiz__prev--slot {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pl-kr-quiz__next {
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pl-kr-quiz__next img {
+    width: 24px;
+    height: 16px;
+    flex: 0 0 auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1249,8 +1288,20 @@ span.pl-kr-btn {
         text-align: center;
     }
 
+    .pl-kr-quiz__stage {
+        min-height: 352px;
+    }
+
     .pl-kr-quiz__nav {
         gap: 20px;
+    }
+
+    .pl-kr-quiz__nav .pl-kr-btn {
+        padding: 0 16px;
+    }
+
+    .pl-kr-quiz__nav .pl-kr-quiz__prev {
+        padding: 0;
     }
 }
 

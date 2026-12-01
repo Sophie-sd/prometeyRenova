@@ -21,6 +21,7 @@
         var stepNum = form.querySelector('[data-kr-step]');
         var stepLabel = form.querySelector('[data-kr-step-label]');
         var nav = form.querySelector('[data-kr-nav]');
+        var prevBtn = form.querySelector('[data-kr-prev]');
         var nextBtn = form.querySelector('[data-kr-next]');
         var skipBtn = form.querySelector('[data-kr-skip]');
         var note = form.querySelector('[data-kr-site-note]');
@@ -51,9 +52,23 @@
             if (stepNum && question) stepNum.textContent = String(index + 1);
             if (stepLabel) stepLabel.hidden = !question;
             if (nav) nav.hidden = !question;
+            setPrevSlot(index > 0 && question);
             if (nextBtn && question) nextBtn.disabled = !answered(step);
             if (!question) syncNote();
             current = index;
+        }
+
+        function setPrevSlot(visible) {
+            if (!prevBtn) return;
+            if (visible) {
+                prevBtn.classList.remove('pl-kr-quiz__prev--slot');
+                prevBtn.setAttribute('aria-hidden', 'false');
+                prevBtn.setAttribute('tabindex', '0');
+                return;
+            }
+            prevBtn.classList.add('pl-kr-quiz__prev--slot');
+            prevBtn.setAttribute('aria-hidden', 'true');
+            prevBtn.setAttribute('tabindex', '-1');
         }
 
         function syncNote() {
@@ -68,6 +83,10 @@
             if (!step || !isQuestion(step)) return;
             if (requireAnswer && !answered(step)) return;
             if (current < steps.length - 1) show(current + 1);
+        }
+
+        function goPrev() {
+            if (current > 0 && steps[current] && isQuestion(steps[current])) show(current - 1);
         }
 
         function optionAnswer(input) {
@@ -129,6 +148,7 @@
         });
 
         if (submitBtn) submitBtn.addEventListener('click', handleSubmitClick);
+        if (prevBtn) prevBtn.addEventListener('click', goPrev);
         if (nextBtn) nextBtn.addEventListener('click', function () { go(true); });
         if (skipBtn) skipBtn.addEventListener('click', function () { go(false); });
 
