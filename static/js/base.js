@@ -655,31 +655,8 @@ class PrometeyApp {
             }
         });
 
-        // Додаткова валідація для імені та телефону (як на сервері)
-        const nameField = form.querySelector('[name="name"]');
+        // Телефон обов'язковий. Ім'я (порожнє чи будь-якого формату) відправку не блокує.
         const phoneField = form.querySelector('[name="phone"]');
-
-        if (nameField && nameField.value) {
-            const name = nameField.value.trim();
-            let nameError = null;
-
-            if (name.length < 2) {
-                nameError = window.I18N?.nameMinLength || 'Введіть коректне ім\'я (мінімум 2 символи)';
-            } else if (/^\d+$/.test(name)) {
-                nameError = window.I18N?.nameDigitsOnly || 'Ім\'я не може складатися тільки з цифр';
-            } else if (!/\p{L}/u.test(name)) {
-                nameError = window.I18N?.nameNeedsLetter || 'Введіть коректне ім\'я (хоча б одна літера)';
-            }
-
-            if (nameError) {
-                nameField.classList.add('error');
-                this.showFieldError(nameField, nameError);
-                isValid = false;
-            } else {
-                nameField.classList.remove('error');
-                this.clearFieldError(nameField);
-            }
-        }
 
         if (phoneField && phoneField.value) {
             let phoneError = null;

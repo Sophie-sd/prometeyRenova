@@ -13,11 +13,11 @@ from django.utils.translation import gettext_lazy as _lazy
 from django.views.decorators.http import require_POST, require_GET
 
 from apps.core.form_handlers import (
+    clip_lead_name,
     create_form_data,
     create_form_response,
     ensure_form_language,
     save_form_submission,
-    validate_name,
     validate_phone,
     phone_error_message,
 )
@@ -66,21 +66,20 @@ def _validate_email(email: str) -> bool:
 def handle_tz_submission(request):
     """POST /forms/tz/ — контакт-гейт після квіза → PDF token."""
     ensure_form_language(request)
-    name = request.POST.get('name', '').strip()
+    name = clip_lead_name(request.POST.get('name', ''))
     phone = request.POST.get('phone', '').strip()
     email = request.POST.get('email', '').strip()
     quiz = _parse_quiz(request.POST.get('quiz', ''))
 
-    if not name or not phone or not email:
+    # Ім'я не блокує. Телефон — як у решті форм, email лишається обов'язковим.
+    if not validate_phone(phone):
+        return create_form_response(False, phone_error_message(phone))
+    phone = normalize_phone(phone)  # E.164
+    if not email:
         return create_form_response(
             False,
             _('Заповніть імʼя, телефон і email'),
         )
-    if not validate_name(name):
-        return create_form_response(False, _('Введіть коректне імʼя'))
-    if not validate_phone(phone):
-        return create_form_response(False, phone_error_message(phone))
-    phone = normalize_phone(phone)  # E.164
     if not _validate_email(email):
         return create_form_response(False, _('Введіть коректний email'))
 

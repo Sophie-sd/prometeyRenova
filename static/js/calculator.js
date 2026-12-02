@@ -116,9 +116,8 @@ class ProjectCalculator {
     isStepAnswered(step) {
         if (!step) return false;
         if (this.isContactStep(step)) {
-            const name = step.querySelector('[name="name"]')?.value?.trim();
             const phone = step.querySelector('[name="phone"]')?.value?.trim();
-            return Boolean(name && phone);
+            return Boolean(phone);
         }
 
         const options = step.querySelector('.calc-options');

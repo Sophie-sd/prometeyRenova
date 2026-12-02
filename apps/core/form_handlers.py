@@ -67,15 +67,19 @@ def validate_phone(phone):
     return normalize_phone(phone) is not None
 
 
-def validate_name(name):
-    """Валідація імені - мінімум 2 символи, хоча б одна літера, не тільки цифри"""
-    if not name or len(name.strip()) < 2:
-        return False
-    if name.isdigit():
-        return False
-    if not any(c.isalpha() for c in name):
-        return False
-    return True
+# FormSubmission.name.max_length. Порожній рядок у CharField допустимий, міграція не потрібна.
+LEAD_NAME_MAX_LENGTH = 200
+
+
+def clip_lead_name(name):
+    """Ім'я заявки: strip і не довше за поле моделі. Порожнє дозволене."""
+    return (name or '').strip()[:LEAD_NAME_MAX_LENGTH]
+
+
+def name_for_notice(name):
+    """Порожнє ім'я в текстах нотифікацій."""
+    text = (name or '').strip()
+    return text or '—'
 
 
 def create_form_response(success=True, message="", **extra_data):
@@ -102,7 +106,7 @@ def create_form_data(form_type, name, phone, request, **extra_fields):
     """Створює стандартний словник даних для форми"""
     form_data = {
         'type': form_type,
-        'name': name,
+        'name': clip_lead_name(name),
         'phone': phone,
         'timestamp': timezone.now().strftime('%d.%m.%Y %H:%M'),
         'ip': request.META.get('REMOTE_ADDR', ''),
@@ -124,6 +128,7 @@ def create_form_data(form_type, name, phone, request, **extra_fields):
     if landing_referrer:
         form_data['landing_referrer'] = landing_referrer
     form_data.update(extra_fields)
+    form_data['name'] = clip_lead_name(form_data.get('name'))
     return form_data
 
 
@@ -131,6 +136,7 @@ def send_form_email(form_data):
     """Відправка email з даними форми. Повертає (success: bool, error_message: str)"""
     try:
         subject = f"[PrometeyLabs] {form_data['type']}"
+        shown_name = name_for_notice(form_data.get('name'))
         
         # Формуємо тіло email
         message_body = f"""
@@ -140,7 +146,7 @@ def send_form_email(form_data):
 Дата: {form_data['timestamp']}
 
 === КОНТАКТНІ ДАНІ ===
-Ім'я: {form_data['name']}
+Ім'я: {shown_name}
 Телефон: {form_data['phone']}
 Email: {form_data.get('email', 'Не вказано')}
 
@@ -203,7 +209,7 @@ def save_form_submission(form_type, form_data, email_success=False):
         # Основні поля
         submission_data = {
             'form_type': form_type,
-            'name': form_data.get('name', ''),
+            'name': clip_lead_name(form_data.get('name', '')),
             'phone': form_data.get('phone', ''),
             'email': form_data.get('email', ''),
             'ip_address': form_data.get('ip'),
@@ -305,7 +311,7 @@ def get_answer_text(question, answer):
 def send_test_result_email(test_data):
     """Відправка email з результатом тесту - з повними текстами відповідей. Повертає (success: bool, error_message: str)"""
     try:
-        name = test_data['name']
+        name = name_for_notice(test_data.get('name'))
         phone = test_data['phone']
         answers = test_data.get('answers', {})
         alt_services_checked = test_data.get('alt_services_checked', False)

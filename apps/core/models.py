@@ -213,7 +213,8 @@ class FormSubmission(models.Model):
         ]
     
     def __str__(self):
-        return f"{self.name} - {self.get_form_type_display()} ({self.get_status_display()})"
+        name = (self.name or '').strip() or '—'
+        return f"{name} - {self.get_form_type_display()} ({self.get_status_display()})"
     
     def get_status_color(self):
         """Повертає колір для статусу"""

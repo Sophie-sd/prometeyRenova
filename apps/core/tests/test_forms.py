@@ -5,6 +5,8 @@ from django.test import TestCase, Client
 from django.urls import reverse
 import json
 
+from apps.core.models import FormSubmission
+
 
 class FormValidationTests(TestCase):
     """Тести валідації форм"""
@@ -52,7 +54,7 @@ class FormValidationTests(TestCase):
         self.assertTrue(json_data['success'])
 
     def test_form_with_invalid_name_short(self):
-        """Тест форми з дуже коротким ім'ям"""
+        """Коротке ім'я не блокує заявку"""
         data = {
             'form_type': 'footer-consultation',
             'name': 'А',
@@ -61,11 +63,11 @@ class FormValidationTests(TestCase):
         response = self.client.post(self.submit_url, data)
         self.assertEqual(response.status_code, 200)
         json_data = json.loads(response.content)
-        self.assertFalse(json_data['success'])
-        self.assertIn('ім\'я', json_data['message'].lower())
+        self.assertTrue(json_data['success'])
+        self.assertEqual(FormSubmission.objects.get().name, 'А')
 
     def test_form_with_invalid_name_only_digits(self):
-        """Тест форми з ім'ям тільки з цифр"""
+        """Ім'я лише з цифр не блокує заявку"""
         data = {
             'form_type': 'footer-consultation',
             'name': '12345',
@@ -74,7 +76,42 @@ class FormValidationTests(TestCase):
         response = self.client.post(self.submit_url, data)
         self.assertEqual(response.status_code, 200)
         json_data = json.loads(response.content)
-        self.assertFalse(json_data['success'])
+        self.assertTrue(json_data['success'])
+        self.assertEqual(FormSubmission.objects.get().name, '12345')
+
+    def test_form_without_name_is_accepted(self):
+        """Порожнє або відсутнє ім'я не блокує заявку з валідним телефоном"""
+        response = self.client.post(self.submit_url, {
+            'form_type': 'footer-consultation',
+            'phone': '+380631234567',
+        })
+        self.assertEqual(response.status_code, 200)
+        json_data = json.loads(response.content)
+        self.assertTrue(json_data['success'])
+        self.assertEqual(FormSubmission.objects.get().name, '')
+        self.assertEqual(FormSubmission.objects.get().phone, '+380631234567')
+
+        FormSubmission.objects.all().delete()
+        response = self.client.post(self.submit_url, {
+            'form_type': 'call_request',
+            'name': '   ',
+            'phone': '0631234567',
+        })
+        self.assertTrue(json.loads(response.content)['success'])
+        self.assertEqual(FormSubmission.objects.get().name, '')
+        self.assertEqual(FormSubmission.objects.get().phone, '+380631234567')
+
+    def test_name_is_clipped_to_model_length(self):
+        long_name = 'І' * 250
+        response = self.client.post(self.submit_url, {
+            'form_type': 'contact',
+            'name': f'  {long_name}  ',
+            'phone': '+380961234567',
+        })
+        self.assertTrue(json.loads(response.content)['success'])
+        saved = FormSubmission.objects.get()
+        self.assertEqual(saved.name, 'І' * 200)
+        self.assertEqual(len(saved.name), 200)
 
     def test_form_with_invalid_phone_short(self):
         """Тест форми з дуже коротким номером телефону"""
@@ -125,6 +162,7 @@ class FormValidationTests(TestCase):
         self.assertEqual(response.status_code, 200)
         json_data = json.loads(response.content)
         self.assertFalse(json_data['success'])
+        self.assertIn('номер телефону', json_data['message'].lower())
 
     def test_form_with_special_chars_in_phone(self):
         """Тест форми з спеціальними символами в телефоні"""

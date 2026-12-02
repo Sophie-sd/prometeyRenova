@@ -139,11 +139,13 @@ class KeyCRMService:
             logger.warning("KeyCRM API key not configured, skipping")
             return (False, None, "API key not configured")
 
+        # full_name у KeyCRM не приймає порожнє: без імені підставляємо телефон.
+        contact_name = (submission.name or '').strip() or (submission.phone or '').strip()
         payload = {
             'pipeline_id': self.pipeline_id,
-            'title': f'{submission.get_form_type_display()} - {submission.name}',
+            'title': f'{submission.get_form_type_display()} - {contact_name}',
             'contact': {
-                'full_name': submission.name,
+                'full_name': contact_name,
                 'phone': submission.phone,
             },
         }
