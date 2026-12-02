@@ -77,9 +77,16 @@ class CalcCtaLandingTests(TestCase):
     def test_ru_copy_is_russian_and_uk_is_ukrainian(self):
         for page, entry in CALC_CTA.items():
             with self.subTest(page=page):
-                self.assertTrue(entry['ru']['label'].startswith('Рассчитать'))
-                self.assertTrue(entry['uk']['label'].startswith('Розрахувати'))
-                for lang in ('uk', 'ru'):
+                # uk-only ключ без 'ru' (зараз лише ads) російську копію не має.
+                if 'ru' in entry:
+                    self.assertTrue(entry['ru']['label'].startswith('Рассчитать'))
+                # /kontekstna-reklama/ uk-only: label з її hero, «Отримати…», не «Розрахувати».
+                if page == 'ads':
+                    self.assertTrue(entry['uk']['label'].startswith('Отримати'))
+                else:
+                    self.assertTrue(entry['uk']['label'].startswith('Розрахувати'))
+                langs = ('uk', 'ru') if 'ru' in entry else ('uk',)
+                for lang in langs:
                     micro = entry[lang]['micro'].lower()
                     for banned in ('одразу', 'сразу', 'без дзвін', 'без звон', 'миттєв', 'мгновен'):
                         self.assertNotIn(banned, micro, f'{page}/{lang}: quiz does not promise {banned}')

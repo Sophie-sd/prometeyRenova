@@ -291,6 +291,19 @@ class CorporateWebsiteV2View(BasePageView):
         return context
 
 
+class KontekstnaReklamaView(BasePageView):
+    """Посадкова Google Ads. Індексується лише українською."""
+
+    template_name = 'pages/kontekstna-reklama.html'
+
+    def get_context_data(self, **kwargs):
+        from .rozrobka_reviews import rozrobka_review_bodies
+        context = super().get_context_data(**kwargs)
+        context['hide_lang_suggest'] = True
+        context['rs_review_bodies'] = rozrobka_review_bodies()
+        return context
+
+
 class ThankYouView(BasePageView):
     template_name = 'pages/thank_you.html'
     page_title = _('Дякуємо за вашу заявку | PrometeyLabs')
