@@ -98,7 +98,7 @@
 {% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=5">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
@@ -106,9 +106,10 @@
 {% block content %}
 <div class="pl-kr">
 <section class="pl-kr-section pl-kr-hero" aria-labelledby="kr-hero-title">
-            <div class="pl-kr-fire pl-kr-fire--hero" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-hero.png' %}" alt="" width="1440" height="992">
-            </div>
+            <picture class="pl-kr-bg pl-kr-bg--hero">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-hero@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-hero@2x.webp' %} 2x" width="390" height="998">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-hero@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-hero@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-hero@2x.webp' %} 2x" alt="" width="1440" height="992" loading="eager" fetchpriority="high" aria-hidden="true">
+            </picture>
             <div class="pl-kr__inner">
                 <div class="pl-kr-hero__copy">
                     <h1 class="pl-kr-hero__title" id="kr-hero-title">Налаштування контекстної реклами Google Ads</h1>
@@ -116,15 +117,18 @@
                     <p class="pl-kr-hero__text">Налаштовуємо й ведемо рекламу в Google Ads для послуг, інтернет-магазинів і B2B: пошук, Performance Max і Google Shopping. Налаштовуємо відстеження заявок із форм, дзвінків і месенджерів. Якщо сайт не продає, доробимо посадкову сторінку самі.</p>
                     <p class="pl-kr-hero__trust">
                         <img src="{% static 'images/kontekstna/google-g.svg' %}" alt="" width="43" height="43">
-                        <span>5,0 ★ на Google · 51 відгук</span>
+                        <span class="pl-kr-hero__trust-copy">
+                            <span class="pl-kr-hero__trust-score">5,0 ★ на Google</span>
+                            <span class="pl-kr-hero__trust-count">51 відгук</span>
+                        </span>
                     </p>
-                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" href="#kr-quiz" data-calc-cta-hero>Отримати розрахунок вартості Google Ads →</a>
+                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--hero" href="#kr-quiz" data-calc-cta-hero><span>Отримати розрахунок вартості Google Ads</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
                     {% calc_cta_sticky 'ads' %}
                 </div>
             </div>
         </section>
 
-        <section class="pl-kr-section" aria-labelledby="kr-fit-title">
+        <section class="pl-kr-section pl-kr-fit" aria-labelledby="kr-fit-title">
             <div class="pl-kr__inner">
                 <h2 class="pl-kr-section__title" id="kr-fit-title">Кому підходить контекстна реклама</h2>
                 <ul class="pl-kr-grid pl-kr-fit__grid">
@@ -151,25 +155,30 @@
                     <h3 class="pl-kr-note__title">Коли Google Ads не підійде</h3>
                     <span class="pl-kr-note__rule" aria-hidden="true"></span>
                     <p class="pl-kr-note__text">Якщо про ваш товар або послугу ще ніхто не шукає в Google, пошукова реклама не дасть заявок. Скажемо про це чесно на консультації й запропонуємо інший шлях: посадкову сторінку або SEO.</p>
-                    <span class="pl-kr-btn pl-kr-btn--accent">SEO-просування →</span>
+                    <span class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--note"><span>SEO-просування</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></span>
                 </div>
             </div>
         </section>
 
-        <section class="pl-kr-section pl-kr-lead" aria-labelledby="kr-lead-call-title">
-            <div class="pl-kr-fire pl-kr-fire--fade" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-process.png' %}" alt="" width="1440" height="734">
-            </div>
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--call" aria-labelledby="kr-lead-call-title">
+            <picture class="pl-kr-bg pl-kr-bg--call-right">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-call@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-call@2x.webp' %} 2x" width="390" height="650">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-call-right@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-call-right@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-call-right@2x.webp' %} 2x" alt="" width="583" height="607" loading="lazy" aria-hidden="true">
+            </picture>
+            <picture class="pl-kr-bg pl-kr-bg--call-left">
+                <source media="(min-width: 1024px)" srcset="{% static 'images/kontekstna/figma/kr-bg-call-left@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-call-left@2x.webp' %} 2x" width="612" height="607">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-call-left@1x.webp' %}" alt="" width="612" height="607" loading="lazy" aria-hidden="true">
+            </picture>
             <div class="pl-kr__inner">
                 <div class="pl-kr-lead__box">
                     <h2 class="pl-kr-lead__title" id="kr-lead-call-title">Залиште номер — безкоштовно проконсультуємо</h2>
                     <p class="pl-kr-lead__text">Розкажемо, чи підійде вам контекстна реклама, і з чого краще почати.</p>
-                    <button class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" type="button" data-modal="call-request-modal" aria-haspopup="dialog">Передзвоніть мені</button>
+                    <button class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead pl-kr-btn--call" type="button" data-modal="call-request-modal" aria-haspopup="dialog"><span>Передзвоніть мені</span><span class="pl-kr-btn__icon pl-kr-btn__icon--call" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-call.svg' %}" alt="" width="19" height="19"></span></button>
                 </div>
             </div>
         </section>
 
-        <section class="pl-kr-section" aria-labelledby="kr-scope-title">
+        <section class="pl-kr-section pl-kr-scope" aria-labelledby="kr-scope-title">
             <div class="pl-kr__inner">
                 <h2 class="pl-kr-section__title" id="kr-scope-title">Що входить у налаштування й ведення</h2>
                 <div class="pl-kr-scope__rows">
@@ -211,7 +220,8 @@
                                 <p class="pl-kr-card__text">Налаштовуємо GA4 і GTM: заявки з форм, дзвінки й повідомлення в месенджерах.</p>
                             </div>
                         </li>
-                        <li class="pl-kr-card pl-kr-scope__card">
+                        <li class="pl-kr-card pl-kr-scope__card pl-kr-scope__card--glow">
+                            <img class="pl-kr-scope__glow" src="{% static 'images/kontekstna/figma/kr-glow-scope06@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-glow-scope06@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-glow-scope06@2x.webp' %} 2x" alt="" width="530" height="207" loading="lazy" aria-hidden="true">
                             <p class="pl-kr-scope__num">06/</p>
                             <div>
                                 <h3 class="pl-kr-card__title">Звіт і оптимізація</h3>
@@ -250,19 +260,20 @@
                         </div>
                     </li>
                 </ul>
-                <span class="pl-kr-btn pl-kr-btn--accent">Детальніше про рекламу інтернет-магазину →</span>
+                <span class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next"><span>Детальніше про рекламу інтернет-магазину</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></span>
             </div>
         </section>
 
-        <section class="pl-kr-section pl-kr-lead" aria-labelledby="kr-lead-audit-title">
-            <div class="pl-kr-fire pl-kr-fire--fade pl-kr-fire--right" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-hero.png' %}" alt="" width="1440" height="992">
-            </div>
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--audit" aria-labelledby="kr-lead-audit-title">
+            <picture class="pl-kr-bg pl-kr-bg--audit">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-audit@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-audit@2x.webp' %} 2x" width="390" height="396">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-audit@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-audit@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-audit@2x.webp' %} 2x" alt="" width="1358" height="786" loading="lazy" aria-hidden="true">
+            </picture>
             <div class="pl-kr__inner">
                 <div class="pl-kr-lead__box">
                     <h2 class="pl-kr-lead__title" id="kr-lead-audit-title">Безкоштовний аналіз ніші та конкурентів</h2>
                     <p class="pl-kr-lead__text">Покажемо, що шукають ваші клієнти в Google і що рекламують конкуренти у вашій ніші.</p>
-                    <button class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" type="button" data-modal="call-request-modal" aria-haspopup="dialog">Отримати аналіз</button>
+                    <button class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" type="button" data-modal="call-request-modal" aria-haspopup="dialog">Отримати аналіз</button>
                 </div>
             </div>
         </section>
@@ -285,14 +296,15 @@
                         <p class="pl-kr-card__text">Створюємо сторінку під вашу рекламу, якщо поточна не підходить.</p>
                     </li>
                 </ul>
-                <a class="pl-kr-btn pl-kr-btn--accent" href="{% url 'rozrobka_sajtiv' %}">Розробка сайтів →</a>
+                <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="{% url 'rozrobka_sajtiv' %}"><span>Розробка сайтів</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
             </div>
         </section>
 
-        <section class="pl-kr-section" aria-labelledby="kr-steps-title">
-            <div class="pl-kr-fire pl-kr-fire--fade" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-process.png' %}" alt="" width="1440" height="734">
-            </div>
+        <section class="pl-kr-section pl-kr-steps" aria-labelledby="kr-steps-title">
+            <picture class="pl-kr-bg pl-kr-bg--steps">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-steps@2x.webp' %} 2x" width="390" height="1017">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-steps@2x.webp' %} 2x" alt="" width="1440" height="734" loading="lazy" aria-hidden="true">
+            </picture>
             <div class="pl-kr__inner">
                 <h2 class="pl-kr-section__title" id="kr-steps-title">Як ми працюємо</h2>
                 <ol class="pl-kr-steps__list">
@@ -320,20 +332,21 @@
             </div>
         </section>
 
-        <section class="pl-kr-section pl-kr-lead" aria-labelledby="kr-lead-format-title">
-            <div class="pl-kr-fire pl-kr-fire--fade" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-quiz.png' %}" alt="" width="1439" height="973">
-            </div>
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--format" aria-labelledby="kr-lead-format-title">
+            <picture class="pl-kr-bg pl-kr-bg--format">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-format@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-format@2x.webp' %} 2x" width="390" height="485">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-format@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-format@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-format@2x.webp' %} 2x" alt="" width="1436" height="810" loading="lazy" aria-hidden="true">
+            </picture>
             <div class="pl-kr__inner">
                 <div class="pl-kr-lead__box">
                     <h2 class="pl-kr-lead__title" id="kr-lead-format-title">Підберемо формат реклами під ваш бюджет</h2>
                     <p class="pl-kr-lead__text">Залиште номер — підкажемо, які кампанії запускати спочатку і чого очікувати від вашого бюджету.</p>
-                    <button class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" type="button" data-modal="call-request-modal" aria-haspopup="dialog">Підібрати формат</button>
+                    <button class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" type="button" data-modal="call-request-modal" aria-haspopup="dialog">Підібрати формат</button>
                 </div>
             </div>
         </section>
 
-        <section class="pl-kr-section" aria-labelledby="kr-clear-title">
+        <section class="pl-kr-section pl-kr-clear" aria-labelledby="kr-clear-title">
             <div class="pl-kr__inner">
                 <h2 class="pl-kr-section__title" id="kr-clear-title">Прозорість і гарантії</h2>
                 <ul class="pl-kr-grid pl-kr-clear__grid">
@@ -355,7 +368,7 @@
                     </li>
                 </ul>
                 <div class="pl-kr-note">
-                    <img class="pl-kr-note__icon" src="{% static 'images/kontekstna/icon-info.svg' %}" alt="" width="46" height="46">
+                    <span class="pl-kr-note__iconbox"><img class="pl-kr-note__icon" src="{% static 'images/kontekstna/figma/kr-icon-question.svg' %}" alt="" width="41" height="41" aria-hidden="true"></span>
                     <span class="pl-kr-note__rule" aria-hidden="true"></span>
                     <h3 class="pl-kr-note__title">Чого ми не обіцяємо</h3>
                     <span class="pl-kr-note__rule" aria-hidden="true"></span>
@@ -388,6 +401,7 @@
                 </div>
                 <p class="pl-kr-price__note">Рекламний бюджет сплачується напряму в Google і не входить у вартість. Точну суму надішлемо після короткого тесту.</p>
                 <div class="pl-kr-factors">
+                    <img class="pl-kr-factors__glow" src="{% static 'images/kontekstna/figma/kr-glow-price@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-glow-price@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-glow-price@2x.webp' %} 2x" alt="" width="351" height="187" loading="lazy" aria-hidden="true">
                     <h3 class="pl-kr-factors__title">Від чого залежить вартість</h3>
                     <ol class="pl-kr-factors__list">
                         <li class="pl-kr-factors__item">
@@ -408,35 +422,35 @@
                         </li>
                     </ol>
                 </div>
-                <a class="pl-kr-btn pl-kr-btn--accent" href="#kr-quiz">Отримати розрахунок вартості →</a>
+                <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="#kr-quiz"><span>Отримати розрахунок вартості</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
             </div>
         </section>
 
-        <section class="pl-kr-section pl-kr-lead" id="kr-lead-calc" aria-labelledby="kr-lead-calc-title">
-            <div class="pl-kr-fire pl-kr-fire--fade" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-quiz.png' %}" alt="" width="1439" height="973">
-            </div>
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--calc" id="kr-lead-calc" aria-labelledby="kr-lead-calc-title">
+            <picture class="pl-kr-bg pl-kr-bg--calc">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-calc@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-calc@2x.webp' %} 2x" width="390" height="324">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-calc@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-calc@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-calc@2x.webp' %} 2x" alt="" width="1440" height="947" loading="lazy" aria-hidden="true">
+            </picture>
             <div class="pl-kr__inner">
                 <div class="pl-kr-lead__box">
                     <h2 class="pl-kr-lead__title" id="kr-lead-calc-title">Отримайте розрахунок вартості</h2>
                     <p class="pl-kr-lead__text">Відповісте на 5 питань за хвилину — надішлемо розрахунок і безкоштовно проконсультуємо.</p>
-                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" href="#kr-quiz">Отримати розрахунок вартості →</a>
-                    <p class="pl-kr-micro">5 питань · близько 1 хвилини</p>
+                    <div class="pl-kr-lead__cta">
+                        <a class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" href="#kr-quiz">Отримати розрахунок вартості</a>
+                        <p class="pl-kr-micro">5 питань · близько 1 хвилини</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         {% include 'components/rozrobka_sajtiv/reviews.html' with inner_class='pl-kr__inner' %}
 
-        <section class="pl-kr-section pl-kr-lead" aria-labelledby="kr-messenger-title">
-            <div class="pl-kr-fire pl-kr-fire--fade pl-kr-fire--left" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-hero.png' %}" alt="" width="1440" height="992">
-            </div>
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--mess" aria-labelledby="kr-messenger-title">
             <div class="pl-kr__inner">
                 <div class="pl-kr-lead__box">
                     <h2 class="pl-kr-lead__title" id="kr-messenger-title">Зручніше в месенджері?</h2>
                     <p class="pl-kr-lead__text">Напишіть нам — відповімо й безкоштовно проконсультуємо.</p>
-                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" href="https://t.me/prometeylabs" target="_blank" rel="noopener">Написати в Telegram</a>
+                    <a class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" href="https://t.me/prometeylabs" target="_blank" rel="noopener">Написати в Telegram</a>
                 </div>
             </div>
         </section>
@@ -491,22 +505,22 @@
                 <ul class="pl-kr-grid pl-kr-more__grid">
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">Реклама інтернет-магазину</h3>
-                        <p class="pl-kr-more__desc"><span class="pl-kr-more__quote" aria-hidden="true">“</span><span>Merchant Center, товарний фід, Shopping і Performance Max.</span></p>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>Merchant Center, товарний фід, Shopping і Performance Max.</span></p>
                         <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">Детальніше</span>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">SEO-просування</h3>
-                        <p class="pl-kr-more__desc"><span class="pl-kr-more__quote" aria-hidden="true">“</span><span>Аудит, семантика, контент і звіти зі Search Console.</span></p>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>Аудит, семантика, контент і звіти зі Search Console.</span></p>
                         <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">Детальніше</span>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">Розробка корпоративних сайтів і лендингів</h3>
-                        <p class="pl-kr-more__desc"><span class="pl-kr-more__quote" aria-hidden="true">“</span><span>Індивідуальний дизайн, адмінка й міні-CRM для заявок.</span></p>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>Індивідуальний дизайн, адмінка й міні-CRM для заявок.</span></p>
                         <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'corporate_website_v2' %}">Детальніше</a>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">Розробка інтернет-магазинів</h3>
-                        <p class="pl-kr-more__desc"><span class="pl-kr-more__quote" aria-hidden="true">“</span><span>Індивідуальний дизайн, каталог, кошик, оплата й Нова Пошта.</span></p>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>Індивідуальний дизайн, каталог, кошик, оплата й Нова Пошта.</span></p>
                         <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'internet_shop_v2' %}">Детальніше</a>
                     </li>
                 </ul>
@@ -514,15 +528,18 @@
         </section>
 
         <section class="pl-kr-section pl-kr-lead pl-kr-quiz-band" id="kr-quiz" aria-labelledby="kr-quiz-title">
-            <div class="pl-kr-fire pl-kr-fire--fade" aria-hidden="true">
-                <img src="{% static 'images/kontekstna/fire-quiz.png' %}" alt="" width="1439" height="973">
-            </div>
+            <picture class="pl-kr-bg pl-kr-bg--quiz">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-quiz@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-quiz@2x.webp' %} 2x" width="390" height="358">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-quiz@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-quiz@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-quiz@2x.webp' %} 2x" alt="" width="1439" height="973" loading="lazy" aria-hidden="true">
+            </picture>
             <div class="pl-kr__inner">
                 <div class="pl-kr-lead__box">
                     <h2 class="pl-kr-lead__title" id="kr-quiz-title">Отримайте розрахунок вартості</h2>
                     <p class="pl-kr-lead__text">Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок.</p>
-                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" href="#kr-quiz" data-kr-start>Почати тест</a>
-                    <p class="pl-kr-micro">5 питань · близько 1 хвилини</p>
+                    <div class="pl-kr-lead__cta">
+                        <a class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" href="#kr-quiz" data-kr-start>Почати тест</a>
+                        <p class="pl-kr-micro">5 питань · близько 1 хвилини</p>
+                    </div>
                 </div>
                 <div class="pl-kr-quiz" data-kr-quiz>
                     <div class="pl-kr-quiz__card">
@@ -616,7 +633,7 @@
                         <div class="pl-kr-quiz__nav" data-kr-nav>
                             <button class="pl-kr-btn pl-kr-btn--outline pl-kr-quiz__prev pl-kr-quiz__prev--slot" type="button" data-kr-prev aria-label="Назад" aria-hidden="true" tabindex="-1">←</button>
                             <button class="pl-kr-btn pl-kr-btn--outline" type="button" data-kr-skip>Пропустити</button>
-                            <button class="pl-kr-btn pl-kr-btn--accent pl-kr-quiz__next" type="button" data-kr-next disabled><span>Далі</span><img src="{% static 'images/kontekstna/arrow-right.svg' %}" alt="" width="24" height="16" aria-hidden="true"></button>
+                            <button class="pl-kr-btn pl-kr-btn--accent pl-kr-quiz__next" type="button" data-kr-next disabled><span>Далі</span><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12" aria-hidden="true"></button>
                         </div>
                     </form>
                     </div>
@@ -627,6 +644,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/kontekstna-quiz.js' %}?v=4" nonce="{{ csp_nonce }}" defer></script>
+<script src="{% static 'js/kontekstna-quiz.js' %}?v=5" nonce="{{ csp_nonce }}" defer></script>
 <script src="{% static 'js/components/reviews-collapse.js' %}?v=1" nonce="{{ csp_nonce }}" defer></script>
 {% endblock %}
