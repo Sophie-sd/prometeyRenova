@@ -19,13 +19,14 @@
 
         if (quiz) quiz.setAttribute('hidden', '');
 
-        function openQuiz() {
+        function openQuiz(skipScroll) {
             if (opened || !quiz) return;
             opened = true;
             quiz.removeAttribute('hidden');
             if (startBtn) startBtn.setAttribute('hidden', '');
             var first = quiz.querySelector('[data-step="1"] .pl-kr-quiz__option input');
             if (first && first.focus) first.focus({ preventScroll: true });
+            if (skipScroll) return;
             var anchor = document.getElementById('kr-quiz');
             if (anchor && anchor.scrollIntoView) anchor.scrollIntoView();
         }
@@ -34,7 +35,7 @@
             var t = e.target;
             if (!t || !t.closest) return;
             if (!t.closest('a[href="#kr-quiz"], [data-kr-start]')) return;
-            openQuiz();
+            openQuiz(!!t.closest('[data-calc-scroll]'));
         });
 
         if (location.hash === '#kr-quiz') openQuiz();
@@ -52,7 +53,6 @@
         var skipBtn = form.querySelector('[data-kr-skip]');
         var note = form.querySelector('[data-kr-site-note]');
         var phone = document.getElementById('kr-quiz-phone');
-        var nameInput = document.getElementById('kr-quiz-name');
         var details = document.getElementById('kr-quiz-details');
         var submitBtn = form.querySelector('button[type="submit"]');
         var current = 0;
@@ -142,11 +142,7 @@
             if (!r.valid) {
                 e.preventDefault();
                 window.PhoneMask.showError(phone, r.message);
-                if (nameInput && !nameInput.checkValidity()) {
-                    nameInput.reportValidity();
-                } else if (phone) {
-                    phone.focus();
-                }
+                if (phone) phone.focus();
                 return;
             }
             compileDetails();

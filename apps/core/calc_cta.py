@@ -94,6 +94,19 @@ CALC_CTA = {
             'micro': '',
         },
     },
+    # /kontekstna-reklama/ (лише uk): sticky як на shop — і на десктопі, без стрілки,
+    # sticky_cta_click. Ціль — квіз на цій сторінці. ru/en немає: calc_cta_copy падає на uk.
+    'ads': {
+        'target': '#kr-quiz',
+        'sticky_desktop': True,
+        'sticky_arrow': False,
+        'sticky_event': 'sticky_cta_click',
+        'uk': {
+            'label': 'Отримати розрахунок вартості Google Ads',
+            'sticky': 'Розрахуйте вартість онлайн',
+            'micro': '',
+        },
+    },
 }
 
 CALC_START_QUERY = '?start=1'

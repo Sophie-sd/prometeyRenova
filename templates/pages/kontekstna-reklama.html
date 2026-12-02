@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static i18n fx_tags %}
+{% load static i18n fx_tags calc_cta_tags %}
 
 {% block body_attrs %} class="pl-kr-body" data-modal-source-page="kontekstna-reklama-modal"{% endblock %}
 
@@ -98,8 +98,9 @@
 {% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
 
 {% block content %}
@@ -117,7 +118,8 @@
                         <img src="{% static 'images/kontekstna/google-g.svg' %}" alt="" width="43" height="43">
                         <span>5,0 ★ на Google · 51 відгук</span>
                     </p>
-                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" href="#kr-quiz">Отримати розрахунок вартості Google Ads →</a>
+                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--wide" href="#kr-quiz" data-calc-cta-hero>Отримати розрахунок вартості Google Ads →</a>
+                    {% calc_cta_sticky 'ads' %}
                 </div>
             </div>
         </section>
@@ -597,7 +599,7 @@
                                     <label class="pl-kr-quiz__label" for="kr-quiz-name">Ваше імʼя</label>
                                     <div class="pl-kr-quiz__control">
                                         <svg class="pl-kr-quiz__icon" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 15.5c.8-2.6 2.8-4 5.5-4s4.7 1.4 5.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                                        <input class="pl-kr-quiz__input" id="kr-quiz-name" name="name" type="text" autocomplete="given-name" inputmode="text" required placeholder="Імʼя">
+                                        <input class="pl-kr-quiz__input" id="kr-quiz-name" name="name" type="text" autocomplete="given-name" inputmode="text" placeholder="Імʼя">
                                     </div>
                                 </div>
                                 <div class="pl-kr-quiz__field">
@@ -625,6 +627,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/kontekstna-quiz.js' %}?v=3" nonce="{{ csp_nonce }}" defer></script>
+<script src="{% static 'js/kontekstna-quiz.js' %}?v=4" nonce="{{ csp_nonce }}" defer></script>
 <script src="{% static 'js/components/reviews-collapse.js' %}?v=1" nonce="{{ csp_nonce }}" defer></script>
 {% endblock %}
