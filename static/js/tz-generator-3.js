@@ -329,16 +329,6 @@
             })
                 .then(function (r) { return r.json(); })
                 .then(function (data) {
-                    if (data.success && data.redirect) {
-                        if (window.ECPhone && phoneInput) {
-                            window.ECPhone.saveFromRaw(phoneInput.value);
-                        }
-                        if (data.pdf_url && data.pdf_url.charAt(0) === '/' && data.pdf_url.charAt(1) !== '/') {
-                            try { sessionStorage.setItem('pl_tz_pdf', data.pdf_url); } catch (err) { /* ignore */ }
-                        }
-                        window.location.assign(data.redirect);
-                        return;
-                    }
                     if (data.success) {
                         showSuccess(data);
                     } else {

@@ -123,7 +123,6 @@ def handle_tz_submission(request):
         pdf_url=pdf_url,
         token=token,
         submission_id=submission_id,
-        redirect='/thank-you/',
     )
 
 
