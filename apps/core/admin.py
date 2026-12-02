@@ -178,9 +178,18 @@ class FormSubmissionAdmin(UnfoldModelAdmin):
         )
     id_badge.short_description = 'ID'
     
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        formfield = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name == 'name' and formfield is not None:
+            formfield.required = False
+        return formfield
+
     def name_display(self, obj):
-        """Ім'я з перевіркою на довгі значення"""
-        return obj.name[:30] + '...' if len(obj.name) > 30 else obj.name
+        """Ім'я з перевіркою на довгі значення. Порожнє — тире."""
+        name = (obj.name or '').strip()
+        if not name:
+            return '—'
+        return name[:30] + '...' if len(name) > 30 else name
     name_display.short_description = _('Ім\'я')
     
     def phone_display(self, obj):

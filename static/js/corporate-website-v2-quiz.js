@@ -21,7 +21,6 @@
     var nextBtn = form.querySelector('.pl-corp__quiz-next');
     var navDiv = form.querySelector('.pl-corp__quiz-nav');
     var revealBtn = form.querySelector('[data-quiz-reveal]');
-    var nameInput = form.querySelector('#pl-corp-quiz-name');
     var phoneInput = form.querySelector('#pl-corp-quiz-phone');
     var detailsInput = document.getElementById('pl-corp-quiz-details');
 
@@ -286,11 +285,7 @@
         if (phoneError) {
             e.preventDefault();
             showPhoneError(phoneError);
-            if (nameInput && !nameInput.checkValidity()) {
-                nameInput.reportValidity();
-            } else if (phoneInput) {
-                phoneInput.focus();
-            }
+            if (phoneInput) phoneInput.focus();
             return;
         }
         clearPhoneError();

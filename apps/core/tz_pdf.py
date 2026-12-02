@@ -327,7 +327,7 @@ def build_tz_context(submission) -> dict:
         'title': L['title'],
         'intro': L['intro'],
         'sections': sections,
-        'client_name': submission.name,
+        'client_name': (submission.name or '').strip() or '—',
         'client_email': submission.email,
         'client_phone': submission.phone,
         'created': submission.created_at.strftime('%d.%m.%Y %H:%M'),

@@ -8,7 +8,7 @@ from .mixins import (
 )
 from .portfolio_categories import portfolio_filter_context
 from .form_handlers import (
-    validate_phone, phone_error_message, validate_name, create_form_response, get_form_type_from_path,
+    validate_phone, phone_error_message, clip_lead_name, create_form_response, get_form_type_from_path,
     create_form_data, send_form_email, save_form_submission,
     send_test_result_email, ensure_form_language,
 )
@@ -315,18 +315,10 @@ def handle_form_submission(request):
                 _('Дякуємо! Заявку на Telegram-бота отримано. Ми зв\'яжемося з вами найближчим часом.'),
                 redirect='/thank-you/'
             )
-        name = request.POST.get('name', '').strip()
+        name = clip_lead_name(request.POST.get('name', ''))
         phone = request.POST.get('phone', '').strip()
-        
-        # Валідація базових полів
-        if not name or not phone:
-            return create_form_response(False, _('Заповніть обов\'язкові поля: ім\'я та телефон'))
-        
-        # Валідація імені
-        if not validate_name(name):
-            return create_form_response(False, _('Введіть коректне ім\'я (мінімум 2 символи, хоча б одна літера)'))
-        
-        # Валідація телефону
+
+        # Ім'я не блокує заявку. Обов'язковий лише валідний телефон.
         if not validate_phone(phone):
             return create_form_response(False, phone_error_message(phone))
         phone = normalize_phone(phone)  # E.164
@@ -531,15 +523,9 @@ def handle_test_submission(request):
         return create_form_response(False, _('Метод не дозволений'))
     
     try:
-        from apps.core.form_handlers import validate_name, validate_phone
-        
-        name = request.POST.get('name', '').strip()
+        name = clip_lead_name(request.POST.get('name', ''))
         phone = request.POST.get('phone', '').strip()
-        
-        # Валідація імені та телефону
-        if not validate_name(name):
-            return create_form_response(False, _('Введіть коректне ім\'я (мінімум 2 символи, хоча б одна літера)'))
-        
+
         if not validate_phone(phone):
             return create_form_response(False, phone_error_message(phone))
         phone = normalize_phone(phone)  # E.164

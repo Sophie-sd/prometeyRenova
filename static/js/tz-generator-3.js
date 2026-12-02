@@ -97,11 +97,9 @@
         }
 
         function isContactValid() {
-            var nameInput = form.querySelector('#pl-tz-quiz-name');
             var phoneInput = form.querySelector('#pl-tz-quiz-phone');
             var emailInput = form.querySelector('#pl-tz-quiz-email');
-            return validName(nameInput && nameInput.value) &&
-                validPhone(phoneInput && phoneInput.value) &&
+            return validPhone(phoneInput && phoneInput.value) &&
                 validEmail(emailInput && emailInput.value);
         }
 
@@ -237,12 +235,6 @@
             );
         }
 
-        function validName(v) {
-            v = (v || '').trim();
-            if (v.length < 2) return false;
-            if (/^\d+$/.test(v)) return false;
-            return /[a-zA-Zа-яА-ЯіІїЇєЄёЁґҐ]/.test(v);
-        }
         function validPhone(v) {
             if (window.PhoneMask && window.PhoneMask.normalize) return !!window.PhoneMask.normalize(v);
             return (v || '').replace(/\D/g, '').length >= 7;
@@ -293,11 +285,6 @@
 
             setError('');
 
-            if (!validName(nameInput.value)) {
-                setError(__tzEn ? 'Enter a valid name' : 'Введіть коректне ім\u2019я');
-                nameInput.focus();
-                return;
-            }
             if (!validPhone(phoneInput.value)) {
                 setError(window.PhoneMask ? window.PhoneMask.check(phoneInput).message || (__tzEn ? 'Enter a valid phone number' : 'Введіть коректний номер телефону') : (__tzEn ? 'Enter a valid phone number' : 'Введіть коректний номер телефону'));
                 phoneInput.focus();
