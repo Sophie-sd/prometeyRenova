@@ -57,6 +57,10 @@
     flex-wrap: wrap;
 }
 
+#tz-pdf-download[hidden] {
+    display: none;
+}
+
 .thank-you-btn {
     min-width: 140px;
     padding: 12px 24px;

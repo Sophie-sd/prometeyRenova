@@ -603,7 +603,7 @@ class PrometeyApp {
                 this.clearUserData();
 
                 this.handleFormSuccess(data, formType);
-                this.closeModal();
+                if (!data.redirect) this.closeModal();
             } else {
                 // При помилці від сервера - форма НЕ очищається, відповіді залишаються
                 // Обробляємо помилку від сервера
@@ -730,10 +730,20 @@ class PrometeyApp {
 
     handleFormSuccess(data, formType) {
         if (data.redirect) {
-            window.location.href = data.redirect;
-        } else if (formType === 'test' && data.result) {
+            this.assignRedirect(data.redirect);
+            return;
+        }
+        if (formType === 'test' && data.result) {
             this.showTestResult(data.result);
         }
+    }
+
+    // Оверлей лишає history.pushState. history.back() після переходу скасовує /thank-you/.
+    assignRedirect(url) {
+        this._overlayPushed = false;
+        this.closeModal();
+        if (this.state.menuOpen) this.closeMobileMenu();
+        window.location.assign(url);
     }
 
     showTestResult(result) {

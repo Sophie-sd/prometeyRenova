@@ -10,7 +10,7 @@
 {% block extra_head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/thank-you.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/thank-you.css' %}?v=3">
 {% endblock %}
 
 {% block content %}
@@ -29,6 +29,7 @@
 
             <!-- Action buttons -->
             <div class="thank-you-buttons">
+                <a id="tz-pdf-download" class="btn btn-primary thank-you-btn mobile-touch-target" hidden download>{% trans "Завантажити PDF" %}</a>
                 <a href="{% url 'home' %}" class="btn btn-primary thank-you-btn mobile-touch-target">
                     {% trans "Перейти на головну" %}
                 </a>
@@ -49,5 +50,21 @@
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'generate_lead', page_type: 'thank_you' });
     if (typeof window._loadGTM === 'function') { window._loadGTM(); }
+</script>
+<script nonce="{{ csp_nonce }}">
+(function () {
+    var link = document.getElementById('tz-pdf-download');
+    if (!link) return;
+    var url = '';
+    try {
+        url = sessionStorage.getItem('pl_tz_pdf') || '';
+        sessionStorage.removeItem('pl_tz_pdf');
+    } catch (e) {
+        return;
+    }
+    if (!/^\/(?:(?:en|ru)\/)?forms\/tz\/[A-Za-z0-9_-]+\/pdf\/$/.test(url)) return;
+    link.href = url;
+    link.removeAttribute('hidden');
+})();
 </script>
 {% endblock %}
