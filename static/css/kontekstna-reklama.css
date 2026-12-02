@@ -35,6 +35,7 @@ body.pl-kr-body {
     --kr-overlay: rgba(0, 0, 0, 0.3);
     --kr-radius: 20px;
     --kr-font-alt: Helvetica, Arial, sans-serif;
+    --kr-bg-fade: 12%;
 }
 
 @media (min-width: 1024px) {
@@ -115,6 +116,16 @@ html:has(body.pl-kr-body) {
     scroll-margin-top: calc(var(--pl-header-offset) + env(safe-area-inset-top, 0px));
 }
 
+.pl-kr-hero,
+.pl-kr-lead--call,
+.pl-kr-lead--audit,
+.pl-kr-steps,
+.pl-kr-lead--format,
+.pl-kr-lead--calc,
+.pl-kr-quiz-band {
+    container-type: inline-size;
+}
+
 .pl-kr-hero { --kr-pad: 40px; }
 .pl-kr-fit { --kr-pad: 150px; }
 .pl-kr-lead--call { --kr-pad: 65px; }
@@ -143,12 +154,16 @@ html:has(body.pl-kr-body) {
 /* Backgrounds sit under in-flow content (negative z-index) and may bleed
    across sections. Sections stay overflow:visible so a later opaque export
    cannot cover earlier cards, and so the Figma bleed is not cropped.
-   Horizontal overflow is clipped by body overflow-x. */
+   Horizontal overflow is clipped by body overflow-x.
+   The edge wash paints black over the export (opacity stays in the file)
+   so a cropped side or bottom does not read as a hard frame. */
 .pl-kr-bg {
     position: absolute;
     z-index: -1;
     display: block;
     margin: 0;
+    border: 0;
+    outline: 0;
     pointer-events: none;
 }
 
@@ -156,6 +171,18 @@ html:has(body.pl-kr-body) {
     width: 100%;
     height: 100%;
     max-width: none;
+    border: 0;
+}
+
+.pl-kr-bg::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--pl-bg), transparent var(--kr-bg-fade), transparent calc(100% - var(--kr-bg-fade)), var(--pl-bg)),
+        linear-gradient(to bottom, var(--pl-bg), transparent var(--kr-bg-fade), transparent calc(100% - var(--kr-bg-fade)), var(--pl-bg));
+    pointer-events: none;
 }
 
 .pl-kr-bg--call-left {
@@ -1069,6 +1096,8 @@ span.pl-kr-btn {
 
 .pl-kr-quiz-band {
     padding-bottom: 90px;
+    border: 0;
+    outline: 0;
 }
 
 .pl-kr-quiz-band--open {
@@ -1743,6 +1772,75 @@ span.pl-kr-btn {
     .pl-kr .pl-rs-blocks { padding-top: 120px; }
 
     .pl-kr .pl-rs-blocks__cta { width: 358px; }
+}
+
+/* Wider than the 1440 frame: grow the backdrop with the section, same
+   aspect ratio, same top offset. 100cqw is the section width (not 100vw),
+   so a scrollbar does not shift the layer. */
+@media (min-width: 1440px) {
+    .pl-kr-hero,
+    .pl-kr-lead--call,
+    .pl-kr-lead--audit,
+    .pl-kr-steps,
+    .pl-kr-lead--format,
+    .pl-kr-lead--calc,
+    .pl-kr-quiz-band {
+        --kr-frame: max(1440px, 100cqw);
+    }
+
+    .pl-kr-bg--hero {
+        left: calc(50% - var(--kr-frame) / 2);
+        width: var(--kr-frame);
+        min-width: 100%;
+        height: calc(992 / 1440 * var(--kr-frame));
+    }
+
+    .pl-kr-bg--call-right {
+        left: calc(50% - var(--kr-frame) / 2 + 857 / 1440 * var(--kr-frame));
+        width: calc(583 / 1440 * var(--kr-frame));
+        height: calc(607 / 1440 * var(--kr-frame));
+    }
+
+    .pl-kr-bg--call-left {
+        left: calc(50% - var(--kr-frame) / 2);
+        width: calc(612 / 1440 * var(--kr-frame));
+        height: calc(607 / 1440 * var(--kr-frame));
+    }
+
+    .pl-kr-bg--audit {
+        left: calc(50% - var(--kr-frame) / 2);
+        width: var(--kr-frame);
+        min-width: 100%;
+        height: calc(786 / 1358 * var(--kr-frame));
+    }
+
+    .pl-kr-bg--steps {
+        left: calc(50% - var(--kr-frame) / 2);
+        width: var(--kr-frame);
+        min-width: 100%;
+        height: calc(734 / 1440 * var(--kr-frame));
+    }
+
+    .pl-kr-bg--format {
+        left: calc(50% - var(--kr-frame) / 2);
+        width: var(--kr-frame);
+        min-width: 100%;
+        height: calc(810 / 1436 * var(--kr-frame));
+    }
+
+    .pl-kr-bg--calc {
+        left: calc(50% - var(--kr-frame) / 2);
+        width: var(--kr-frame);
+        min-width: 100%;
+        height: calc(947 / 1440 * var(--kr-frame));
+    }
+
+    .pl-kr-bg--quiz {
+        left: calc(50% - var(--kr-frame) / 2);
+        width: var(--kr-frame);
+        min-width: 100%;
+        height: calc(973 / 1439 * var(--kr-frame));
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
