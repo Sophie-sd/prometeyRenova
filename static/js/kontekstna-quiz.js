@@ -13,6 +13,32 @@
     }
 
     function initQuiz() {
+        var quiz = document.querySelector('.pl-kr-quiz[data-kr-quiz]');
+        var startBtn = document.querySelector('[data-kr-start]');
+        var opened = false;
+
+        if (quiz) quiz.setAttribute('hidden', '');
+
+        function openQuiz() {
+            if (opened || !quiz) return;
+            opened = true;
+            quiz.removeAttribute('hidden');
+            if (startBtn) startBtn.setAttribute('hidden', '');
+            var first = quiz.querySelector('[data-step="1"] .pl-kr-quiz__option input');
+            if (first && first.focus) first.focus({ preventScroll: true });
+            var anchor = document.getElementById('kr-quiz');
+            if (anchor && anchor.scrollIntoView) anchor.scrollIntoView();
+        }
+
+        document.addEventListener('click', function (e) {
+            var t = e.target;
+            if (!t || !t.closest) return;
+            if (!t.closest('a[href="#kr-quiz"], [data-kr-start]')) return;
+            openQuiz();
+        });
+
+        if (location.hash === '#kr-quiz') openQuiz();
+
         var form = document.getElementById('kr-quiz-form');
         if (!form) return;
 
