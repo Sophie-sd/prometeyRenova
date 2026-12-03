@@ -17,7 +17,7 @@
       "name": "Скільки коштує налаштування Google Ads?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Вартість залежить від кількості напрямів, ніші, географії та обсягу робіт. Налаштування коштує від 100 €, ведення — від 150 € на місяць. Рекламний бюджет сплачується окремо — напряму в Google. Точну суму надішлемо після короткого тесту на цій сторінці."
+        "text": "Вартість залежить від кількості напрямів, ніші, географії та обсягу робіт. Налаштування коштує від 200 €, ведення — від 150 € на місяць. Рекламний бюджет сплачується окремо — напряму в Google. Точну суму надішлемо після короткого тесту на цій сторінці."
       }
     },
     {
@@ -98,7 +98,7 @@
 {% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=8">
+<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=9">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
@@ -456,11 +456,12 @@
                     <img src="{% static 'img/rozrobka-figma/rs-stars-5-large.svg' %}" alt="{% trans '5 зірок' %}" width="143" height="27">
                     <span class="pl-rs-reviews__meta">{% trans "51 відгук на Google, станом на листопад 2026" %}</span>
                     <ul class="pl-kr-rating__avatars" aria-hidden="true">
-                        <li class="pl-kr-rating__avatar"></li>
-                        <li class="pl-kr-rating__avatar"></li>
-                        <li class="pl-kr-rating__avatar"></li>
-                        <li class="pl-kr-rating__avatar"></li>
-                        <li class="pl-kr-rating__avatar"></li>
+                        <li class="pl-kr-rating__avatar"><img src="{% static 'images/kontekstna/figma/kr-avatar-01-rabbit@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-avatar-01-rabbit@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-avatar-01-rabbit@2x.webp' %} 2x" width="50" height="50" alt="" loading="lazy"></li>
+                        <li class="pl-kr-rating__avatar"><span aria-hidden="true">Р</span></li>
+                        <li class="pl-kr-rating__avatar"><img src="{% static 'images/kontekstna/figma/kr-avatar-05-bs@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-avatar-05-bs@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-avatar-05-bs@2x.webp' %} 2x" width="50" height="50" alt="" loading="lazy"></li>
+                        <li class="pl-kr-rating__avatar"><span aria-hidden="true">Т</span></li>
+                        <li class="pl-kr-rating__avatar"><img src="{% static 'images/kontekstna/figma/kr-avatar-07-speak-up@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-avatar-07-speak-up@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-avatar-07-speak-up@2x.webp' %} 2x" width="50" height="50" alt="" loading="lazy"></li>
+                        <li class="pl-kr-rating__avatar pl-kr-rating__avatar--count"><span aria-hidden="true">49+</span></li>
                     </ul>
                 </div>
                 <div class="pl-rs-reviews__track">

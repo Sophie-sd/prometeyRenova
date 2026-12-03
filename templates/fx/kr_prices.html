@@ -1,8 +1,8 @@
 {% load fx_tags %}
 {% if what == 'setup' %}
-<p id="fx-kr-setup" class="pl-kr-price__cost"{% if oob %} hx-swap-oob="outerHTML"{% endif %}><span class="pl-kr-price__sum">{% fx_from 100 %}</span></p>
+<p id="fx-kr-setup" class="pl-kr-price__cost"{% if oob %} hx-swap-oob="outerHTML"{% endif %}><span class="pl-kr-price__sum">{% fx_from 200 %}</span></p>
 {% elif what == 'manage' %}
 <p id="fx-kr-manage" class="pl-kr-price__cost"{% if oob %} hx-swap-oob="outerHTML"{% endif %}><span class="pl-kr-price__sum">{% fx_from 150 %}</span><span class="pl-kr-price__per">/міс</span></p>
 {% elif what == 'faq' %}
-<p id="fx-kr-faq-q1" class="pl-kr-faq__a"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>{% fx_text "Вартість залежить від кількості напрямів, ніші, географії та обсягу робіт. Налаштування коштує від 100 €, ведення — від 150 € на місяць. Рекламний бюджет сплачується окремо — напряму в Google. Точну суму надішлемо після короткого тесту на цій сторінці." %}</p>
+<p id="fx-kr-faq-q1" class="pl-kr-faq__a"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>{% fx_text "Вартість залежить від кількості напрямів, ніші, географії та обсягу робіт. Налаштування коштує від 200 €, ведення — від 150 € на місяць. Рекламний бюджет сплачується окремо — напряму в Google. Точну суму надішлемо після короткого тесту на цій сторінці." %}</p>
 {% endif %}
