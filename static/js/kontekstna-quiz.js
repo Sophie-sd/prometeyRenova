@@ -22,6 +22,8 @@
         function openQuiz(skipScroll) {
             if (opened || !quiz) return;
             opened = true;
+            var band = document.getElementById('kr-quiz');
+            if (band) band.classList.add('pl-kr-quiz-band--open');
             quiz.removeAttribute('hidden');
             if (startBtn) startBtn.setAttribute('hidden', '');
             var first = quiz.querySelector('[data-step="1"] .pl-kr-quiz__option input');
