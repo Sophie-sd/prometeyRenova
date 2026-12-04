@@ -94,8 +94,8 @@ CALC_CTA = {
             'micro': '',
         },
     },
-    # /kontekstna-reklama/ (лише uk): sticky як на shop — і на десктопі, без стрілки,
-    # sticky_cta_click. Ціль — квіз на цій сторінці. ru/en немає: calc_cta_copy падає на uk.
+    # /kontekstna-reklama/: sticky як на shop — і на десктопі, без стрілки,
+    # sticky_cta_click. Ціль — квіз на цій сторінці. Label повторює hero-кнопку.
     'ads': {
         'target': '#kr-quiz',
         'sticky_desktop': True,
@@ -104,6 +104,16 @@ CALC_CTA = {
         'uk': {
             'label': 'Отримати розрахунок вартості Google Ads',
             'sticky': 'Розрахуйте вартість онлайн',
+            'micro': '',
+        },
+        'ru': {
+            'label': 'Получить расчёт стоимости Google Ads',
+            'sticky': 'Рассчитайте стоимость онлайн',
+            'micro': '',
+        },
+        'en': {
+            'label': 'Get a Google Ads cost estimate',
+            'sticky': 'Calculate the cost online',
             'micro': '',
         },
     },
