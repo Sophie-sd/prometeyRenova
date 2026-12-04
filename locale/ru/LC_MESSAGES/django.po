@@ -6310,8 +6310,6 @@ msgstr "Пожизненная гарантия на код + 1 год бесп�
 #~ msgid "Оберіть варіанти — наприкінці залиште контакт і завантажте PDF."
 #~ msgstr "Выберите варианты — в конце оставьте контакт и скачайте PDF."
 
-#~ msgid "Інше"
-#~ msgstr "Другое"
 
 #~ msgid "Які головні цілі сайту?"
 #~ msgstr "Какие главные цели сайта?"
@@ -6349,8 +6347,6 @@ msgstr "Пожизненная гарантия на код + 1 год бесп�
 #~ msgid "Куди надіслати розширене ТЗ?"
 #~ msgstr "Куда отправить расширенное ТЗ?"
 
-#~ msgid "Назад"
-#~ msgstr "Назад"
 
 #~ msgid "Чому без ТЗ проєкти зриваються"
 #~ msgstr "Почему без ТЗ проекты срываются"
@@ -6364,8 +6360,6 @@ msgstr "Пожизненная гарантия на код + 1 год бесп�
 #~ msgid "Хочете одразу більше?"
 #~ msgstr "Хотите сразу больше?"
 
-#~ msgid "Консультація"
-#~ msgstr "Консультация"
 
 #~ msgid "КОНТАКТ"
 #~ msgstr "КОНТАКТ"
@@ -7410,3 +7404,644 @@ msgstr "Широкое портфолио сайтов"
 #: templates/components/rozrobka_sajtiv/portfolio.html
 msgid "на різну тематику"
 msgstr "на разную тематику"
+
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Налаштування контекстної реклами Google Ads"
+msgstr "Настройка контекстной рекламы Google Ads"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Безкоштовна консультація перед стартом"
+msgstr "Бесплатная консультация перед стартом"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Налаштовуємо й ведемо рекламу в Google Ads для послуг, інтернет-магазинів і B2B: пошук, Performance Max і Google Shopping. Налаштовуємо відстеження заявок із форм, дзвінків і месенджерів. Якщо сайт не продає, доробимо посадкову сторінку самі."
+msgstr "Настраиваем и ведём рекламу в Google Ads для услуг, интернет-магазинов и B2B: поиск, Performance Max и Google Shopping. Настраиваем отслеживание заявок из форм, звонков и мессенджеров. Если сайт не продаёт, посадочную страницу доработаем сами."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "5,0 ★ на Google"
+msgstr "5,0 ★ на Google"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "51 відгук"
+msgstr "51 отзыв"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Отримати розрахунок вартості Google Ads"
+msgstr "Получить расчёт стоимости Google Ads"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Кому підходить контекстна реклама"
+msgstr "Для кого контекстная реклама"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Клієнти шукають вашу послугу в Google — ви отримуєте заявки з пошуку."
+msgstr "Клиенты ищут вашу услугу в Google — вы получаете заявки из поиска."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Показуємо товари тим, хто вже шукає, що купити: пошукова реклама, Shopping і Performance Max."
+msgstr "Показываем товары тем, кто уже ищет, что купить: поисковая реклама, Shopping и Performance Max."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Знаходимо компанії, які шукають постачальника або підрядника, і ведемо їх на сторінку з пропозицією."
+msgstr "Находим компании, которые ищут поставщика или подрядчика, и ведём их на страницу с предложением."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Локальний бізнес"
+msgstr "Местный бизнес"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Працюємо з бізнесом в одному чи кількох містах України."
+msgstr "Работаем с бизнесом в одном или нескольких городах Украины."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Коли Google Ads не підійде"
+msgstr "Когда Google Ads не подойдёт"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Якщо про ваш товар або послугу ще ніхто не шукає в Google, пошукова реклама не дасть заявок. Скажемо про це чесно на консультації й запропонуємо інший шлях: посадкову сторінку або SEO."
+msgstr "Если ваш товар или услугу ещё никто не ищет в Google, поисковая реклама не даст заявок. Скажем об этом честно на консультации и предложим другой путь: посадочную или SEO."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "SEO-просування"
+msgstr "SEO-продвижение"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Залиште номер — безкоштовно проконсультуємо"
+msgstr "Оставьте номер — бесплатно проконсультируем"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Розкажемо, чи підійде вам контекстна реклама, і з чого краще почати."
+msgstr "Расскажем, подойдёт ли вам контекстная реклама и с чего лучше начать."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Передзвоніть мені"
+msgstr "Перезвоните мне"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Що входить у налаштування й ведення"
+msgstr "Что входит в настройку и ведение"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Аналіз ніші та конкурентів"
+msgstr "Анализ ниши и конкурентов"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Дивимось, що шукають ваші клієнти і що вже рекламують конкуренти."
+msgstr "Смотрим, что ищут ваши клиенты и что уже рекламируют конкуренты."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Ключові слова та мінус-слова"
+msgstr "Ключевые слова и минус-слова"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Збираємо запити, що приводять покупців, і відсікаємо зайві кліки з першого дня."
+msgstr "Собираем запросы, которые приводят покупателей, и отсекаем лишние клики с первого дня."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Структура кампаній"
+msgstr "Структура кампаний"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Пошукові кампанії, ремаркетинг, Performance Max — під вашу задачу."
+msgstr "Поисковые кампании, ремаркетинг, Performance Max — под вашу задачу."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Оголошення та розширення"
+msgstr "Объявления и расширения"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Пишемо тексти оголошень, додаємо швидкі посилання, уточнення й контакти."
+msgstr "Пишем тексты объявлений, добавляем быстрые ссылки, уточнения и контакты."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Відстеження заявок"
+msgstr "Отслеживание заявок"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Налаштовуємо GA4 і GTM: заявки з форм, дзвінки й повідомлення в месенджерах."
+msgstr "Настраиваем GA4 и GTM: заявки из форм, звонки и сообщения в мессенджерах."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Звіт і оптимізація"
+msgstr "Отчёт и оптимизация"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Показуємо заявки, їхню вартість і що змінили в кампаніях."
+msgstr "Показываем заявки, их стоимость и что изменили в кампаниях."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Реклама для інтернет-магазинів: Shopping і Performance Max"
+msgstr "Реклама для интернет-магазинов: Shopping и Performance Max"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Якщо у вас інтернет-магазин, окрім пошукової реклами запускаємо товарні оголошення: фото, ціна й назва товару показуються прямо в Google. Для цього налаштовуємо Merchant Center і товарний фід."
+msgstr "Если у вас интернет-магазин, кроме поисковой рекламы запускаем товарные объявления: фото, цена и название товара прямо в Google. Для этого настраиваем Merchant Center и товарный фид."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Пошукова реклама"
+msgstr "Поисковая реклама"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Текстові оголошення за запитами покупців."
+msgstr "Текстовые объявления по запросам покупателей."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Товари з фото й ціною у видачі Google."
+msgstr "Товары с фото и ценой в выдаче Google."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Автоматична реклама на всіх майданчиках Google за вашим фідом."
+msgstr "Автоматическая реклама на всех площадках Google по вашему фиду."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Детальніше про рекламу інтернет-магазину"
+msgstr "Подробнее о рекламе интернет-магазина"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Безкоштовний аналіз ніші та конкурентів"
+msgstr "Бесплатный анализ ниши и конкурентов"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Покажемо, що шукають ваші клієнти в Google і що рекламують конкуренти у вашій ніші."
+msgstr "Покажем, что ищут ваши клиенты в Google и что рекламируют конкуренты в вашей нише."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Отримати аналіз"
+msgstr "Получить анализ"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Реклама і сайт — від однієї команди"
+msgstr "Реклама и сайт — от одной команды"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Google враховує не лише оголошення, а й сторінку, на яку воно веде. Перед запуском перевіряємо вашу сторінку: швидкість, мобільну версію, форму заявки. Якщо потрібно — створюємо нову посадкову під рекламу."
+msgstr "Google учитывает не только объявление, но и страницу, куда оно ведёт. Перед запуском проверяем вашу страницу: скорость, мобильную версию, форму заявки. Если нужно — создаём новую посадочную под рекламу."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Перевірка сторінки"
+msgstr "Проверка страницы"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Швидкість, мобільна версія, зрозуміла форма."
+msgstr "Скорость, мобильная версия, понятная форма."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Правки на сайті"
+msgstr "Правки на сайте"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Вносимо їх самі, без черги на іншого розробника."
+msgstr "Вносим их сами, без очереди к другому разработчику."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Нова посадкова"
+msgstr "Новая посадочная"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Створюємо сторінку під вашу рекламу, якщо поточна не підходить."
+msgstr "Создаём страницу под вашу рекламу, если текущая не подходит."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Розробка сайтів"
+msgstr "Разработка сайтов"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Проходите короткий тест або залишаєте номер."
+msgstr "Проходите короткий тест или оставляете номер."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Консультація"
+msgstr "Консультация"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Безкоштовно обговорюємо вашу задачу, нішу й бюджет."
+msgstr "Бесплатно обсуждаем вашу задачу, нишу и бюджет."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Розрахунок і доступи"
+msgstr "Расчёт и доступы"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Надсилаємо розрахунок, погоджуємо план, ви відкриваєте доступи."
+msgstr "Отправляем расчёт, согласуем план, вы открываете доступы."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Запуск"
+msgstr "Запуск"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Запускаємо кампанії за 3 робочі дні після погодження плану та доступів."
+msgstr "Запускаем кампании за 3 рабочих дня после согласования плана и доступов."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Показуємо результати та покращуємо кампанії."
+msgstr "Показываем результаты и улучшаем кампании."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Підберемо формат реклами під ваш бюджет"
+msgstr "Подберём формат рекламы под ваш бюджет"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Залиште номер — підкажемо, які кампанії запускати спочатку і чого очікувати від вашого бюджету."
+msgstr "Оставьте номер — подскажем, какие кампании запускать сначала и чего ждать от бюджета."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Підібрати формат"
+msgstr "Подобрать формат"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Прозорість і гарантії"
+msgstr "Прозрачность и гарантии"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Рекламний кабінет — ваш"
+msgstr "Рекламный кабинет — ваш"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Акаунт Google Ads створюємо на вас. Доступ до нього маєте завжди."
+msgstr "Аккаунт Google Ads создаём на вас. Доступ к нему есть всегда."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Бюджет — напряму в Google"
+msgstr "Бюджет — прямо в Google"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Рекламний бюджет ви сплачуєте безпосередньо Google. Наша робота оплачується окремо."
+msgstr "Рекламный бюджет вы платите напрямую Google. Наша работа оплачивается отдельно."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Звіт про заявки"
+msgstr "Отчёт о заявках"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Показуємо заявки та їхню вартість, а не лише кліки."
+msgstr "Показываем заявки и их стоимость, а не только клики."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Мінус-слова з першого дня"
+msgstr "Минус-слова с первого дня"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Не платите за кліки по нецільових запитах."
+msgstr "Вы не платите за клики по нецелевым запросам."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Чого ми не обіцяємо"
+msgstr "Чего мы не обещаем"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Не обіцяємо фіксовану кількість заявок чи ціну заявки до запуску: результат залежить від ніші, конкуренції, сайту й бюджету. Обіцяємо прозору звітність і доступ до всіх даних."
+msgstr "Не обещаем фиксированное число заявок или цену заявки до запуска: результат зависит от ниши, конкуренции, сайта и бюджета. Обещаем прозрачную отчётность и доступ ко всем данным."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Налаштування"
+msgstr "Настройка"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Налаштування та запуск реклами: аналіз, структура кампаній, оголошення й відстеження заявок. Ведення на період навчання алгоритмів уже входить у вартість."
+msgstr "Настройка и запуск рекламы: анализ, структура кампаний, объявления и отслеживание заявок. Ведение на время обучения алгоритмов уже входит в стоимость."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Ведення"
+msgstr "Ведение"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Оптимізація кампаній, звіти, зміни в налаштуваннях і пропозиції з масштабування."
+msgstr "Оптимизация кампаний, отчёты, изменения в настройках и предложения по масштабированию."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Рекламний бюджет сплачується напряму в Google і не входить у вартість. Точну суму надішлемо після короткого тесту."
+msgstr "Рекламный бюджет оплачивается напрямую в Google и не входит в стоимость. Точную сумму пришлём после короткого теста."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Від чого залежить вартість"
+msgstr "От чего зависит стоимость"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Кількість напрямів і кампаній"
+msgstr "Число направлений и кампаний"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Ніша та конкуренція"
+msgstr "Ниша и конкуренция"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Географія"
+msgstr "География"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Обсяг налаштування відстеження"
+msgstr "Объём настройки отслеживания"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Отримати розрахунок вартості"
+msgstr "Получить расчёт стоимости"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Отримайте розрахунок вартості"
+msgstr "Получите расчёт стоимости"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Відповісте на 5 питань за хвилину — надішлемо розрахунок і безкоштовно проконсультуємо."
+msgstr "Ответите на 5 вопросов за минуту — пришлём расчёт и бесплатно проконсультируем."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "5 питань · близько 1 хвилини"
+msgstr "5 вопросов · около 1 минуты"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Зручніше в месенджері?"
+msgstr "Удобнее в мессенджере?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Напишіть нам — відповімо й безкоштовно проконсультуємо."
+msgstr "Напишите нам — ответим и бесплатно проконсультируем."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Часті питання про контекстну рекламу"
+msgstr "Частые вопросы о контекстной рекламе"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Скільки коштує налаштування Google Ads?"
+msgstr "Сколько стоит настройка Google Ads?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Який мінімальний рекламний бюджет у Google Ads?"
+msgstr "Какой минимальный рекламный бюджет в Google Ads?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Завжди починаємо з мінімального бюджету під вашу нішу. Якщо реклама не дає заявок на мінімальному бюджеті, вона не запрацює і коли ми збільшимо витрати. Бюджет піднімаємо, лише коли вже є результат. На консультації підкажемо, з якої суми варто стартувати саме вам."
+msgstr "Всегда начинаем с минимального бюджета под вашу нишу. Если реклама не даёт заявок на минимальном бюджете, она не заработает и когда мы увеличим расходы. Бюджет поднимаем, только когда уже есть результат. На консультации подскажем, с какой суммы стоит стартовать именно вам."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Чи входить рекламний бюджет у вартість послуги?"
+msgstr "Входит ли рекламный бюджет в стоимость услуги?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Ні. Рекламний бюджет ви сплачуєте напряму Google зі свого рекламного акаунта. Наша робота оплачується окремо. Так ви бачите, на що витрачається кожна гривня."
+msgstr "Нет. Рекламный бюджет вы платите напрямую Google со своего рекламного аккаунта. Наша работа оплачивается отдельно. Так вы видите, на что уходит каждая гривна."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Через скільки з'являться перші заявки?"
+msgstr "Через сколько появятся первые заявки?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Запускаємо кампанії за 3 робочі дні після погодження плану та доступів. Перші дані про покази, кліки й заявки з'являються одразу після запуску. Скільки буде заявок, залежить від ніші, сайту й бюджету, тому точних цифр до запуску не обіцяємо."
+msgstr "Запускаем кампании за 3 рабочих дня после согласования плана и доступов. Первые данные о показах, кликах и заявках появляются сразу после запуска. Сколько будет заявок, зависит от ниши, сайта и бюджета, поэтому точных цифр до запуска не обещаем."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Чи гарантуєте ви кількість заявок або їхню ціну?"
+msgstr "Гарантируете ли вы число заявок или их цену?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Ні. Результат залежить від ніші, конкуренції, якості сайту та бюджету. Гарантуємо прозорість: доступ до рекламного кабінету, звіт про заявки та їхню вартість, роботу з мінус-словами з першого дня."
+msgstr "Нет. Результат зависит от ниши, конкуренции, качества сайта и бюджета. Гарантируем прозрачность: доступ к рекламному кабинету, отчёт о заявках и их стоимости, работу с минус-словами с первого дня."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Чим Google Ads відрізняється від SEO і що обрати?"
+msgstr "Чем Google Ads отличается от SEO и что выбрать?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Google Ads дає трафік одразу після запуску, але ви платите за кожен клік. SEO працює довше: результат з'являється за місяці, зате трафік із пошуку не оплачується за клік. Часто їх поєднують: реклама приводить заявки зараз, SEO накопичує трафік надовго. Детальніше — на сторінці «SEO-просування»."
+msgstr "Google Ads даёт трафик сразу после запуска, но вы платите за каждый клик. SEO работает дольше: результат появляется за месяцы, зато трафик из поиска не оплачивается за клик. Часто их совмещают: реклама приводит заявки сейчас, SEO копит трафик надолго. Подробнее — на странице «SEO-продвижение»."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Що потрібно від мене для запуску?"
+msgstr "Что нужно от меня для запуска?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Потрібні: доступ до сайту та аналітики, перелік послуг або товарів, регіони, у яких ви працюєте, і місячний бюджет на рекламу. Рекламний акаунт створюємо на вас."
+msgstr "Нужны: доступ к сайту и аналитике, список услуг или товаров, регионы, в которых вы работаете, и месячный бюджет на рекламу. Рекламный аккаунт создаём на вас."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Чи потрібна нова посадкова сторінка під рекламу?"
+msgstr "Нужна ли новая посадочная страница под рекламу?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Не завжди. Google враховує досвід на сторінці, куди веде оголошення: швидкість, зручність на телефоні, відповідність запиту. Перед запуском перевіримо вашу сторінку. Якщо вона не підходить — створимо нову: сайти ми теж розробляємо."
+msgstr "Не всегда. Google учитывает опыт на странице, куда ведёт объявление: скорость, удобство на телефоне, соответствие запросу. Перед запуском проверим вашу страницу. Если она не подходит — создадим новую: сайты мы тоже разрабатываем."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Як ви відстежуєте заявки: форми, дзвінки, месенджери?"
+msgstr "Как вы отслеживаете заявки: формы, звонки, мессенджеры?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Налаштовуємо конверсії в Google Ads і GA4: відправлення форм, дзвінки та повідомлення в месенджерах. Так у звіті видно заявки, а не лише кліки."
+msgstr "Настраиваем конверсии в Google Ads и GA4: отправку форм, звонки и сообщения в мессенджерах. Так в отчёте видны заявки, а не только клики."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Інші послуги"
+msgstr "Другие услуги"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Реклама інтернет-магазину"
+msgstr "Реклама интернет-магазина"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Merchant Center, товарний фід, Shopping і Performance Max."
+msgstr "Merchant Center, товарный фид, Shopping и Performance Max."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Аудит, семантика, контент і звіти зі Search Console."
+msgstr "Аудит, семантика, контент и отчёты из Search Console."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Розробка корпоративних сайтів і лендингів"
+msgstr "Разработка корпоративных сайтов и лендингов"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Індивідуальний дизайн, адмінка й міні-CRM для заявок."
+msgstr "Индивидуальный дизайн, админка и мини-CRM для заявок."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Розробка інтернет-магазинів"
+msgstr "Разработка интернет-магазинов"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Індивідуальний дизайн, каталог, кошик, оплата й Нова Пошта."
+msgstr "Индивидуальный дизайн, каталог, корзина, оплата и Новая почта."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок."
+msgstr "Ответьте на 5 вопросов — затем бесплатно проконсультируем и пришлём расчёт."
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Почати тест"
+msgstr "Начать тест"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Що потрібно рекламувати?"
+msgstr "Что нужно рекламировать?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "B2B-продукт або послугу для компаній"
+msgstr "B2B-продукт или услугу для компаний"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Один продукт або лендинг"
+msgstr "Один продукт или лендинг"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Інше"
+msgstr "Другое"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Що зараз із рекламою в Google?"
+msgstr "Что сейчас с рекламой в Google?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Запускаємо вперше"
+msgstr "Запускаем впервые"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Реклама йде, але заявок мало або вони дорогі"
+msgstr "Реклама идёт, но заявок мало или они дорогие"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Акаунт є, але реклама на паузі"
+msgstr "Аккаунт есть, но реклама на паузе"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Потрібне лише ведення наявних кампаній"
+msgstr "Нужно только ведение текущих кампаний"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Чи є сайт, куди вести рекламу?"
+msgstr "Есть ли сайт, куда вести рекламу?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Так, і він приводить заявки"
+msgstr "Да, и он приводит заявки"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Є, але застарілий або повільний"
+msgstr "Есть, но устаревший или медленный"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Сайту немає"
+msgstr "Сайта нет"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Де ваші клієнти?"
+msgstr "Где ваши клиенты?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "В одному місті"
+msgstr "В одном городе"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "У кількох містах"
+msgstr "В нескольких городах"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "По всій Україні"
+msgstr "По всей Украине"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "В інших країнах"
+msgstr "В других странах"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Який місячний бюджет на рекламу в Google ви розглядаєте, без вартості наших послуг?"
+msgstr "Какой месячный бюджет на рекламу в Google вы рассматриваете, без стоимости наших услуг?"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "До 10 000 грн"
+msgstr "До 10 000 грн"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "10 000–30 000 грн"
+msgstr "10 000–30 000 грн"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "30 000–50 000 грн"
+msgstr "30 000–50 000 грн"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Понад 50 000 грн"
+msgstr "Свыше 50 000 грн"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Не знаю, порадьте"
+msgstr "Не знаю, подскажите"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Можемо також створити або оновити сторінку під вашу рекламу."
+msgstr "Можем также создать или обновить страницу под вашу рекламу."
+
+#: templates/pages/kontekstna-reklama.html templates/fx/kr_prices.html
+msgid "Вартість залежить від кількості напрямів, ніші, географії та обсягу робіт. Налаштування коштує від 200 €, ведення — від 150 € на місяць. Рекламний бюджет сплачується окремо — напряму в Google. Точну суму надішлемо після короткого тесту на цій сторінці."
+msgstr "Стоимость зависит от числа направлений, ниши, географии и объёма работ. Настройка стоит от 200 €, ведение — от 150 € в месяц. Рекламный бюджет оплачивается отдельно — напрямую в Google. Точную сумму пришлём после короткого теста на этой странице."
+
+#: templates/components/header.html templates/components/burger_menu.html
+msgid "Контекстна реклама"
+msgstr "Контекстная реклама"
+
+#: templates/fx/kr_prices.html
+msgid "/міс"
+msgstr "/мес"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "5,0"
+msgstr "5,0"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "B2B"
+msgstr "B2B"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Google Shopping"
+msgstr "Google Shopping"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Performance Max"
+msgstr "Performance Max"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Google"
+msgstr "Google"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Р"
+msgstr "Р"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Т"
+msgstr "Т"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Аня Малишевська"
+msgstr "Аня Малышевская"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Роман Чмир"
+msgstr "Роман Чмир"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Одінцова Саша"
+msgstr "Одинцова Саша"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Денис Черкашин"
+msgstr "Денис Черкашин"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Аня"
+msgstr "Аня"
+
+#: templates/pages/kontekstna-reklama.html
+msgctxt "kr"
+msgid "Tania Tanysha"
+msgstr "Таня Таниша"
+
+#: templates/pages/kontekstna-reklama.html
+msgid "Назад"
+msgstr "Назад"
