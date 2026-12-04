@@ -618,13 +618,11 @@
                         <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Індивідуальний дизайн, адмінка й міні-CRM для заявок." %}</span></p>
                         <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'corporate_website_v2' %}">{% trans "Детальніше" %}</a>
                     </li>
-                    {% get_current_language as LANGUAGE_CODE %}{% if LANGUAGE_CODE != 'en' %}
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Розробка інтернет-магазинів" %}</h3>
                         <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Індивідуальний дизайн, каталог, кошик, оплата й Нова Пошта." %}</span></p>
                         <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'internet_shop_v2' %}">{% trans "Детальніше" %}</a>
                     </li>
-                    {% endif %}
                 </ul>
             </div>
         </section>
