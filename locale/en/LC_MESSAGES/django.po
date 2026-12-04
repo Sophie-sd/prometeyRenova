@@ -10490,7 +10490,7 @@ msgstr "across different fields"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Налаштування контекстної реклами Google Ads"
-msgstr "Google Ads contextual setup"
+msgstr "Google Ads Setup and Management"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Безкоштовна консультація перед стартом"
@@ -10514,7 +10514,7 @@ msgstr "Get a Google Ads cost estimate"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Кому підходить контекстна реклама"
-msgstr "Who contextual ads are for"
+msgstr "Who Google Ads are for"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Клієнти шукають вашу послугу в Google — ви отримуєте заявки з пошуку."
@@ -10554,7 +10554,7 @@ msgstr "Leave your number — we'll consult for free"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Розкажемо, чи підійде вам контекстна реклама, і з чого краще почати."
-msgstr "We will say whether contextual ads fit you and where to start."
+msgstr "We will say whether Google Ads fit you and where to start."
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Передзвоніть мені"
@@ -10838,7 +10838,7 @@ msgstr "Write to us — we reply and consult you for free."
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Часті питання про контекстну рекламу"
-msgstr "Questions about contextual ads"
+msgstr "Questions about Google Ads"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Скільки коштує налаштування Google Ads?"
@@ -11054,7 +11054,7 @@ msgstr "The price depends on the number of areas, the niche, geography and the s
 
 #: templates/components/header.html templates/components/burger_menu.html
 msgid "Контекстна реклама"
-msgstr "Contextual ads"
+msgstr "Google Ads"
 
 #: templates/fx/kr_prices.html
 msgid "/міс"
