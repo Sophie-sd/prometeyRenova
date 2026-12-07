@@ -292,15 +292,17 @@ class CorporateWebsiteV2View(BasePageView):
 
 
 class KontekstnaReklamaView(BasePageView):
-    """Посадкова Google Ads. Індексується лише українською."""
+    """Посадкова Google Ads."""
 
     template_name = 'pages/kontekstna-reklama.html'
 
     def get_context_data(self, **kwargs):
+        from .ads_context import kontekstna_ads_context
         from .rozrobka_reviews import rozrobka_review_bodies
         context = super().get_context_data(**kwargs)
         context['hide_lang_suggest'] = True
         context['rs_review_bodies'] = rozrobka_review_bodies()
+        context.update(kontekstna_ads_context())
         return context
 
 

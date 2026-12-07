@@ -76,15 +76,14 @@
 
     <!-- SEO Meta Tags -->
     <title>{% if seo.title %}{{ seo.title }}{% else %}{% block title %}{% trans "PrometeyLabs - Розробка сайтів під ключ | Telegram боти | Реклама" %}{% endblock %}{% endif %}</title>
-    <meta name="description"
-        content="{% if seo.description %}{{ seo.description }}{% else %}{% block description %}{% trans "PrometeyLabs - розробка сайтів під ключ, Telegram боти, налаштування реклами Google Ads, ведення соцмереж, навчання веб-розробки. Конкурентні ціни, сучасні технології." %}{% endblock %}{% endif %}">
+    {% capture as page_meta_description %}{% if seo.description %}{{ seo.description }}{% else %}{% block description %}{% trans "PrometeyLabs - розробка сайтів під ключ, Telegram боти, налаштування реклами Google Ads, ведення соцмереж, навчання веб-розробки. Конкурентні ціни, сучасні технології." %}{% endblock %}{% endif %}{% endcapture %}
+    <meta name="description" content="{{ page_meta_description }}">
     <meta name="keywords"
         content="{% block keywords %}{% trans "розробка сайтів, сайт під ключ, telegram бот, реклама google ads, веб розробка, навчання програмування" %}{% endblock %}">
 
     <!-- Open Graph -->
     <meta property="og:title" content="{% if seo.title %}{{ seo.title }}{% else %}{% block og_title %}{% trans "PrometeyLabs - Розробка сайтів під ключ" %}{% endblock %}{% endif %}">
-    <meta property="og:description"
-        content="{% block og_description %}{% trans "Створюємо сайти під ключ, Telegram боти, налаштовуємо рекламу. Сучасні технології, конкурентні ціни." %}{% endblock %}">
+    <meta property="og:description" content="{{ page_meta_description }}">
     <meta property="og:type" content="website">
 
     <!-- Favicon -->
@@ -93,7 +92,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="{% static 'images/favicon-48x48.png' %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon-180.png' %}">
     <meta property="og:url" content="{% if seo %}{{ seo.canonical }}{% else %}{{ request.build_absolute_uri }}{% endif %}">
-    <meta property="og:image" content="{% block og_image %}{% static 'images/og-image.jpg' %}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}https://www.prometeylabs.com{% static 'images/og-image.jpg' %}{% endblock %}">
 
     <!-- Resource hints — before CSS for parallel DNS/TCP -->
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
@@ -166,9 +165,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
     </style>
 
     <!-- CSS Base Bundle — non-blocking (preload + media-print swap on load) -->
-    <link rel="preload" href="{% static 'css/base-bundle.css' %}?v=35" as="style">
-    <link rel="stylesheet" href="{% static 'css/base-bundle.css' %}?v=35" media="print" data-async-css>
-    <noscript><link rel="stylesheet" href="{% static 'css/base-bundle.css' %}?v=35"></noscript>
+    <link rel="preload" href="{% static 'css/base-bundle.css' %}?v=36" as="style">
+    <link rel="stylesheet" href="{% static 'css/base-bundle.css' %}?v=36" media="print" data-async-css>
+    <noscript><link rel="stylesheet" href="{% static 'css/base-bundle.css' %}?v=36"></noscript>
     {% block currency_css %}<link rel="stylesheet" href="{% static 'css/components/currency.css' %}?v=3">{% endblock %}
 
     {# Canonical, hreflang, robots — one central source (apps/core/seo.py). #}

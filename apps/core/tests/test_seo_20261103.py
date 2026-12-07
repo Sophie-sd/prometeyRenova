@@ -12,11 +12,13 @@ from apps.core import seo
 from apps.core.redirects import CanonicalHostMiddleware
 
 SITE = 'https://www.prometeylabs.com'
-UNTRANSLATED_EN = ('/en/internet-shop-v2/',)
+UNTRANSLATED_EN = ()
 INDEXABLE = (
     '/', '/ru/', '/en/', '/portfolio/', '/ru/portfolio/', '/en/portfolio/', '/contacts/', '/en/contacts/',
     '/calculator/', '/blog/', '/ru/blog/', '/en/blog/', '/telegram-bot/', '/en/telegram-bot/',
-    '/corporate-website-v2/', '/en/corporate-website-v2/', '/internet-shop-v2/', '/ru/internet-shop-v2/',
+    '/corporate-website-v2/', '/en/corporate-website-v2/',
+    '/internet-shop-v2/', '/ru/internet-shop-v2/', '/en/internet-shop-v2/',
+    '/kontekstna-reklama/', '/ru/kontekstna-reklama/', '/en/kontekstna-reklama/',
     '/rozrobka-sajtiv/', '/ru/rozrobka-sajtiv/', '/en/rozrobka-sajtiv/',
     '/privacy/', '/ru/privacy/', '/en/privacy/', '/offer/', '/refund/', '/cookies/',
 )
@@ -115,6 +117,7 @@ class SitemapTests(TestCase):
         self.assertNotIn(SITE + '/developer/', locs)
         for p in UNTRANSLATED_EN:
             self.assertNotIn(SITE + p, locs)
+        self.assertIn(SITE + '/en/internet-shop-v2/', locs)
         for p in ('/ru/', '/ru/portfolio/', '/en/portfolio/', '/blog/latin-post/'):
             self.assertIn(SITE + p, locs)
         # post without RU translation: only uk

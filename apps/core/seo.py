@@ -41,8 +41,8 @@ PAGE_LANGUAGES: dict[str, tuple[str, ...]] = {
     'intellectual_property': ALL_LANGS,
     # RU copy of the monobank page is the untranslated UA text.
     'monobank_chastynamy': ('uk', 'en'),
-    # EN copy of rozrobka is translated and indexable. The other two EN landings stay noindex.
-    'internet_shop_v2': ('uk', 'ru'),
+    # EN copies of internet-shop, rozrobka and kontekstna are translated and indexable.
+    'internet_shop_v2': ALL_LANGS,
     'rozrobka_sajtiv': ('uk', 'ru', 'en'),
     'kontekstna_reklama': ALL_LANGS,
 }
@@ -73,6 +73,11 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
     ),
     ('internet_shop_v2', 'uk'): ('Інтернет-магазин під ключ від 650 € — запуск за 3 тижні', None),
     ('internet_shop_v2', 'ru'): ('Интернет-магазин под ключ от 650 € — запуск за 3 недели', None),
+    ('internet_shop_v2', 'en'): (
+        'Turnkey Online Store Development from €650 | PrometeyLabs',
+        'Turnkey online store development from €650: catalog, cart, online payments, Nova Poshta '
+        'delivery and admin panel. Fixed price and deadline in the contract.',
+    ),
     ('corporate_website_v2', 'uk'): (
         'Корпоративний сайт під ключ від 350 €, лендінг від 150 €',
         'Корпоративні сайти та лендінги під ключ: лендінг 150–300 € за 3–7 днів, сайт 350–500 € '
@@ -105,6 +110,11 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
     ),
     ('rozrobka_sajtiv', 'uk'): ('Розробка сайтів під ключ від 150 € — створення сайту', None),
     ('rozrobka_sajtiv', 'ru'): ('Разработка сайтов под ключ от 150 € — создание сайта', None),
+    ('kontekstna_reklama', 'uk'): (
+        'Налаштування реклами Google Ads від 200 € | PrometeyLabs',
+        'Налаштування Google Ads від 200 € і ведення від 150 €/міс. Аналіз ніші та конкурентів, '
+        'запуск кампаній і зрозумілі звіти для вашого бізнесу по всій Україні.',
+    ),
     ('kontekstna_reklama', 'ru'): (
         'Настройка Google Ads в Украине от 200 € | PrometeyLabs',
         'Настройка контекстной рекламы Google Ads от 200 € и ведение от 150 € в месяц. '

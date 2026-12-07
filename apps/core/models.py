@@ -388,6 +388,13 @@ class Employee(models.Model):
         return str(self)
 
 
+OFFICE_LOCALITY = 'Київ'
+OFFICE_STREET = 'бульвар Тараса Шевченка, 46А'
+OFFICE_POSTAL = '01024'
+OFFICE_ADDRESS = f'{OFFICE_LOCALITY}, {OFFICE_STREET}, {OFFICE_POSTAL}'
+MAPS_CID_URL = 'https://maps.google.com/maps?cid=14470082583700063662'
+
+
 class SiteContactSettings(models.Model):
     """Singleton: контакти сайту та точка на Google Maps."""
 
@@ -439,7 +446,7 @@ class SiteContactSettings(models.Model):
     )
     address = models.CharField(
         max_length=255,
-        default='Київ, бульвар Тараса Шевченка 46а',
+        default=OFFICE_ADDRESS,
         verbose_name=_('Адреса'),
     )
     maps_latitude = models.DecimalField(

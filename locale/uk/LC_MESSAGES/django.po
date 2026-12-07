@@ -5467,3 +5467,27 @@ msgstr ""
 
 msgid "Бейдж PrometeyLabs: роки практики у веб-розробці, дизайні, інтеграціях, мобільних додатках та інтернет-маркетингу"
 msgstr ""
+
+#: apps/core/ads_schema.py
+msgid "Розробка сайтів, інтернет-магазинів і Telegram-ботів під ключ, налаштування Google Ads. Київ, працюємо по всій Україні."
+msgstr ""
+
+#: apps/core/models.py apps/core/utils.py
+msgid "Київ, бульвар Тараса Шевченка, 46А, 01024"
+msgstr ""
+
+#: templates/pages/contacts.html
+msgid "Графік офісу: Пн–Пт 10:00–18:00, Сб–Нд — зачинено; онлайн — цілодобово"
+msgstr ""
+
+#: templates/pages/contacts.html
+msgid "Ми в Google Картах"
+msgstr ""
+
+#: templates/pages/contacts.html
+msgid "Відгуки на Google"
+msgstr ""
+
+#: templates/components/footer.html templates/components/home_figma/cta.html
+msgid "Офіс: Пн–Пт 10:00–18:00 · онлайн — цілодобово"
+msgstr ""

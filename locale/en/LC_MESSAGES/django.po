@@ -11119,3 +11119,27 @@ msgstr "Anya"
 msgctxt "kr"
 msgid "Tania Tanysha"
 msgstr "Tania Tanysha"
+
+#: apps/core/ads_schema.py
+msgid "Розробка сайтів, інтернет-магазинів і Telegram-ботів під ключ, налаштування Google Ads. Київ, працюємо по всій Україні."
+msgstr "Turnkey development of websites, online stores and Telegram bots, Google Ads setup. Kyiv, working across Ukraine."
+
+#: apps/core/models.py apps/core/utils.py
+msgid "Київ, бульвар Тараса Шевченка, 46А, 01024"
+msgstr "Київ, бульвар Тараса Шевченка, 46А, 01024"
+
+#: templates/pages/contacts.html
+msgid "Графік офісу: Пн–Пт 10:00–18:00, Сб–Нд — зачинено; онлайн — цілодобово"
+msgstr "Office hours: Mon–Fri 10:00–18:00, Sat–Sun closed; online 24/7"
+
+#: templates/pages/contacts.html
+msgid "Ми в Google Картах"
+msgstr "Find us on Google Maps"
+
+#: templates/pages/contacts.html
+msgid "Відгуки на Google"
+msgstr "Google reviews"
+
+#: templates/components/footer.html templates/components/home_figma/cta.html
+msgid "Офіс: Пн–Пт 10:00–18:00 · онлайн — цілодобово"
+msgstr "Office: Mon–Fri 10:00–18:00 · online 24/7"
