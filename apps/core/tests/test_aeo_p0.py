@@ -27,13 +27,13 @@ REQUIRED_UK_PATHS = (
     '/blog/',
 )
 
-# SEO 2026-11-03: untranslated EN landings (internet-shop-v2, rozrobka-sajtiv)
-# are noindex,follow and excluded from the sitemap.
+# EN internet-shop-v2 is indexable and included in the sitemap.
 REQUIRED_EN_PATHS = (
     '/en/',
     '/en/portfolio/',
     '/en/corporate-website-v2/',
     '/en/telegram-bot/',
+    '/en/internet-shop-v2/',
     '/en/contacts/',
     '/en/blog/',
 )

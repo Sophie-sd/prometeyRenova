@@ -3403,7 +3403,8 @@ body.modal-open .main-footer {
     pointer-events: auto;
 }
 
-.hero-text h1 {
+.hero-text h1,
+.blog-hero .hero-text .text-mega {
     margin-bottom: var(--space-xl);
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
@@ -3444,7 +3445,8 @@ body.modal-open .main-footer {
 
 /* Анімації тільки якщо браузер підтримує і користувач не вимкнув */
 @media (prefers-reduced-motion: no-preference) {
-    .hero-text h1 {
+    .hero-text h1,
+    .blog-hero .hero-text .text-mega {
         animation: fadeInUp 1s ease-out 0.3s both;
     }
 

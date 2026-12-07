@@ -1,6 +1,7 @@
 """Context for ads landings: copy + breadcrumbs + JSON-LD from one source."""
 from django.urls import reverse
 from django.utils import translation
+from django.utils.translation import gettext as _
 
 from .ads_copy import (
     SITE,
@@ -129,3 +130,13 @@ def corporate_ads_context():
 
 def home_hreflang_context():
     return {'ads_seo': hreflang_for('home')}
+
+
+def kontekstna_ads_context():
+    """BreadcrumbList only. FAQ JSON-LD stays in the landing template."""
+    code = lang()
+    crumbs = [
+        {'name': crumbs_copy()['home'], 'url': _abs(_reverse('home', code))},
+        {'name': _('Контекстна реклама'), 'url': _abs(_reverse('kontekstna_reklama', code))},
+    ]
+    return {'ads_json_ld': schema_scripts(crumbs)}

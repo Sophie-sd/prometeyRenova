@@ -6,15 +6,9 @@ from django.utils.safestring import mark_safe
 from django.utils.translation import gettext
 
 from .ads_copy import SITE, lang
+from .models import MAPS_CID_URL, OFFICE_LOCALITY, OFFICE_POSTAL, OFFICE_STREET
 from .seo import ORGANIZATION_ID
-from .utils import SITE_CONTACT_DEFAULTS, get_site_contact_settings
-
-LOCALITY = {'uk': 'Київ', 'ru': 'Kyiv', 'en': 'Kyiv'}
-STREET = {
-    'uk': 'бульвар Тараса Шевченка 46а',
-    'ru': 'бульвар Тараса Шевченка 46а',
-    'en': '46a Taras Shevchenko Blvd',
-}
+from .utils import get_site_contact_settings
 
 
 def dumps(obj):
@@ -61,15 +55,16 @@ def faq_ld(pairs):
 
 
 def _same_as(contact):
-    urls = []
-    for attr, fallback in (
-        ('instagram_url', SITE_CONTACT_DEFAULTS['instagram_url']),
-        ('facebook_url', SITE_CONTACT_DEFAULTS['facebook_url']),
-        ('linkedin_url', SITE_CONTACT_DEFAULTS['linkedin_url']),
-        ('tiktok_url', SITE_CONTACT_DEFAULTS['tiktok_url']),
-        ('telegram_url', SITE_CONTACT_DEFAULTS['telegram_url']),
+    """Maps profile first, then the live footer social URLs (no code defaults)."""
+    urls = [MAPS_CID_URL]
+    for attr in (
+        'instagram_url',
+        'facebook_url',
+        'linkedin_url',
+        'tiktok_url',
+        'telegram_url',
     ):
-        value = (getattr(contact, attr, None) or fallback or '').strip()
+        value = (getattr(contact, attr, None) or '').strip()
         if value:
             urls.append(value)
     return urls
@@ -81,32 +76,50 @@ def organization_ld():
     Every other JSON-LD block references it via {"@id": ORGANIZATION_ID}.
     """
     contact = get_site_contact_settings()
-    code = lang()
     return {
         '@context': 'https://schema.org',
         '@type': ['Organization', 'ProfessionalService'],
         '@id': ORGANIZATION_ID,
         'name': 'PrometeyLabs',
+        'legalName': 'ФОП Дмитренко Софія Дмитрівна',
         'foundingDate': '2025-05',
-        'description': gettext('Розробка сайтів під ключ, Telegram боти, реклама'),
+        'description': gettext(
+            'Розробка сайтів, інтернет-магазинів і Telegram-ботів під ключ, налаштування Google Ads. '
+            'Київ, працюємо по всій Україні.'
+        ),
         'url': SITE + '/',
         'logo': SITE + '/static/images/apple-touch-icon-180.png',
         'image': SITE + '/static/images/og-image.jpg',
         'email': 'info@prometeylabs.com',
         'telephone': '+380639520565',
+        'priceRange': '€150–€5000',
+        'address': {
+            '@type': 'PostalAddress',
+            'streetAddress': OFFICE_STREET,
+            'addressLocality': OFFICE_LOCALITY,
+            'postalCode': OFFICE_POSTAL,
+            'addressCountry': 'UA',
+        },
+        'geo': {
+            '@type': 'GeoCoordinates',
+            'latitude': 50.4460653,
+            'longitude': 30.4994345,
+        },
+        'hasMap': MAPS_CID_URL,
+        'openingHoursSpecification': {
+            '@type': 'OpeningHoursSpecification',
+            'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            'opens': '10:00',
+            'closes': '18:00',
+        },
+        'areaServed': {'@type': 'Country', 'name': 'Україна'},
         'contactPoint': {
             '@type': 'ContactPoint',
             'telephone': '+380639520565',
             'email': 'info@prometeylabs.com',
-            'contactType': 'Customer Service',
+            'contactType': 'customer service',
             'areaServed': 'UA',
-            'availableLanguage': ['uk', 'en', 'ru'],
-        },
-        'address': {
-            '@type': 'PostalAddress',
-            'streetAddress': STREET.get(code, STREET['uk']),
-            'addressLocality': LOCALITY.get(code, 'Kyiv'),
-            'addressCountry': 'UA',
+            'availableLanguage': ['uk', 'ru', 'en'],
         },
         'sameAs': _same_as(contact),
     }

@@ -271,7 +271,7 @@ class ShopV2EnglishTests(TestCase):
     """EN /internet-shop-v2/ uses the approved English copy; uk and ru stay put."""
 
     EN = '/en/internet-shop-v2/'
-    EN_TITLE = 'Turnkey online store development — price from €650 | PrometeyLabs'
+    EN_TITLE = 'Turnkey Online Store Development from €650 | PrometeyLabs'
     EN_H1 = '<span class="pl-shop__title-line">Turnkey online store</span> <span class="pl-shop__title-line">development</span>'
     HIDDEN_DETAILS = 'Сторінка: Інтернет-магазини · Форма №1 (після «Переросли Prom»)'
 
@@ -297,7 +297,8 @@ class ShopV2EnglishTests(TestCase):
             'Розрахувати вартість магазину',
         ):
             self.assertNotIn(banned, html, banned)
-        self.assertIn('noindex, follow', html)
+        self.assertIn('<meta name="robots" content="index, follow">', html)
+        self.assertNotIn('noindex', html)
         self.assertIn(f'value="{self.HIDDEN_DETAILS}"', html)
         self.assertIn('Frequently asked questions about creating an online store', html)
         self.assertIn('Calculate the store cost', html)
@@ -325,8 +326,9 @@ class ShopV2EnglishTests(TestCase):
             block for block in blocks
             if 'Organization' in (block.get('@type') if isinstance(block.get('@type'), list) else [block.get('@type')])
         )
-        self.assertEqual(org['address']['streetAddress'], '46a Taras Shevchenko Blvd')
-        self.assertEqual(org['address']['addressLocality'], 'Kyiv')
+        self.assertEqual(org['address']['streetAddress'], 'бульвар Тараса Шевченка, 46А')
+        self.assertEqual(org['address']['addressLocality'], 'Київ')
+        self.assertEqual(org['address']['postalCode'], '01024')
 
         uk = self._get(UA)
         self.assertIn(f'<title>{SPEC[UA]["title"]}</title>', uk)

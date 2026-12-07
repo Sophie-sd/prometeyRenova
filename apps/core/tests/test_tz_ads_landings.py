@@ -86,12 +86,9 @@ class AdsLandingSeoTests(TestCase):
                 self.assertTrue(org, path)
                 address = org[0]['address']
                 self.assertEqual(address['addressCountry'], 'UA')
-                if path.startswith('/en/'):
-                    self.assertEqual(address['streetAddress'], '46a Taras Shevchenko Blvd')
-                    self.assertEqual(address['addressLocality'], 'Kyiv')
-                else:
-                    self.assertEqual(address['streetAddress'], 'бульвар Тараса Шевченка 46а')
-                    self.assertIn(address['addressLocality'], ('Київ', 'Kyiv'))
+                self.assertEqual(address['streetAddress'], 'бульвар Тараса Шевченка, 46А')
+                self.assertEqual(address['addressLocality'], 'Київ')
+                self.assertEqual(address['postalCode'], '01024')
                 faq = next(block for block in blocks if block.get('@type') == 'FAQPage')
                 json_pairs = [
                     (item['name'], item['acceptedAnswer']['text'])

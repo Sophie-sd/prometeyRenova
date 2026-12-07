@@ -62,19 +62,19 @@ class SiteContactSettingsTests(TestCase):
         self.assertEqual(first.pk, 1)
 
     def test_localized_address_english(self):
-        self.settings_obj.address = 'Київ, бульвар Тараса Шевченка 46а'
+        self.settings_obj.address = 'Київ, бульвар Тараса Шевченка, 46А, 01024'
         self.settings_obj.save()
         with translation.override('en'):
             self.assertEqual(
                 self.settings_obj.get_localized_address(),
-                '46a Taras Shevchenko Blvd, Kyiv',
+                'Київ, бульвар Тараса Шевченка, 46А, 01024',
             )
 
     def test_localized_address_ukrainian(self):
-        self.settings_obj.address = 'Київ, бульвар Тараса Шевченка 46а'
+        self.settings_obj.address = 'Київ, бульвар Тараса Шевченка, 46А, 01024'
         self.settings_obj.save()
         with translation.override('uk'):
             self.assertEqual(
                 self.settings_obj.get_localized_address(),
-                'Київ, бульвар Тараса Шевченка 46а',
+                'Київ, бульвар Тараса Шевченка, 46А, 01024',
             )

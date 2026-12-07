@@ -94,4 +94,4 @@ class HomeProofTests(TestCase):
     def test_uk_cta_hint_is_two_lines(self):
         html = self._html('/')
         self.assertIn('Менеджер передзвонить за 15 хвилин', html)
-        self.assertIn('Графік роботи: цілодобово', html)
+        self.assertIn('Офіс: Пн–Пт 10:00–18:00 · онлайн — цілодобово', html)
