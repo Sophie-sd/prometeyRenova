@@ -11199,7 +11199,7 @@ msgid "скільки коштує сайт в Україні: реальні ц
 msgstr "how much a website costs in Ukraine: real prices"
 
 msgid "Ціну й строк фіксуємо в договорі. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
-msgstr "Price and deadline are fixed in the contract. Payment is split into stages, with no overpayment and no hidden terms. For stores and corporate sites — up to 15 payments."
+msgstr "Price and deadline are fixed in the contract. Payment in stages; for stores and corporate sites, in instalments of up to 15 payments."
 
 msgctxt "footer-legal"
 msgid "Київ, бульвар Тараса Шевченка, 46А"
