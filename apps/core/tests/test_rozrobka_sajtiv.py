@@ -125,7 +125,7 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertNotIn('id="fx-switch-soft"', body)
         self.assertIn('id="fx-switch-soft-why"', body)
         self.assertIn('hx-swap-oob="outerHTML"', body)
-        self.assertIn('id="fx-home-prices"', body)
+        self.assertIn('id="fx-rs-prices"', body)
 
     def test_ru_mirror_has_euro_and_no_dollar_switcher(self):
         html = self.client.get('/ru/rozrobka-sajtiv/').content.decode()
@@ -151,7 +151,7 @@ class RozrobkaSajtivPageTests(TestCase):
 
     def test_seo_head(self):
         html = self.client.get('/rozrobka-sajtiv/').content.decode()
-        self.assertIn('Створити сайт під ключ — розробка сайтів від 150 € | PrometeyLabs', html)
+        self.assertIn('Розробка сайтів під ключ у Києві від 150 € | PrometeyLabs', html)
         self.assertIn('150–300 €', html)
         self.assertIn('350–500 €', html)
         self.assertIn('rel="canonical" href="https://www.prometeylabs.com/rozrobka-sajtiv/"', html)
@@ -162,7 +162,7 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertIn('https://www.prometeylabs.com/static/images/og-image.jpg', html)
         self.assertIn('twitter:card', html)
         self.assertIn('property="og:image"', html)
-        self.assertIn('Ціна і строк у договорі, рік підтримки безкоштовно.', html)
+        self.assertIn('Ціну й строк фіксуємо в договорі.', html)
 
     def test_ru_canonical(self):
         html = self.client.get('/ru/rozrobka-sajtiv/').content.decode()

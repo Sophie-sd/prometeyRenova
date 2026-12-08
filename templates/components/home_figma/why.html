@@ -11,7 +11,12 @@
     </div>
 
     <div class="hf-why__cards">
-        <article class="hf-card hf-card--why">
+        {% if why_prices_table %}
+        <div class="pl-rs-pt-slot">
+            {% include 'fx/rs_prices_table.html' %}
+            <p class="pl-rs-pt__note">{% trans "Ціну й строк фіксуємо в договорі. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів." %}</p>
+        </div>
+        {% else %}<article class="hf-card hf-card--why">
             {% trans "Базові терміни виконання" as t1 %}{% include 'components/home_figma/_tag.html' with label=t1 %}
             <h3 class="hf-card__title">{% trans "Прозорі строки, яких ми дотримуємося" %}</h3>
             <ul class="hf-rows">
@@ -28,7 +33,7 @@
             <h3 class="hf-card__title">{% trans "Справедлива вартість та гнучкі умови оплати" %}</h3>
             {% include 'fx/home_prices.html' %}
             {% trans "Пропонуємо розбиття оплати на етапи — без переплат та прихованих умов" as n2 %}{% include 'components/home_figma/_note.html' with text=n2 %}
-        </article>
+        </article>{% endif %}
 
         <article class="hf-card hf-card--why">
             {% trans "Гарантія включає" as t3 %}{% include 'components/home_figma/_tag.html' with label=t3 %}

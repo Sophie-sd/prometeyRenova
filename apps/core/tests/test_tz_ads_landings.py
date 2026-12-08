@@ -145,7 +145,7 @@ class AdsLandingSeoTests(TestCase):
         self.assertNotIn('id="pl-ads-contacts"', html)
         self.assertIn('ФОП Дмитренко Софія Дмитрівна', html)
         self.assertIn('class="plf__nw">РНОКПП 3770706565</span>', html)
-        self.assertIn('Київ, бульвар Тараса Шевченка 46а', html)
+        self.assertIn('Київ, бульвар Тараса Шевченка, 46А', html)
         self.assertIn('class="plf__nw">Цілодобово</span>', html)
         self.assertNotIn('Відкрити магазин', html)
         self.assertNotIn('pl-ads-cases', html)

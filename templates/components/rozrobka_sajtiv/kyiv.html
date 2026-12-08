@@ -1,0 +1,18 @@
+{% load i18n %}
+{% get_current_language as RS_KYIV_LANG %}
+<section class="pl-rs-blocks pl-rs-kyiv" id="rs-kyiv" aria-labelledby="pl-rs-kyiv-title">
+    <div class="pl-rs__inner">
+        <div class="pl-rs-blocks__head">
+            <h2 class="pl-rs-blocks__h2" id="pl-rs-kyiv-title">{% trans "Розробка сайтів у Києві та по всій Україні" %}</h2>
+            <p class="pl-rs-blocks__lead">{% trans "PrometeyLabs — веб-студія з Києва. Ми розробляємо сайти для бізнесу в Києві та по всій Україні: зустрічаємось онлайн або в нашому офісі в Києві, а договір, оплата й передача доступів можуть проходити дистанційно. Серед наших проєктів — офіційний портал Федерації профспілок України, сайти для підрядників, дистриб'юторів і локального бізнесу." %}</p>
+        </div>
+        <p class="pl-rs-kyiv__nap">{% trans "Адреса:" %} Київ, бульвар Тараса Шевченка, 46А · +38 (063) 952-05-65 · <a href="https://maps.google.com/maps?cid=14470082583700063662" target="_blank" rel="noopener">{% trans "Ми в Google Картах" context "rs-kyiv" %}</a></p>
+        <ul class="pl-rs-kyiv__links">
+            <li><a href="{% url 'internet_shop_v2' %}">{% trans "створення інтернет-магазину" %}</a></li>
+            <li><a href="{% url 'telegram_bot' %}">{% trans "розробка Telegram-бота" %}</a></li>
+            {% if RS_KYIV_LANG == 'uk' %}
+            <li><a href="{% url 'blog:blog_detail' slug='skilky-koshtuye-zrobyty-sajt-v-ukrayini-realni-tsiny' %}">{% trans "скільки коштує сайт в Україні: реальні ціни" %}</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</section>

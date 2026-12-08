@@ -108,8 +108,18 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
         'Turnkey Telegram bot development: lead capture, online booking, CRM integration and '
         'in-chat payments. Individual quote after a brief, support after launch.',
     ),
-    ('rozrobka_sajtiv', 'uk'): ('Розробка сайтів під ключ від 150 € — створення сайту', None),
-    ('rozrobka_sajtiv', 'ru'): ('Разработка сайтов под ключ от 150 € — создание сайта', None),
+    ('rozrobka_sajtiv', 'uk'): (
+        'Розробка сайтів під ключ у Києві від 150 € | PrometeyLabs',
+        'Розробка сайтів під ключ у Києві та по всій Україні: лендінг 150–300 €, корпоративний сайт 350–500 €, магазин від 650 €. Ціну й строк фіксуємо в договорі.',
+    ),
+    ('rozrobka_sajtiv', 'ru'): (
+        'Разработка сайтов под ключ в Киеве от 150 € | PrometeyLabs',
+        'Разработка сайтов под ключ в Киеве и по всей Украине: лендинг 150–300 €, корпоративный сайт 350–500 €, магазин от 650 €. Цену и срок фиксируем в договоре.',
+    ),
+    ('rozrobka_sajtiv', 'en'): (
+        'Website Development in Kyiv from €150 | PrometeyLabs',
+        'Turnkey website development in Kyiv and across Ukraine: landing page €150–300, corporate site €350–500, online store from €650. Price and deadline in contract.',
+    ),
     ('kontekstna_reklama', 'uk'): (
         'Налаштування реклами Google Ads від 200 € | PrometeyLabs',
         'Налаштування Google Ads від 200 € і ведення від 150 €/міс. Аналіз ніші та конкурентів, '

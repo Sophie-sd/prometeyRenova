@@ -1,0 +1,41 @@
+{% load i18n fx_tags %}
+{% trans "Ціна" context "rs-prices" as col_price %}
+{% trans "Строк" as col_time %}
+{% trans "Що входить" context "rs-prices" as col_incl %}
+<table id="fx-rs-prices" class="pl-rs-pt"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>
+    <caption class="pl-rs-pt__caption">{% trans "Середні діапазони цін:" %}</caption>
+    <thead>
+        <tr>
+            <th scope="col">{% trans "Тип сайту" %}</th>
+            <th scope="col">{{ col_price }}</th>
+            <th scope="col">{{ col_time }}</th>
+            <th scope="col">{{ col_incl }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th scope="row">{% trans "Лендінг" %}</th>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 150 300 %}</td>
+            <td data-label="{{ col_time }}">{% trans "3–7 днів" %}</td>
+            <td data-label="{{ col_incl }}">{% trans "макет, верстка, форма заявки, адаптив" %}</td>
+        </tr>
+        <tr>
+            <th scope="row">{% trans "Корпоративний сайт" %}</th>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 350 500 %}</td>
+            <td data-label="{{ col_time }}">{% trans "7–14 днів" %}</td>
+            <td data-label="{{ col_incl }}">{% trans "структура сторінок, адмінка, адаптив, базове SEO" %}</td>
+        </tr>
+        <tr>
+            <th scope="row"><a class="pl-rs-pt__link" href="{% url 'internet_shop_v2' %}">{% trans "Інтернет-магазин" context "rs-prices" %}</a></th>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_from 650 %}</td>
+            <td data-label="{{ col_time }}">{% trans "14–21 день" %}</td>
+            <td data-label="{{ col_incl }}">{% trans "каталог, кошик, оплата, Нова Пошта, адмінка" %}</td>
+        </tr>
+        <tr>
+            <th scope="row">{% trans "Веб-додаток / SaaS" %}</th>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 1500 5000 %}</td>
+            <td data-label="{{ col_time }}">{% trans "14–30 днів" %}</td>
+            <td data-label="{{ col_incl }}">{% trans "за ТЗ" %}</td>
+        </tr>
+    </tbody>
+</table>

@@ -73,7 +73,7 @@
 {% block currency_css %}{% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/pages/rozrobka-sajtiv.css' %}?v=21">
+<link rel="stylesheet" href="{% static 'css/pages/rozrobka-sajtiv.css' %}?v=22">
 <link rel="stylesheet" href="{% static 'css/ads-landing.css' %}?v=4">
 {# ТЗ 27.10.2026: reused blocks keep their own stylesheets (home «Чому варто обрати», corp «Що входить» / lead CTA / calc-promo). #}
 <link rel="stylesheet" href="{% static 'css/home-figma/home-figma.css' %}?v=18">
@@ -110,6 +110,7 @@
     <div class="pl-corp pl-corp-page pl-rs-corp">
         {% include 'components/rozrobka_sajtiv/lead_forms.html' with rs_form=2 %}
     </div>
+    {% include 'components/rozrobka_sajtiv/kyiv.html' %}
     {% include 'components/rozrobka_sajtiv/reviews.html' %}
     {% if ads_tz %}{% include 'components/ads/faq.html' with faq_mod='pl-ads-faq--proof' %}{% endif %}
     {% include 'components/rozrobka_sajtiv/calc.html' %}

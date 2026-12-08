@@ -254,10 +254,10 @@ for _faq_lang in ('uk', 'ru', 'en'):
 
 RS = {
     'uk': {
-        'title': 'Створити сайт під ключ — розробка сайтів від 150 € | PrometeyLabs',
+        'title': 'Розробка сайтів під ключ у Києві від 150 € | PrometeyLabs',
         'description': (
-            'Розробка і створення сайтів під ключ: лендінги 150–300 €, корпоративні 350–500 €, '
-            'магазини від 650 €. Ціна і строк у договорі, рік підтримки безкоштовно.'
+            'Розробка сайтів під ключ у Києві та по всій Україні: лендінг 150–300 €, '
+            'корпоративний сайт 350–500 €, магазин від 650 €. Ціну й строк фіксуємо в договорі.'
         ),
         'crumb': 'Розробка сайтів',
         'types_h2': 'Створити сайт для бізнесу: який тип обрати',
@@ -316,13 +316,21 @@ RS = {
                 'Яка гарантія?',
                 'Пожиттєва гарантія на код і рік безкоштовної підтримки. Включає: виправлення технічних помилок, підтримку працездатності коду, реакцію на критичні технічні збої, відповідність функціоналу ТЗ. Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами.',
             ),
+            (
+                'Ви працюєте лише з Києвом?',
+                'Ні. Ми з Києва, але робимо сайти для клієнтів по всій Україні й за кордоном. Уся робота йде онлайн: бриф, погодження дизайну, договір і запуск.',
+            ),
+            (
+                'Чи робите сайти для державних установ і за тендерами?',
+                'Так. Ми працюємо з державними установами й беремо участь у тендерах. Наприклад, розробили офіційний портал Федерації профспілок України.',
+            ),
         ],
     },
     'ru': {
-        'title': 'Создать сайт под ключ — разработка сайтов от 150 € | PrometeyLabs',
+        'title': 'Разработка сайтов под ключ в Киеве от 150 € | PrometeyLabs',
         'description': (
-            'Разработка и создание сайтов под ключ: лендинги 150–300 €, корпоративные 350–500 €, '
-            'магазины от 650 €. Цена и срок в договоре, год поддержки бесплатно.'
+            'Разработка сайтов под ключ в Киеве и по всей Украине: лендинг 150–300 €, '
+            'корпоративный сайт 350–500 €, магазин от 650 €. Цену и срок фиксируем в договоре.'
         ),
         'crumb': 'Разработка сайтов',
         'types_h2': 'Создать сайт для бизнеса: какой тип выбрать',
@@ -381,14 +389,21 @@ RS = {
                 'Какая гарантия?',
                 'Пожизненная гарантия на код и год бесплатной поддержки. Включает: исправление технических ошибок, поддержку работоспособности кода, реакцию на критические технические сбои, соответствие функционала ТЗ. Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами.',
             ),
+            (
+                'Вы работаете только с Киевом?',
+                'Нет. Мы из Киева, но делаем сайты для клиентов по всей Украине и за рубежом. Вся работа идёт онлайн: бриф, согласование дизайна, договор и запуск.',
+            ),
+            (
+                'Делаете ли вы сайты для государственных учреждений и по тендерам?',
+                'Да. Мы работаем с государственными учреждениями и участвуем в тендерах. Например, разработали официальный портал Федерации профсоюзов Украины.',
+            ),
         ],
     },
     'en': {
-        'title': 'Turnkey website development in Ukraine | PrometeyLabs',
+        'title': 'Website Development in Kyiv from €150 | PrometeyLabs',
         'description': (
-            'Turnkey websites: landing pages €150–€300, corporate sites €350–€500, '
-            'online stores from €650. Price and deadline are fixed in the contract. '
-            'Lifetime code warranty and 1 year of free support.'
+            'Turnkey website development in Kyiv and across Ukraine: landing page €150–300, '
+            'corporate site €350–500, online store from €650. Price and deadline in contract.'
         ),
         'crumb': 'Website development',
         'faq_h2': 'Common questions about website development',
@@ -417,6 +432,14 @@ RS = {
             (
                 'What is the warranty?',
                 'Lifetime code warranty and 1 year of free support. It includes fixing technical errors, keeping the code working, a response to critical technical failures, and matching the specification. It does not include new functions, design updates, or integrations with new services.',
+            ),
+            (
+                'Do you only work with Kyiv?',
+                'No. We are based in Kyiv, but we build websites for clients across Ukraine and abroad. All work is done online: brief, design approval, contract and launch.',
+            ),
+            (
+                'Do you build websites for government bodies and through tenders?',
+                'Yes. We work with government bodies and take part in tenders. For example, we built the official portal of the Federation of Trade Unions of Ukraine.',
             ),
         ],
     },

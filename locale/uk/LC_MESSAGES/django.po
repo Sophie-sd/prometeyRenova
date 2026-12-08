@@ -5454,9 +5454,6 @@ msgstr ""
 msgid "РНОКПП 3770706565"
 msgstr ""
 
-msgctxt "footer-legal"
-msgid "Київ, бульвар Тараса Шевченка 46а"
-msgstr ""
 
 msgid "Цілодобово"
 msgstr ""
@@ -5490,4 +5487,68 @@ msgstr ""
 
 #: templates/components/footer.html templates/components/home_figma/cta.html
 msgid "Офіс: Пн–Пт 10:00–18:00 · онлайн — цілодобово"
+msgstr ""
+
+# SEO TZ1 PR2 — /rozrobka-sajtiv/ prices table, Kyiv block, footer legal
+
+msgctxt "rs-prices"
+msgid "Ціна"
+msgstr ""
+
+msgid "Строк"
+msgstr ""
+
+msgctxt "rs-prices"
+msgid "Що входить"
+msgstr ""
+
+msgid "Тип сайту"
+msgstr ""
+
+msgid "макет, верстка, форма заявки, адаптив"
+msgstr ""
+
+msgid "структура сторінок, адмінка, адаптив, базове SEO"
+msgstr ""
+
+msgctxt "rs-prices"
+msgid "Інтернет-магазин"
+msgstr ""
+
+msgid "каталог, кошик, оплата, Нова Пошта, адмінка"
+msgstr ""
+
+msgid "Веб-додаток / SaaS"
+msgstr ""
+
+msgid "за ТЗ"
+msgstr ""
+
+msgid "Розробка сайтів у Києві та по всій Україні"
+msgstr ""
+
+msgid "PrometeyLabs — веб-студія з Києва. Ми розробляємо сайти для бізнесу в Києві та по всій Україні: зустрічаємось онлайн або в нашому офісі в Києві, а договір, оплата й передача доступів можуть проходити дистанційно. Серед наших проєктів — офіційний портал Федерації профспілок України, сайти для підрядників, дистриб'юторів і локального бізнесу."
+msgstr ""
+
+msgid "Адреса:"
+msgstr ""
+
+msgctxt "rs-kyiv"
+msgid "Ми в Google Картах"
+msgstr ""
+
+msgid "створення інтернет-магазину"
+msgstr ""
+
+msgid "розробка Telegram-бота"
+msgstr ""
+
+msgid "скільки коштує сайт в Україні: реальні ціни"
+msgstr ""
+
+msgid "Ціну й строк фіксуємо в договорі. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
+msgstr ""
+
+msgctxt "footer-legal"
+msgid "Київ, бульвар Тараса Шевченка, 46А"
 msgstr ""

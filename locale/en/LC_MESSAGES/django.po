@@ -10398,9 +10398,6 @@ msgstr "FOP Dmytrenko Sofiia Dmytrivna"
 msgid "РНОКПП 3770706565"
 msgstr "Tax ID (RNOKPP) 3770706565"
 
-msgctxt "footer-legal"
-msgid "Київ, бульвар Тараса Шевченка 46а"
-msgstr "Kyiv, 46a Taras Shevchenko Blvd"
 
 msgid "Цілодобово"
 msgstr "24/7"
@@ -11143,3 +11140,67 @@ msgstr "Google reviews"
 #: templates/components/footer.html templates/components/home_figma/cta.html
 msgid "Офіс: Пн–Пт 10:00–18:00 · онлайн — цілодобово"
 msgstr "Office: Mon–Fri 10:00–18:00 · online 24/7"
+
+# SEO TZ1 PR2 — /rozrobka-sajtiv/ prices table, Kyiv block, footer legal
+
+msgctxt "rs-prices"
+msgid "Ціна"
+msgstr "Price"
+
+msgid "Строк"
+msgstr "Timeline"
+
+msgctxt "rs-prices"
+msgid "Що входить"
+msgstr "What's included"
+
+msgid "Тип сайту"
+msgstr "Website type"
+
+msgid "макет, верстка, форма заявки, адаптив"
+msgstr "design mockup, front-end build, lead form, responsive layout"
+
+msgid "структура сторінок, адмінка, адаптив, базове SEO"
+msgstr "page structure, admin panel, responsive layout, basic SEO"
+
+msgctxt "rs-prices"
+msgid "Інтернет-магазин"
+msgstr "Online store"
+
+msgid "каталог, кошик, оплата, Нова Пошта, адмінка"
+msgstr "catalog, cart, payment, Nova Poshta, admin panel"
+
+msgid "Веб-додаток / SaaS"
+msgstr "Web app / SaaS"
+
+msgid "за ТЗ"
+msgstr "per specification"
+
+msgid "Розробка сайтів у Києві та по всій Україні"
+msgstr "Website development in Kyiv and across Ukraine"
+
+msgid "PrometeyLabs — веб-студія з Києва. Ми розробляємо сайти для бізнесу в Києві та по всій Україні: зустрічаємось онлайн або в нашому офісі в Києві, а договір, оплата й передача доступів можуть проходити дистанційно. Серед наших проєктів — офіційний портал Федерації профспілок України, сайти для підрядників, дистриб'юторів і локального бізнесу."
+msgstr "PrometeyLabs is a web studio from Kyiv. We build websites for businesses in Kyiv and across Ukraine: we meet online or at our office in Kyiv, and the contract, payment and handover of access can be done remotely. Our projects include the official portal of the Federation of Trade Unions of Ukraine and websites for contractors, distributors and local businesses."
+
+msgid "Адреса:"
+msgstr "Address:"
+
+msgctxt "rs-kyiv"
+msgid "Ми в Google Картах"
+msgstr "We are on Google Maps"
+
+msgid "створення інтернет-магазину"
+msgstr "online store development"
+
+msgid "розробка Telegram-бота"
+msgstr "Telegram bot development"
+
+msgid "скільки коштує сайт в Україні: реальні ціни"
+msgstr "how much a website costs in Ukraine: real prices"
+
+msgid "Ціну й строк фіксуємо в договорі. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
+msgstr "Price and deadline are fixed in the contract. Payment is split into stages, with no overpayment and no hidden terms. For stores and corporate sites — up to 15 payments."
+
+msgctxt "footer-legal"
+msgid "Київ, бульвар Тараса Шевченка, 46А"
+msgstr "Kyiv, Taras Shevchenko Blvd, 46A"
