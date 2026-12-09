@@ -14,20 +14,9 @@
         {% if why_prices_table %}
         <div class="pl-rs-pt-slot">
             {% include 'fx/rs_prices_table.html' %}
-            <section class="pl-rs-inc" aria-labelledby="pl-rs-inc-title">
-                <h3 class="pl-rs-inc__title" id="pl-rs-inc-title">{% trans "У кожен проєкт входить" %}</h3>
-                <ul class="pl-rs-inc__list">
-                    <li class="pl-rs-inc__item">{% trans "індивідуальний дизайн" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "адаптивна версія" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "адмінпанель" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "базова SEO-підготовка" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "аналітика" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "домен і SSL" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "розгортання на сервері" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "навчання роботі з адмінкою" %}</li>
-                    <li class="pl-rs-inc__item">{% trans "гарантійна підтримка" %}</li>
-                </ul>
-            </section>
+            <div class="pl-rs-inc">
+                <p class="pl-rs-inc__text"><strong>{% trans "У кожен проєкт входить:" %}</strong> {% trans "індивідуальний дизайн, адаптивна версія, адмінпанель, базова SEO-підготовка, аналітика, домен і SSL, розгортання на сервері, навчання роботі з адмінкою та гарантійна підтримка." %}</p>
+            </div>
             <p class="pl-rs-pt__note">{% trans "Ціну й строк фіксуємо в договорі, а точний перелік робіт — у ТЗ до нього. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів." %}</p>
         </div>
         {% else %}<article class="hf-card hf-card--why">

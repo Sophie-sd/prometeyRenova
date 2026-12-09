@@ -111,4 +111,18 @@
 
     initCarousel();
     Array.prototype.forEach.call(root.querySelectorAll('[data-pl-rs-cms]'), initCms);
+
+    /* Price-table "read more": class + aria-expanded only. Document delegation
+       survives the HTMX OOB swap of #fx-rs-prices. */
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        var button = target.closest('.pl-rs-pt__more');
+        if (!button || !root.contains(button)) return;
+        var cell = button.closest('td');
+        if (!cell) return;
+        var open = button.getAttribute('aria-expanded') !== 'true';
+        cell.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
 })();

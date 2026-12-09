@@ -1,6 +1,8 @@
 {% load i18n fx_tags %}
 {% trans "Ціна і строк" as col_price %}
 {% trans "Що входить" context "rs-prices" as col_incl %}
+{% trans "Читати більше" as more_label %}
+{% trans "Згорнути" as less_label %}
 <table id="fx-rs-prices" class="pl-rs-pt"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>
     <caption class="pl-rs-pt__caption">{% trans "Середні діапазони цін:" %}</caption>
     <colgroup>
@@ -17,29 +19,47 @@
     </thead>
     <tbody>
         <tr>
-            <th scope="row">{% trans "Лендінг" %}</th>
+            <th scope="row"><span class="pl-rs-pt__link pl-rs-pt__name">{% trans "Лендінг" %}</span></th>
             <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 150 300 %}, {% trans "3–7 днів" %}</td>
-            <td data-label="{{ col_incl }}">{% trans "структура під ваші цілі, форма заявки" %}</td>
+            <td data-label="{{ col_incl }}">
+                <p class="pl-rs-pt__clamp">{% trans "Розробка структури сайту під ваші цілі, індивідуальний дизайн, форма заявки, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                </button>
+            </td>
         </tr>
         <tr>
-            <th scope="row">{% trans "Корпоративний сайт" %}</th>
+            <th scope="row"><a class="pl-rs-pt__link" href="{% url 'corporate_website_v2' %}">{% trans "Корпоративний сайт" %}</a></th>
             <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 350 500 %}, {% trans "7–14 днів" %}</td>
-            <td data-label="{{ col_incl }}">{% trans "карта сайту з погодженням, форми заявок" %}</td>
+            <td data-label="{{ col_incl }}">
+                <p class="pl-rs-pt__clamp">{% trans "Продумана карта сайту з погодженням структури, індивідуальний дизайн, форми заявок, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                </button>
+            </td>
         </tr>
         <tr>
             <th scope="row"><a class="pl-rs-pt__link" href="{% url 'internet_shop_v2' %}">{% trans "Інтернет-магазин" context "rs-prices" %}</a></th>
             <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_from 650 %}, {% trans "14–21 день" %}</td>
             <td data-label="{{ col_incl }}">
-                <p class="pl-rs-pt__incl">{% trans "каталог з розумною фільтрацією, картки товарів, кошик, міні-CRM для замовлень, юридичні сторінки." %}</p>
-                <p class="pl-rs-pt__extra">{% trans "За потреби: онлайн-оплата, служби доставки, імпорт товарів і допомога з наповненням" %}</p>
+                <p class="pl-rs-pt__clamp">{% trans "Продумана карта сайту, каталог з категоріями та розумною фільтрацією, картки товарів, кошик і оформлення замовлення, адміністративна панель з міні-CRM для обробки замовлень, юридичні сторінки, індивідуальний дизайн, адаптивна версія, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка. Можемо реалізувати онлайн-оплату на сайті, інтеграцію зі службами доставки, масовий імпорт товарів і допомогу з наповненням каталогу." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                </button>
             </td>
         </tr>
         <tr>
-            <th scope="row">{% trans "Веб-додаток / SaaS" %}</th>
+            <th scope="row"><span class="pl-rs-pt__link pl-rs-pt__name">{% trans "Веб-додаток / SaaS" %}</span></th>
             <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 1500 5000 %}, {% trans "14–30 днів" %}</td>
             <td data-label="{{ col_incl }}">
-                <p class="pl-rs-pt__incl">{% trans "ТЗ і проєктування логіки, функціонал за ТЗ." %}</p>
-                <p class="pl-rs-pt__extra">{% trans "За потреби: кабінети, ролі, інтеграції" %}</p>
+                <p class="pl-rs-pt__clamp">{% trans "Аналіз задачі й технічне завдання, проєктування логіки та структури, індивідуальний дизайн інтерфейсу, розробка функціоналу за ТЗ, адміністративна панель, підключення аналітики, розгортання на сервері, навчання роботі з системою, гарантійна підтримка. За потреби можемо реалізувати особистий кабінет, ролі користувачів та інтеграції з потрібними сервісами." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                </button>
             </td>
         </tr>
     </tbody>

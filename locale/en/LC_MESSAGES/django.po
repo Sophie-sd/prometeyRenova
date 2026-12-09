@@ -11150,60 +11150,33 @@ msgstr "What's included"
 msgid "Тип сайту"
 msgstr "Website type"
 
-msgid "структура під ваші цілі, форма заявки"
-msgstr "structure tailored to your goals, lead form"
+msgid "Розробка структури сайту під ваші цілі, індивідуальний дизайн, форма заявки, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка."
+msgstr "Site structure built around your goals, custom design, lead form, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, warranty support."
 
-msgid "карта сайту з погодженням, форми заявок"
-msgstr "sitemap agreed with you, lead forms"
+msgid "Продумана карта сайту з погодженням структури, індивідуальний дизайн, форми заявок, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка."
+msgstr "Well-planned sitemap with structure approval, custom design, lead forms, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, warranty support."
 
 msgctxt "rs-prices"
 msgid "Інтернет-магазин"
 msgstr "Online store"
 
-msgid "каталог з розумною фільтрацією, картки товарів, кошик, міні-CRM для замовлень, юридичні сторінки."
-msgstr "catalog with smart filtering, product pages, cart, mini-CRM for orders, legal pages."
-
-msgid "За потреби: онлайн-оплата, служби доставки, імпорт товарів і допомога з наповненням"
-msgstr "If needed: online payment, delivery services, product import and help with filling the catalog"
+msgid "Продумана карта сайту, каталог з категоріями та розумною фільтрацією, картки товарів, кошик і оформлення замовлення, адміністративна панель з міні-CRM для обробки замовлень, юридичні сторінки, індивідуальний дизайн, адаптивна версія, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка. Можемо реалізувати онлайн-оплату на сайті, інтеграцію зі службами доставки, масовий імпорт товарів і допомогу з наповненням каталогу."
+msgstr "Well-planned sitemap, catalog with categories and smart filtering, product pages, cart and checkout, admin panel with a mini-CRM for order processing, legal pages, custom design, responsive version, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, warranty support. We can also implement online payment, delivery service integration, bulk product import and help with filling the catalog."
 
 msgid "Веб-додаток / SaaS"
 msgstr "Web app / SaaS"
 
-msgid "ТЗ і проєктування логіки, функціонал за ТЗ."
-msgstr "specification and logic design, functionality per specification."
+msgid "Аналіз задачі й технічне завдання, проєктування логіки та структури, індивідуальний дизайн інтерфейсу, розробка функціоналу за ТЗ, адміністративна панель, підключення аналітики, розгортання на сервері, навчання роботі з системою, гарантійна підтримка. За потреби можемо реалізувати особистий кабінет, ролі користувачів та інтеграції з потрібними сервісами."
+msgstr "Task analysis and specification, logic and structure design, custom interface design, functionality development per specification, admin panel, analytics setup, server deployment, system training, warranty support. If needed, we can implement user accounts, user roles and integrations with the services you need."
 
-msgid "За потреби: кабінети, ролі, інтеграції"
-msgstr "If needed: user accounts, roles, integrations"
+msgid "У кожен проєкт входить:"
+msgstr "Every project includes:"
 
-msgid "У кожен проєкт входить"
-msgstr "Every project includes"
+msgid "індивідуальний дизайн, адаптивна версія, адмінпанель, базова SEO-підготовка, аналітика, домен і SSL, розгортання на сервері, навчання роботі з адмінкою та гарантійна підтримка."
+msgstr "custom design, responsive version, admin panel, basic SEO setup, analytics, domain and SSL, server deployment, admin panel training and warranty support."
 
-msgid "індивідуальний дизайн"
-msgstr "custom design"
-
-msgid "адаптивна версія"
-msgstr "responsive version"
-
-msgid "адмінпанель"
-msgstr "admin panel"
-
-msgid "базова SEO-підготовка"
-msgstr "basic SEO setup"
-
-msgid "аналітика"
-msgstr "analytics"
-
-msgid "домен і SSL"
-msgstr "domain and SSL"
-
-msgid "розгортання на сервері"
-msgstr "server deployment"
-
-msgid "навчання роботі з адмінкою"
-msgstr "admin panel training"
-
-msgid "гарантійна підтримка"
-msgstr "warranty support"
+msgid "Читати більше"
+msgstr "Read more"
 
 msgid "Розробка сайтів у Києві та по всій Україні"
 msgstr "Website development in Kyiv and across Ukraine"
