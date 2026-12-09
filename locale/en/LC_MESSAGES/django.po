@@ -11179,8 +11179,8 @@ msgstr "per specification"
 msgid "Розробка сайтів у Києві та по всій Україні"
 msgstr "Website development in Kyiv and across Ukraine"
 
-msgid "PrometeyLabs — веб-студія з Києва. Ми розробляємо сайти для бізнесу в Києві та по всій Україні: зустрічаємось онлайн або в нашому офісі в Києві, а договір, оплата й передача доступів можуть проходити дистанційно. Серед наших проєктів — офіційний портал Федерації профспілок України, сайти для підрядників, дистриб'юторів і локального бізнесу."
-msgstr "PrometeyLabs is a web studio from Kyiv. We build websites for businesses in Kyiv and across Ukraine: we meet online or at our office in Kyiv, and the contract, payment and handover of access can be done remotely. Our projects include the official portal of the Federation of Trade Unions of Ukraine and websites for contractors, distributors and local businesses."
+msgid "PrometeyLabs — веб-студія з Києва. Ми розробляємо сайти для бізнесу в Києві та по всій Україні: зустрічаємось онлайн або в нашому офісі в Києві, а договір, оплата і передача доступів можуть відбуватися дистанційно. Серед наших проєктів — офіційний портал Федерації профспілок України, сайти для підрядників, дистриб'юторів і локального бізнесу."
+msgstr "PrometeyLabs is a web studio from Kyiv. We build websites for businesses in Kyiv and across Ukraine: we meet online or at our office in Kyiv, and the contract, payment and handover of access can take place remotely. Our projects include the official portal of the Federation of Trade Unions of Ukraine and websites for contractors, distributors and local businesses."
 
 msgid "Адреса:"
 msgstr "Address:"
@@ -11195,8 +11195,8 @@ msgstr "online store development"
 msgid "розробка Telegram-бота"
 msgstr "Telegram bot development"
 
-msgid "скільки коштує сайт в Україні: реальні ціни"
-msgstr "how much a website costs in Ukraine: real prices"
+msgid "скільки коштує сайт у 2026 — детальний розбір"
+msgstr "how much a website costs in 2026 — a detailed breakdown"
 
 msgid "Ціну й строк фіксуємо в договорі. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
 msgstr "Price and deadline are fixed in the contract. Payment in stages; for stores and corporate sites, in instalments of up to 15 payments."
