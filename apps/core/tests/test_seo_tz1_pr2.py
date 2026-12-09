@@ -88,7 +88,7 @@ class SeoTz1PageTests(TestCase):
         table = html[html.index('<table id="fx-rs-prices"'):]
         table = table[:table.index('</table>')]
         self.assertEqual(table.count('<caption'), 1)
-        self.assertEqual(table.count('scope="col"'), 4)
+        self.assertEqual(table.count('scope="col"'), 3)
         self.assertEqual(table.count('scope="row"'), 4)
         tbody = table[table.index('<tbody>'):table.index('</tbody>')]
         self.assertEqual(tbody.count('<tr'), 4)

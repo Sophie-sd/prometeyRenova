@@ -2377,10 +2377,28 @@
     border-radius: 0 200px 200px 0;
 }
 
+.pl-rs-pt__col-type { width: 22%; }
+.pl-rs-pt__col-price { width: 28%; }
+.pl-rs-pt__col-incl { width: 50%; }
+
 .pl-rs-pt__price {
     color: var(--hf-orange);
     font-size: 20px;
     letter-spacing: -0.6px;
+}
+
+.pl-rs-pt__incl,
+.pl-rs-pt__extra {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.pl-rs-pt__extra {
+    margin-top: 8px;
+    color: var(--hf-gray);
+    font-weight: 400;
 }
 
 .pl-rs-pt__link {
@@ -2398,12 +2416,64 @@
 }
 
 .pl-rs-pt__note {
-    margin: 4px 0 0;
+    margin: 16px 0 0;
     max-width: 46em;
     color: var(--hf-gray);
     font-size: 16px;
     font-weight: 400;
     line-height: 1.45;
+}
+
+.pl-rs-inc {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--hf-orange);
+    border-radius: var(--hf-radius-card);
+    background: var(--hf-card-bg);
+}
+
+.pl-rs-inc__title {
+    margin: 0;
+    color: var(--hf-white);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.66px;
+    line-height: 1.2;
+}
+
+.pl-rs-inc__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pl-rs-inc__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: var(--hf-row-bg);
+    color: var(--hf-white);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+.pl-rs-inc__item::before {
+    content: "";
+    flex: 0 0 8px;
+    width: 8px;
+    height: 14px;
+    margin-top: 4px;
+    border-right: 2px solid var(--hf-orange);
+    border-bottom: 2px solid var(--hf-orange);
+    transform: rotate(45deg);
 }
 
 .pl-rs-kyiv .pl-rs-blocks__h2 {
@@ -2448,13 +2518,21 @@
     list-style: none;
 }
 
+@media (min-width: 768px) {
+    .pl-rs-inc__list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1024px) {
+    .pl-rs-inc__list { grid-template-columns: 1fr 1fr 1fr; }
+}
+
 @media (min-width: 1100px) {
     .pl-rs-hf .pl-rs-pt-slot {
         grid-column: span 2;
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 640px) {
     .pl-rs-pt,
     .pl-rs-pt tbody,
     .pl-rs-pt tr,
@@ -2492,6 +2570,8 @@
     }
 
     .pl-rs-pt tbody th {
+        color: var(--hf-white);
+        font-size: 18px;
         border-radius: 16px 16px 0 0;
     }
 

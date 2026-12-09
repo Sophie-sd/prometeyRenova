@@ -1,41 +1,46 @@
 {% load i18n fx_tags %}
-{% trans "Ціна" context "rs-prices" as col_price %}
-{% trans "Строк" as col_time %}
+{% trans "Ціна і строк" as col_price %}
 {% trans "Що входить" context "rs-prices" as col_incl %}
 <table id="fx-rs-prices" class="pl-rs-pt"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>
     <caption class="pl-rs-pt__caption">{% trans "Середні діапазони цін:" %}</caption>
+    <colgroup>
+        <col class="pl-rs-pt__col-type">
+        <col class="pl-rs-pt__col-price">
+        <col class="pl-rs-pt__col-incl">
+    </colgroup>
     <thead>
         <tr>
             <th scope="col">{% trans "Тип сайту" %}</th>
             <th scope="col">{{ col_price }}</th>
-            <th scope="col">{{ col_time }}</th>
             <th scope="col">{{ col_incl }}</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <th scope="row">{% trans "Лендінг" %}</th>
-            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 150 300 %}</td>
-            <td data-label="{{ col_time }}">{% trans "3–7 днів" %}</td>
-            <td data-label="{{ col_incl }}">{% trans "макет, верстка, форма заявки, адаптив" %}</td>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 150 300 %}, {% trans "3–7 днів" %}</td>
+            <td data-label="{{ col_incl }}">{% trans "структура під ваші цілі, форма заявки" %}</td>
         </tr>
         <tr>
             <th scope="row">{% trans "Корпоративний сайт" %}</th>
-            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 350 500 %}</td>
-            <td data-label="{{ col_time }}">{% trans "7–14 днів" %}</td>
-            <td data-label="{{ col_incl }}">{% trans "структура сторінок, адмінка, адаптив, базове SEO" %}</td>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 350 500 %}, {% trans "7–14 днів" %}</td>
+            <td data-label="{{ col_incl }}">{% trans "карта сайту з погодженням, форми заявок" %}</td>
         </tr>
         <tr>
             <th scope="row"><a class="pl-rs-pt__link" href="{% url 'internet_shop_v2' %}">{% trans "Інтернет-магазин" context "rs-prices" %}</a></th>
-            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_from 650 %}</td>
-            <td data-label="{{ col_time }}">{% trans "14–21 день" %}</td>
-            <td data-label="{{ col_incl }}">{% trans "каталог, кошик, оплата, Нова Пошта, адмінка" %}</td>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_from 650 %}, {% trans "14–21 день" %}</td>
+            <td data-label="{{ col_incl }}">
+                <p class="pl-rs-pt__incl">{% trans "каталог з розумною фільтрацією, картки товарів, кошик, міні-CRM для замовлень, юридичні сторінки." %}</p>
+                <p class="pl-rs-pt__extra">{% trans "За потреби: онлайн-оплата, служби доставки, імпорт товарів і допомога з наповненням" %}</p>
+            </td>
         </tr>
         <tr>
             <th scope="row">{% trans "Веб-додаток / SaaS" %}</th>
-            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 1500 5000 %}</td>
-            <td data-label="{{ col_time }}">{% trans "14–30 днів" %}</td>
-            <td data-label="{{ col_incl }}">{% trans "за ТЗ" %}</td>
+            <td class="pl-rs-pt__price" data-label="{{ col_price }}">{% fx_range 1500 5000 %}, {% trans "14–30 днів" %}</td>
+            <td data-label="{{ col_incl }}">
+                <p class="pl-rs-pt__incl">{% trans "ТЗ і проєктування логіки, функціонал за ТЗ." %}</p>
+                <p class="pl-rs-pt__extra">{% trans "За потреби: кабінети, ролі, інтеграції" %}</p>
+            </td>
         </tr>
     </tbody>
 </table>

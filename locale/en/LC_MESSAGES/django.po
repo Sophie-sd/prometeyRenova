@@ -11144,37 +11144,66 @@ msgstr "Office: Mon–Fri 10:00–18:00 · online 24/7"
 # SEO TZ1 PR2 — /rozrobka-sajtiv/ prices table, Kyiv block, footer legal
 
 msgctxt "rs-prices"
-msgid "Ціна"
-msgstr "Price"
-
-msgid "Строк"
-msgstr "Timeline"
-
-msgctxt "rs-prices"
 msgid "Що входить"
 msgstr "What's included"
 
 msgid "Тип сайту"
 msgstr "Website type"
 
-msgid "макет, верстка, форма заявки, адаптив"
-msgstr "design mockup, front-end build, lead form, responsive layout"
+msgid "структура під ваші цілі, форма заявки"
+msgstr "structure tailored to your goals, lead form"
 
-msgid "структура сторінок, адмінка, адаптив, базове SEO"
-msgstr "page structure, admin panel, responsive layout, basic SEO"
+msgid "карта сайту з погодженням, форми заявок"
+msgstr "sitemap agreed with you, lead forms"
 
 msgctxt "rs-prices"
 msgid "Інтернет-магазин"
 msgstr "Online store"
 
-msgid "каталог, кошик, оплата, Нова Пошта, адмінка"
-msgstr "catalog, cart, payment, Nova Poshta, admin panel"
+msgid "каталог з розумною фільтрацією, картки товарів, кошик, міні-CRM для замовлень, юридичні сторінки."
+msgstr "catalog with smart filtering, product pages, cart, mini-CRM for orders, legal pages."
+
+msgid "За потреби: онлайн-оплата, служби доставки, імпорт товарів і допомога з наповненням"
+msgstr "If needed: online payment, delivery services, product import and help with filling the catalog"
 
 msgid "Веб-додаток / SaaS"
 msgstr "Web app / SaaS"
 
-msgid "за ТЗ"
-msgstr "per specification"
+msgid "ТЗ і проєктування логіки, функціонал за ТЗ."
+msgstr "specification and logic design, functionality per specification."
+
+msgid "За потреби: кабінети, ролі, інтеграції"
+msgstr "If needed: user accounts, roles, integrations"
+
+msgid "У кожен проєкт входить"
+msgstr "Every project includes"
+
+msgid "індивідуальний дизайн"
+msgstr "custom design"
+
+msgid "адаптивна версія"
+msgstr "responsive version"
+
+msgid "адмінпанель"
+msgstr "admin panel"
+
+msgid "базова SEO-підготовка"
+msgstr "basic SEO setup"
+
+msgid "аналітика"
+msgstr "analytics"
+
+msgid "домен і SSL"
+msgstr "domain and SSL"
+
+msgid "розгортання на сервері"
+msgstr "server deployment"
+
+msgid "навчання роботі з адмінкою"
+msgstr "admin panel training"
+
+msgid "гарантійна підтримка"
+msgstr "warranty support"
 
 msgid "Розробка сайтів у Києві та по всій Україні"
 msgstr "Website development in Kyiv and across Ukraine"
@@ -11198,8 +11227,8 @@ msgstr "Telegram bot development"
 msgid "скільки коштує сайт у 2026 — детальний розбір"
 msgstr "how much a website costs in 2026 — a detailed breakdown"
 
-msgid "Ціну й строк фіксуємо в договорі. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
-msgstr "Price and deadline are fixed in the contract. Payment in stages; for stores and corporate sites, in instalments of up to 15 payments."
+msgid "Ціну й строк фіксуємо в договорі, а точний перелік робіт — у ТЗ до нього. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
+msgstr "Price and deadline are fixed in the contract, and the exact scope of work in its specification. Payment in stages; for stores and corporate sites, in instalments of up to 15 payments."
 
 msgctxt "footer-legal"
 msgid "Київ, бульвар Тараса Шевченка, 46А"
