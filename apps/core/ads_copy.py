@@ -283,10 +283,11 @@ RS = {
                 'corporate',
             ),
         ],
-        'guarantee_h2': 'Гарантія 90 днів на код',
+        'guarantee_h2': 'Гарантія на код',
         'guarantee': (
-            'Гарантія 90 календарних днів на код від дня запуску сайту на вашому домені й хостингу: '
-            'безкоштовно виправляємо помилки коду, через які не працює функція з ТЗ. '
+            'На всі наші сайти й продукти діє гарантія на код. '
+            'Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. '
+            'Нові функції та зміни дизайну обговорюємо окремо. '
             'Включає: виправлення технічних помилок, '
             'підтримку працездатності коду, реакцію на критичні технічні збої, відповідність функціоналу ТЗ. '
             'Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами.'
@@ -316,7 +317,7 @@ RS = {
             *_FAQ_BUILDER['uk'],
             (
                 'Яка гарантія?',
-                'Гарантія 90 календарних днів на код від дня запуску сайту на вашому домені й хостингу: безкоштовно виправляємо помилки коду, через які не працює функція з ТЗ.',
+                'На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо.',
             ),
             (
                 'Ви працюєте лише з Києвом?',
@@ -358,10 +359,11 @@ RS = {
                 'corporate',
             ),
         ],
-        'guarantee_h2': 'Гарантия 90 дней на код',
+        'guarantee_h2': 'Гарантия на код',
         'guarantee': (
-            'Гарантия 90 календарных дней на код со дня запуска сайта на вашем домене и хостинге: '
-            'бесплатно исправляем ошибки кода, из-за которых не работает функция из ТЗ. '
+            'На все наши сайты и продукты действует гарантия на код. '
+            'Если после запуска обнаружится ошибка в коде или функция из ТЗ работает не так, как согласовано, мы бесплатно её исправим. '
+            'Новые функции и изменения дизайна обсуждаем отдельно. '
             'Включает: исправление технических ошибок, '
             'поддержку работоспособности кода, реакцию на критические технические сбои, соответствие функционала ТЗ. '
             'Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами.'
@@ -391,7 +393,7 @@ RS = {
             *_FAQ_BUILDER['ru'],
             (
                 'Какая гарантия?',
-                'Гарантия 90 календарных дней на код со дня запуска сайта на вашем домене и хостинге: бесплатно исправляем ошибки кода, из-за которых не работает функция из ТЗ.',
+                'На все наши сайты и продукты действует гарантия на код. Если после запуска обнаружится ошибка в коде или функция из ТЗ работает не так, как согласовано, мы бесплатно её исправим. Новые функции и изменения дизайна обсуждаем отдельно.',
             ),
             (
                 'Вы работаете только с Киевом?',
@@ -409,10 +411,11 @@ RS = {
             'Turnkey website development in Kyiv and across Ukraine: landing page €150–300, '
             'corporate site €350–500, online store from €650. Price and deadline in contract.'
         ),
-        'guarantee_h2': '90-day code warranty',
+        'guarantee_h2': 'Code warranty',
         'guarantee': (
-            'A 90-day code warranty from the day the site goes live on your domain and hosting: '
-            'we fix, free of charge, any code errors that stop a feature from the brief from working. '
+            'All our websites and products come with a code warranty. '
+            'If a code error turns up after launch or a feature from the brief does not work as agreed, we fix it free of charge. '
+            'New features and design changes are discussed separately. '
             'It includes fixing technical errors, keeping the code working, a response to critical technical failures, '
             'and matching the specification. It does not include new functions, design updates, or integrations with new services.'
         ),
@@ -442,7 +445,7 @@ RS = {
             *_FAQ_BUILDER['en'],
             (
                 'What is the warranty?',
-                'A 90-day code warranty from the day the site goes live on your domain and hosting: we fix, free of charge, any code errors that stop a feature from the brief from working.',
+                'All our websites and products come with a code warranty. If a code error turns up after launch or a feature from the brief does not work as agreed, we fix it free of charge. New features and design changes are discussed separately.',
             ),
             (
                 'Do you only work with Kyiv?',
