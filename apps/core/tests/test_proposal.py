@@ -249,7 +249,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(names[1], ('Преміум', Decimal('1500.00'), True))
         self.assertEqual(names[2], ('Платінум', Decimal('4000.00'), False))
         self.assertEqual(names[3], ('Перенесення реклами', Decimal('100.00'), False))
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(Proposal.objects.filter(slug='shop-sad-gorod-a7f3', title=proposal.title).exists())
 
     def test_ecom_b_seed_is_a_separate_shop_page(self):
@@ -283,7 +283,7 @@ class ProposalSeedTests(TestCase):
             ('Преміум', Decimal('1500.00'), True),
             ('Платінум', Decimal('3200.00'), False),
         ])
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertEqual(proposal.modules.count(), 6)
         # seed copies static/proposal/img/seal-on-dark.webp into media as proposals/<slug>/hero*.webp
         self.assertTrue(proposal.hero_image)
@@ -345,7 +345,7 @@ class ProposalSeedTests(TestCase):
             ('Односторінковий лендінг', Decimal('350.00'), False),
             ('Корпоративний сайт', Decimal('500.00'), True),
         ])
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(CorpSite.objects.filter(proposal=proposal).exists())
         call_command('seed_proposal_agro_prom', no_demo=True)
         kept = Proposal.objects.get(slug='shop-agro-prom-a7f3')
@@ -394,7 +394,7 @@ class ProposalSeedTests(TestCase):
             ('Базовий', Decimal('400.00'), False),
             ('Сайт + ADS', Decimal('600.00'), True),
         ])
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertEqual(proposal.cta_label, 'Почати проєкт')
         self.assertFalse(LandingSite.objects.filter(proposal=proposal).exists())
         call_command('seed_proposal_sanitary', no_demo=True)
@@ -439,7 +439,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(package.name, 'Інтернет-магазин під ключ')
         self.assertEqual(package.price, Decimal('900.00'))
         self.assertFalse(package.is_recommended)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(DemoShop.objects.filter(proposal=proposal).exists())
         call_command('seed_proposal_advocate', no_demo=True)
         kept = Proposal.objects.get(slug='landing-advocate-a7f3')
@@ -487,7 +487,7 @@ class ProposalSeedTests(TestCase):
             ('Преміум', Decimal('2700.00'), True),
             ('Платінум', Decimal('4200.00'), False),
         ])
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(DemoShop.objects.filter(proposal=proposal).exists())
         call_command('seed_proposal_locks', no_demo=True)
         kept = Proposal.objects.get(slug='shop-locks-a7f3')
@@ -532,7 +532,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(package.price, Decimal('1000.00'))
         self.assertEqual(package.duration, '30 днів')
         self.assertFalse(package.is_recommended)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(DemoShop.objects.filter(proposal=proposal).exists())
         call_command('seed_proposal_4isp', no_demo=True)
         kept = Proposal.objects.get(slug='shop-4isp-a7f3')
@@ -578,7 +578,7 @@ class ProposalSeedTests(TestCase):
         self.assertIn('1 100', package.scope)
         self.assertEqual(package.duration, '30–35 днів')
         self.assertFalse(package.is_recommended)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(DemoShop.objects.filter(proposal=proposal).exists())
         call_command('seed_proposal_classic', no_demo=True)
         kept = Proposal.objects.get(slug='shop-classic-a7f3')
@@ -625,7 +625,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(package.price, Decimal('1500.00'))
         self.assertEqual(package.duration, '40 днів')
         self.assertFalse(package.is_recommended)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(CorpSite.objects.filter(proposal=proposal).exists())
         call_command('seed_proposal_lingerie', no_demo=True)
         kept = Proposal.objects.get(slug='shop-lingerie-a7f3')
@@ -678,7 +678,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(package.price, Decimal('1200.00'))
         self.assertEqual(package.duration, '30 днів')
         self.assertFalse(package.is_recommended)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertEqual(DemoShop.objects.filter(proposal=proposal).count(), 1)
         shop = DemoShop.objects.get(proposal=proposal)
         self.assertTrue(shop.slug.startswith('outerwear-'))
@@ -706,7 +706,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(package.price, Decimal('950.00'))
         self.assertEqual(package.duration, '31 робочий день')
         self.assertFalse(package.is_recommended)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertEqual(DemoShop.objects.filter(proposal=proposal).count(), 1)
         shop = DemoShop.objects.get(proposal=proposal)
         self.assertEqual(shop.name, 'Demo Shop')
@@ -743,7 +743,7 @@ class ProposalSeedTests(TestCase):
             ('Турбо-Старт', Decimal('1200.00'), False),
         ])
         self.assertFalse(proposal.packages.filter(is_recommended=True).exists())
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertEqual(DemoShop.objects.filter(proposal=proposal).count(), 1)
         shop = DemoShop.objects.get(proposal=proposal)
         self.assertEqual(shop.name, 'Demo Shop')
@@ -778,8 +778,8 @@ class ProposalSeedTests(TestCase):
             ('PREMIUM', Decimal('2500.00'), '30 днів', True),
             ('PLATINUM', Decimal('4200.00'), '30–45 днів', False),
         ])
-        self.assertIn('пожиттєву гарантію на код', proposal.guarantee_html)
-        self.assertIn('1 рік безкоштовної підтримки', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
+        self.assertIn('безкоштовно її виправимо', proposal.guarantee_html)
         self.assertNotIn('гарантійної підтримки', proposal.guarantee_html)
         self.assertTrue(proposal.hero_image)
         self.assertTrue(proposal.hero_public_url)
@@ -798,8 +798,8 @@ class ProposalSeedTests(TestCase):
         self.assertContains(kp, 'не версія вашого сайту')
         self.assertContains(kp, shop.get_absolute_url())
         self.assertEqual(kp['X-Robots-Tag'], 'noindex, nofollow')
-        self.assertContains(kp, 'пожиттєву гарантію на код')
-        self.assertContains(kp, '1 рік безкоштовної підтримки')
+        self.assertContains(kp, 'гарантія на код')
+        self.assertContains(kp, 'безкоштовно її виправимо')
 
     def test_sanvit_seed_is_corporate_catalog_with_one_corp_demo(self):
         from apps.demoshop.services.provision import provision_demo_shop
@@ -829,7 +829,7 @@ class ProposalSeedTests(TestCase):
             ('Платінум пакет', Decimal('3500.00'), False),
         ])
         self.assertFalse(proposal.packages.filter(is_recommended=True).exists())
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(DemoShop.objects.filter(proposal=proposal).exists())
         self.assertEqual(CorpSite.objects.filter(proposal=proposal).count(), 1)
         site = CorpSite.objects.get(proposal=proposal)
@@ -866,7 +866,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(package.duration, '3 тижні')
         self.assertFalse(package.is_recommended)
         self.assertIn('500–800', package.scope)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertEqual(DemoShop.objects.filter(proposal=proposal).count(), 1)
         self.assertFalse(CorpSite.objects.filter(proposal=proposal).exists())
         shop = DemoShop.objects.get(proposal=proposal)
@@ -901,7 +901,7 @@ class ProposalSeedTests(TestCase):
         self.assertEqual(package.duration, '21 день')
         self.assertFalse(package.is_recommended)
         self.assertIn('650–750', package.scope)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(DemoShop.objects.filter(proposal=proposal).exists())
         self.assertEqual(CorpSite.objects.filter(proposal=proposal).count(), 1)
         site = CorpSite.objects.get(proposal=proposal)
@@ -940,7 +940,7 @@ class ProposalSeedTests(TestCase):
             ('Сайт + рекламний кабінет', Decimal('850.00'), False),
         ])
         self.assertIn('замість 950', proposal.packages.get(price=Decimal('850.00')).scope)
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertFalse(DemoShop.objects.filter(proposal=proposal).exists())
         self.assertEqual(CorpSite.objects.filter(proposal=proposal).count(), 1)
         site = CorpSite.objects.get(proposal=proposal)
@@ -992,7 +992,7 @@ class ProposalSeedTests(TestCase):
             ('Сайт з авторським дизайном', Decimal('800.00'), '25 днів', False),
         ])
         self.assertFalse(proposal.packages.filter(is_recommended=True).exists())
-        self.assertIn('пожиттєву гарантію', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
         self.assertIn('нестабільних сторонніх плагінів', proposal.guarantee_html)
         proposal.hero_image = ''
         self.assertIn('seal-on-dark.webp', proposal.hero_public_url)

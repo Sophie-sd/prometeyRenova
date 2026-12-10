@@ -90,7 +90,7 @@
       "name": "{% trans "Що з підтримкою після запуску?" %}",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "{% trans "Пожиттєва гарантія на код: техбаги з нашої вини виправляємо безкоштовно без обмеження строку. Плюс 1 рік безкоштовної підтримки, як в оферті. Нові функції й сторонні API в гарантію не входять." %}"
+        "text": "{% trans "На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо." %}"
       }
     }
   ]
@@ -121,7 +121,7 @@
                 </div>
                 <p class="tgf-hero__meta">
                     {% trans "Що далі: після брифу надішлемо орієнтир по сценарію та інтеграціях — без публічного прайса." %}<br>
-                    <a href="{% url 'offer' %}">{% trans "Оферта" %}</a> · {% trans "після оплати код і токен — у замовника" %} · {% trans "пожиттєва гарантія на код + 1 рік безкоштовної підтримки" %}
+                    <a href="{% url 'offer' %}">{% trans "Оферта" %}</a> · {% trans "після оплати код і токен — у замовника" %} · {% trans "гарантія на код" %}
                 </p>
             </div>
         </div>
@@ -189,7 +189,7 @@
             <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Розробка та підключення сервісів" %}</span><span class="tgf-step__num" aria-hidden="true">03</span></li>
             <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Тест гілок і крайніх випадків" %}</span><span class="tgf-step__num" aria-hidden="true">04</span></li>
             <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Запуск і передача доступів" %}</span><span class="tgf-step__num" aria-hidden="true">05</span></li>
-            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Гарантійний супровід за офертою" %}</span><span class="tgf-step__num" aria-hidden="true">06</span></li>
+            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Гарантія на код" %}</span><span class="tgf-step__num" aria-hidden="true">06</span></li>
         </ol>
     </section>
 
@@ -276,9 +276,9 @@
             <details class="tgf-faq__item"><summary>{% trans "Де хоститься бот і хто володіє кодом після оплати?" %}</summary><p>{% trans "Після повної оплати передаємо доступи, токен і код — як в оферті. Хостинг: ваш сервер або узгоджена інфраструктура." %}</p></details>
             <details class="tgf-faq__item"><summary>{% trans "Чи робите AI-відповіді в Telegram?" %}</summary><p>{% trans "Додаємо за запитом і з межами: бот не вигадує ціни чи наявність поза базою знань." %}</p></details>
             <details class="tgf-faq__item"><summary>{% trans "Як відбувається оплата проєкту?" %}</summary><p>{% trans "Етапами за договором. За потреби — покупка частинами monobank (окрема сторінка)." %} <a href="{% url 'monobank_chastynamy' %}">{% trans "Покупка частинами monobank" %}</a></p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Що з підтримкою після запуску?" %}</summary><p>{% trans "Пожиттєва гарантія на код: техбаги з нашої вини виправляємо безкоштовно без обмеження строку. Плюс 1 рік безкоштовної підтримки, як в оферті. Нові функції й сторонні API в гарантію не входять." %}</p></details>
+            <details class="tgf-faq__item"><summary>{% trans "Що з підтримкою після запуску?" %}</summary><p>{% trans "На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо." %}</p></details>
         </div>
-        <p class="tgf-faq__legal">{% trans "Як у публічній оферті: пожиттєва гарантія на код (баги з нашої вини виправляємо безкоштовно, без обмеження строку) і 1 рік безкоштовної підтримки." %} <a href="{% url 'offer' %}">{% trans "Оферта" %}</a></p>
+        <p class="tgf-faq__legal">{% trans "На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо." %} <a href="{% url 'offer' %}">{% trans "Оферта" %}</a></p>
     </section>
 
     <section class="tgf-lead tgf-wrap" id="pl-bot-form" aria-labelledby="pl-bot-form-title">

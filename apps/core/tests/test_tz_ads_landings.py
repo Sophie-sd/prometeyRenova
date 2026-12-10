@@ -159,7 +159,7 @@ class AdsLandingSeoTests(TestCase):
         self.assertIn('id="process"', html)
         self.assertIn('Часті питання про розробку сайтів', html)
         self.assertIn('"FAQPage"', html)
-        self.assertIn('5,0 ★ на Google\u00a0· 51 відгук\u00a0· 50+ запущених проєктів', html)
+        self.assertIn('5,0 ★ на Google\u00a0· 60+ відгуків\u00a0· 50+ запущених проєктів', html)
         self.assertIn('Відгуки клієнтів на Google', html)
 
     def test_home_has_no_dorobka_link(self):

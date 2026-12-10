@@ -64,14 +64,11 @@
         {% if not why_prices_table %}
         <article class="hf-card hf-card--why">
             {% trans "Гарантія включає" as t3 %}{% include 'components/home_figma/_tag.html' with label=t3 %}
-            <h3 class="hf-card__title">{% trans "Пожиттєва гарантія на код і рік безкоштовної підтримки" %}</h3>
+            <h3 class="hf-card__title">{% trans "Гарантія на код" %}</h3>
             <ul class="hf-rows">
-                <li class="hf-row"><span class="hf-row__key">{% trans "Виправлення технічних помилок" %}</span></li>
-                <li class="hf-row"><span class="hf-row__key">{% trans "Підтримку працездатності коду" %}</span></li>
-                <li class="hf-row"><span class="hf-row__key">{% trans "Реакцію на критичні технічні збої" %}</span></li>
-                <li class="hf-row"><span class="hf-row__key">{% trans "Відповідність функціоналу ТЗ" %}</span></li>
+                <li class="hf-row"><span class="hf-row__key">{% trans "Безкоштовно виправляємо помилки коду після запуску" %}</span></li>
+                <li class="hf-row"><span class="hf-row__key">{% trans "Нові функції та зміни дизайну обговорюємо окремо" %}</span></li>
             </ul>
-            {% trans "Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами" as n3 %}{% include 'components/home_figma/_note.html' with text=n3 %}
         </article>
         {% endif %}
     </div>

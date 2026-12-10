@@ -39,8 +39,8 @@ class AvtotovaryPromProposalTests(TestCase):
         self.assertIn('460 €', payments[1].title)
         self.assertIn('184 €/міс', payments[2].title)
         self.assertIn('до 5 платежів', payments[2].title)
-        self.assertIn('пожиттєву гарантію на код', proposal.guarantee_html)
-        self.assertIn('1 рік безкоштовної підтримки', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
+        self.assertIn('безкоштовно її виправимо', proposal.guarantee_html)
         self.assertIn('office@prometeylabs.com', proposal.intro_html)
 
     def test_migration_wording_rules(self):

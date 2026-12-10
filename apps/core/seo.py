@@ -59,17 +59,17 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
     ('home', 'uk'): (
         'Розробка сайтів під ключ і Telegram-ботів | PrometeyLabs',
         'Сайти під ключ: лендінги, корпоративні сайти, магазини та Telegram-боти. '
-        'Ціна і строк у договорі, пожиттєва гарантія на код і 1 рік безкоштовної підтримки.',
+        'Ціна і строк у договорі, гарантія на код. 50+ запущених проєктів. Без плагінів.',
     ),
     ('home', 'ru'): (
         'Разработка сайтов под ключ и Telegram-ботов | PrometeyLabs',
         'Сайты под ключ: лендинги, корпоративные сайты, магазины и Telegram-боты. '
-        'Цена и срок в договоре, пожизненная гарантия на код и 1 год бесплатной поддержки.',
+        'Цена и срок в договоре, гарантия на код. 50+ запущенных проектов. Без плагинов.',
     ),
     ('home', 'en'): (
         'Turnkey Website Development & Telegram Bots | PrometeyLabs',
         'Turnkey websites: landing pages, corporate sites, online stores and Telegram bots. '
-        'Fixed price and deadline, lifetime code warranty and 1 year of free support.',
+        'Fixed price and deadline, code warranty. The admin panel stays yours.',
     ),
     ('internet_shop_v2', 'uk'): ('Інтернет-магазин під ключ від 650 € — запуск за 3 тижні', None),
     ('internet_shop_v2', 'ru'): ('Интернет-магазин под ключ от 650 € — запуск за 3 недели', None),
@@ -81,17 +81,17 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
     ('corporate_website_v2', 'uk'): (
         'Корпоративний сайт під ключ від 350 €, лендінг від 150 €',
         'Корпоративні сайти та лендінги під ключ: лендінг 150–300 € за 3–7 днів, сайт 350–500 € '
-        'за 7–14 днів. Пожиттєва гарантія на код і 1 рік безкоштовної підтримки.',
+        'за 7–14 днів. Технічне SEO, швидке завантаження, гарантія на код.',
     ),
     ('corporate_website_v2', 'ru'): (
         'Корпоративный сайт под ключ от 350 €, лендинг от 150 €',
         'Корпоративные сайты и лендинги под ключ: лендинг 150–300 € за 3–7 дней, сайт 350–500 € '
-        'за 7–14 дней. Пожизненная гарантия на код и 1 год бесплатной поддержки.',
+        'за 7–14 дней. Техническое SEO, быстрая загрузка, гарантия на код.',
     ),
     ('corporate_website_v2', 'en'): (
         'Turnkey Corporate Website & Landing Pages | PrometeyLabs',
         'Turnkey corporate websites and landing pages: landing €150–€300 in 3–7 days, website '
-        '€350–€500 in 7–14 days. Lifetime code warranty and 1 year of free support.',
+        '€350–€500 in 7–14 days. Technical SEO, fast loading and a code warranty.',
     ),
     ('telegram_bot', 'uk'): (
         'Розробка Telegram-бота під ключ для бізнесу | PrometeyLabs',
