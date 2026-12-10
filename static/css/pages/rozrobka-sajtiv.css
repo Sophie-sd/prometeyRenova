@@ -2873,7 +2873,12 @@ a.pl-rs-pt__name:focus-visible { color: var(--hf-white); }
     .pl-rs-pt__row.is-open .pl-rs-pt__clamp { grid-row: 4; }
 }
 
-.pl-rs-kyiv { margin-bottom: 51px; }
+/* Same section rhythm as .pl-rs-blocks / .pl-rs__section: 40px, 72px from 768. */
+.pl-rs-kyiv { margin-top: 40px; margin-bottom: 51px; }
+
+@media (min-width: 768px) {
+    .pl-rs-kyiv { margin-top: 72px; }
+}
 
 .pl-rs-kyiv__card {
     position: relative;
