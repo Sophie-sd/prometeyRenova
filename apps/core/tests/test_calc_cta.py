@@ -78,7 +78,7 @@ class CalcCtaLandingTests(TestCase):
         for page, entry in CALC_CTA.items():
             with self.subTest(page=page):
                 # ads: hero «Отримати…» / «Получить…», не «Розрахувати» / «Рассчитать».
-                if page == 'ads':
+                if page in ('ads', 'shopping'):
                     self.assertTrue(entry['uk']['label'].startswith('Отримати'))
                     self.assertTrue(entry['ru']['label'].startswith('Получить'))
                 else:
