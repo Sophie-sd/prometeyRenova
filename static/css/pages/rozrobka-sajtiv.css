@@ -2625,6 +2625,7 @@ a.pl-rs-pt__name:focus-visible { color: var(--hf-white); }
     flex: 0 0 18px;
     width: 18px;
     height: 18px;
+    object-fit: contain;
 }
 
 .pl-rs-pt__chevron--less { transform: rotate(180deg); }
@@ -2677,7 +2678,7 @@ a.pl-rs-pt__name:focus-visible { color: var(--hf-white); }
 
 @media (min-width: 1100px) {
     .pl-rs-why__row {
-        grid-template-columns: minmax(0, 865px) minmax(0, 441px);
+        grid-template-columns: minmax(0, 865fr) minmax(0, 441fr);
     }
 }
 

@@ -136,7 +136,7 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertIn('Лендинг <span class="pl-rs__acc">от 150 €', root)
         self.assertNotIn('id="pl-rs-hero-form"', html)
         self.assertNotIn('Рассчитаем стоимость вашего сайта', root)
-        self.assertIn('Пожизненная гарантия на код, <span class="pl-rs__acc">1 год бесплатной поддержки</span>.', root)
+        self.assertIn('Гарантия <span class="pl-rs__acc">90 дней на код</span>.', root)
         self.assertIn('5,0 ★ в Google\u00a0· 51 отзыв\u00a0· 50+ запущенных проектов', root)
         self.assertNotIn('data-always="true"', html)
         self.assertNotIn('pl-rs__trust-admin', root)
