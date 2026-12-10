@@ -370,8 +370,6 @@ body.pl-bot-body .main-content { max-width: 100%; overflow-x: clip; }
     font-size: 16px; font-weight: 400; line-height: normal; letter-spacing: -0.32px; color: var(--tgf-gray);
 }
 .tgf-faq__item p a { color: var(--tgf-orange); }
-.tgf-faq__legal { width: 790px; max-width: 100%; margin: 24px auto 0; font-size: 14px; font-weight: 400; color: var(--tgf-gray); text-align: center; }
-.tgf-faq__legal a { color: var(--tgf-orange); }
 
 /* ---------- Lead form (немає у Figma; стилізовано за мовою макета) ---------- */
 .tgf-lead { margin-top: 120px; scroll-margin-top: 100px; }
