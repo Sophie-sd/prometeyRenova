@@ -118,10 +118,11 @@ class RozrobkaStructureTests(TestCase):
                 markers = [
                     'pl-rs__section--services', 'id="types"', 'id="guarantee"',
                     'pl-rs__section--admin', 'id="contacts"', 'pl-rs__floats', 'ФОП',
-                    'href="/corporate-website-v2/#', 'href="/internet-shop-v2/#', '/telegram-bot/#pl-bot-incl',
+                    'href="/corporate-website-v2/#', 'href="/internet-shop-v2/#', '#pakety',
                 ]
                 for marker in markers:
                     self.assertNotIn(marker, main)
+                self.assertIn('/telegram-bot/', main)
 
     def test_calc_ctas_scroll_to_embedded_calc(self):
         for lang, path in PAGES.items():

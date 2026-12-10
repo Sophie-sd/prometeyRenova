@@ -1,6 +1,7 @@
 """Telegram-bot money page: routes, sitemap, i18n, form."""
 import json
 import re
+from html import unescape
 
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
@@ -157,7 +158,7 @@ class TelegramBotPageTests(TestCase):
             [item['acceptedAnswer']['text'] for item in faq],
             [item['a'] for item in pairs],
         )
-        main = html[html.index('<main'):html.index('</main>')]
+        main = unescape(html[html.index('<main'):html.index('</main>')])
         for item in pairs:
             self.assertIn(item['q'], main)
             self.assertIn(item['a'], main)
