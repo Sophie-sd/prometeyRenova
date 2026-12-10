@@ -17,7 +17,7 @@ NEW_FAQ = {
     'uk': (
         (
             'Ви працюєте лише з Києвом?',
-            'Ні. Ми з Києва, але робимо сайти для клієнтів по всій Україні й за кордоном. Уся робота йде онлайн: бриф, погодження дизайну, договір і запуск.',
+            'Ні. Ми з Києва, але робимо сайти по всій Україні й за кордоном. Зустрічі — в офісі або онлайн, а бриф, договір і запуск можна провести дистанційно.',
         ),
         (
             'Чи робите сайти для державних установ і за тендерами?',
@@ -27,7 +27,7 @@ NEW_FAQ = {
     'ru': (
         (
             'Вы работаете только с Киевом?',
-            'Нет. Мы из Киева, но делаем сайты для клиентов по всей Украине и за рубежом. Вся работа идёт онлайн: бриф, согласование дизайна, договор и запуск.',
+            'Нет. Мы из Киева, но делаем сайты по всей Украине и за рубежом. Встречи — в офисе или онлайн, а бриф, договор и запуск можно провести дистанционно.',
         ),
         (
             'Делаете ли вы сайты для государственных учреждений и по тендерам?',
@@ -37,7 +37,7 @@ NEW_FAQ = {
     'en': (
         (
             'Do you only work with Kyiv?',
-            'No. We are based in Kyiv, but we build websites for clients across Ukraine and abroad. All work is done online: brief, design approval, contract and launch.',
+            'No. We are based in Kyiv, but we build websites across Ukraine and abroad. Meetings take place at our office or online, and the brief, contract and launch can be handled remotely.',
         ),
         (
             'Do you build websites for government bodies and through tenders?',
@@ -114,22 +114,27 @@ class SeoTz1PageTests(TestCase):
                 self.assertEqual(html.count('<h1'), 1)
                 self.assertLess(html.index('id="rs-kyiv"'), html.index('id="rs-reviews"'))
                 block = _section(html, 'rs-kyiv')
-                self.assertIn('Київ, бульвар Тараса Шевченка, 46А', block)
+                addresses = {
+                    'uk': 'Київ, бульвар Тараса Шевченка, 46А',
+                    'ru': 'Киев, бульвар Тараса Шевченко, 46А',
+                    'en': 'Kyiv, Taras Shevchenko Blvd, 46A',
+                }
+                self.assertIn(addresses[lang], block)
                 self.assertIn('+38 (063) 952-05-65', block)
-                self.assertNotIn('tel:', block)
+                self.assertIn('tel:+380639520565', block)
                 self.assertNotIn('60+', block)
                 self.assertNotIn('#', block)
-                links = re.search(r'<ul class="pl-rs-kyiv__links">(.*?)</ul>', block, re.S).group(1)
-                hrefs = re.findall(r'href="([^"]+)"', links)
+                hrefs = re.findall(r'href="([^"]+)"', block)
+                self.assertEqual(sum('maps.google.com' in href for href in hrefs), 2)
+                self.assertIn('tel:+380639520565', hrefs)
                 self.assertIn('/internet-shop-v2/', ''.join(hrefs))
                 self.assertIn('/telegram-bot/', ''.join(hrefs))
                 if lang == 'uk':
-                    self.assertEqual(len(hrefs), 3)
+                    self.assertEqual(len(hrefs), 6)
                     self.assertTrue(any(ARTICLE in href for href in hrefs))
                 else:
-                    # Q3: ru/en copies of the article are noindex, so the item is omitted.
-                    self.assertEqual(len(hrefs), 2)
-                    self.assertNotIn(ARTICLE, links)
+                    self.assertEqual(len(hrefs), 5)
+                    self.assertFalse(any(ARTICLE in href for href in hrefs))
                 maps = re.search(r'<a [^>]*href="(https://maps\.google\.com/maps\?cid=14470082583700063662)"[^>]*>', block)
                 self.assertIsNotNone(maps)
                 tag = maps.group(0)

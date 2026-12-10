@@ -72,7 +72,7 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertNotIn('pl-rs__floats', html)
         self.assertNotIn('fx-soft-float-', html)
         # canon warranty wording (wins over the ТЗ «рік підтримки безкоштовно»)
-        self.assertIn('Пожиттєва гарантія на код, <span class="pl-rs__acc">1 рік безкоштовної підтримки</span>.', root)
+        self.assertIn('Гарантія <span class="pl-rs__acc">90 днів на код</span>.', root)
         self.assertNotIn('1 рік гарантії', html)
         self.assertNotIn('5 років', root)
         self.assertNotIn('індивідуально', root)

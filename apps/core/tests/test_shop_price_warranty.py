@@ -111,11 +111,11 @@ class WarrantyLifetimeTests(TestCase):
     def test_lifetime_and_support_claims_present(self):
         checks = {
             # ТЗ 27.10.2026: hero lead uses the canon wording; «Чому варто обрати» card comes from home
-            '/rozrobka-sajtiv/': ('Пожиттєва гарантія на код, <span class="pl-rs__acc">1 рік безкоштовної підтримки</span>',
-                                  'Пожиттєва гарантія на код і рік безкоштовної підтримки'),
-            '/ru/rozrobka-sajtiv/': ('Пожизненная гарантия на код, <span class="pl-rs__acc">1 год бесплатной поддержки</span>',
-                                     'Пожизненная гарантия на код и год бесплатной поддержки'),
-            '/en/rozrobka-sajtiv/': ('Lifetime code warranty and 1 year of free support',),
+            '/rozrobka-sajtiv/': ('Гарантія <span class="pl-rs__acc">90 днів на код</span>',
+                                  'Гарантія 90 днів на код'),
+            '/ru/rozrobka-sajtiv/': ('Гарантия <span class="pl-rs__acc">90 дней на код</span>',
+                                     'Гарантия 90 дней на код'),
+            '/en/rozrobka-sajtiv/': ('90-day code warranty',),
             '/corporate-website-v2/': ('Пожиттєва гарантія на код · 1 рік підтримки безкоштовно',
                                        'Безкоштовна підтримка після запуску'),
             '/ru/corporate-website-v2/': ('Пожизненная гарантия на код · 1 год поддержки бесплатно',

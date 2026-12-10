@@ -119,10 +119,10 @@
         if (!target || !target.closest) return;
         var button = target.closest('.pl-rs-pt__more');
         if (!button || !root.contains(button)) return;
-        var cell = button.closest('td');
-        if (!cell) return;
+        var row = button.closest('tr');
+        if (!row) return;
         var open = button.getAttribute('aria-expanded') !== 'true';
-        cell.classList.toggle('is-open', open);
+        row.classList.toggle('is-open', open);
         button.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 })();

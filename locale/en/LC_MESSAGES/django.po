@@ -6016,11 +6016,10 @@ msgstr "Turnkey website development in Ukraine | PrometeyLabs"
 msgid ""
 "Розробка сайтів будь-якої складності під ключ: лендінги від 150 €, "
 "корпоративні від 350 €, магазини від 650 €. Бюджет і строки у договорі, "
-"пожиттєва гарантія на код і рік підтримки безкоштовно. Отримати консультацію."
+"гарантія 90 днів на код. Отримати консультацію."
 msgstr ""
 "Turnkey websites of any complexity: landings from €150, corporate sites from "
-"€350, stores from €650. Budget and timeline in the contract, lifetime code "
-"warranty and 1 year of free support. Get a consultation."
+"€350, stores from €650. Budget and timeline in the contract, 90-day code warranty. Get a consultation."
 
 #: templates/pages/rozrobka-sajtiv.html
 msgid ""
@@ -6105,12 +6104,12 @@ msgstr ""
 msgid ""
 "Розробка сайтів будь-якої складності під ключ: лендінги 150–300 €, "
 "корпоративні 350–500 €, магазини від 650 €, платформи 1 500–5 000 €. Бюджет і"
-" строки у договорі, пожиттєва гарантія на код і рік підтримки безкоштовно. "
+" строки у договорі, гарантія 90 днів на код. "
 "Отримати консультацію."
 msgstr ""
 "Turnkey websites of any complexity: landings €150–€300, corporate €350–€500, "
 "online stores from €650, platforms €1,500–€5,000. Budget and timeline in the "
-"contract, lifetime code warranty and 1 year of free support. Get a "
+"contract, 90-day code warranty. Get a "
 "consultation."
 
 msgid "Лендінг"
@@ -10386,8 +10385,8 @@ msgstr "and a cost estimate"
 msgid "Спеціалісти PrometeyLabs мають роки практики у веб-розробці, дизайні, інтеграціях, мобільних додатках та інтернет-маркетингу. Це гарантує, що ваш проєкт буде реалізований системно, технологічно та з розумінням бізнес-задач."
 msgstr "PrometeyLabs specialists have years of practice in web development, design, integrations, mobile apps and internet marketing. This means your project is delivered systematically, with the right technology and a clear understanding of the business task."
 
-msgid "<span class=\"pl-rs-mline\">Лендінг <span class=\"pl-rs__acc\">від 150 €</span>,</span> <span class=\"pl-rs-mline\">корпоративний сайт <span class=\"pl-rs__acc\">від 350 €</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">інтернет-магазин <span class=\"pl-rs__acc\">від 650 €</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\">Пожиттєва гарантія на код, <span class=\"pl-rs__acc\">1 рік безкоштовної підтримки</span>.</span>"
-msgstr "<span class=\"pl-rs-mline\">A landing page <span class=\"pl-rs__acc\">from €150</span>,</span> <span class=\"pl-rs-mline\">a corporate website <span class=\"pl-rs__acc\">from €350</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">an online store <span class=\"pl-rs__acc\">from €650</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\">Lifetime code warranty and <span class=\"pl-rs__acc\">1 year of free support</span>.</span>"
+msgid "<span class=\"pl-rs-mline\">Лендінг <span class=\"pl-rs__acc\">від 150 €</span>,</span> <span class=\"pl-rs-mline\">корпоративний сайт <span class=\"pl-rs__acc\">від 350 €</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">інтернет-магазин <span class=\"pl-rs__acc\">від 650 €</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\">Гарантія <span class=\"pl-rs__acc\">90 днів на код</span>.</span>"
+msgstr "<span class=\"pl-rs-mline\">A landing page <span class=\"pl-rs__acc\">from €150</span>,</span> <span class=\"pl-rs-mline\">a corporate website <span class=\"pl-rs__acc\">from €350</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">an online store <span class=\"pl-rs__acc\">from €650</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\"><span class=\"pl-rs__acc\">90-day code warranty</span>.</span>"
 
 msgid "Менеджер передзвонить за 15 хвилин, цілодобово"
 msgstr "A manager will call you back within 15 minutes, 24/7"
@@ -11150,55 +11149,52 @@ msgstr "What's included"
 msgid "Тип сайту"
 msgstr "Website type"
 
-msgid "Розробка структури сайту під ваші цілі, індивідуальний дизайн, форма заявки, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка."
-msgstr "Site structure built around your goals, custom design, lead form, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, warranty support."
+msgid "Розробка структури сайту під ваші цілі, індивідуальний дизайн, форма заявки, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія 90 днів на код."
+msgstr "Site structure built around your goals, custom design, lead form, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, 90-day code warranty."
 
-msgid "Продумана карта сайту з погодженням структури, індивідуальний дизайн, форми заявок, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка."
-msgstr "Well-planned sitemap with structure approval, custom design, lead forms, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, warranty support."
+msgid "Продумана карта сайту з погодженням структури, індивідуальний дизайн, форми заявок, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія 90 днів на код."
+msgstr "Well-planned sitemap with structure approval, custom design, lead forms, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, 90-day code warranty."
 
 msgctxt "rs-prices"
 msgid "Інтернет-магазин"
 msgstr "Online store"
 
-msgid "Продумана карта сайту, каталог з категоріями та розумною фільтрацією, картки товарів, кошик і оформлення замовлення, адміністративна панель з міні-CRM для обробки замовлень, юридичні сторінки, індивідуальний дизайн, адаптивна версія, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантійна підтримка. Можемо реалізувати онлайн-оплату на сайті, інтеграцію зі службами доставки, масовий імпорт товарів і допомогу з наповненням каталогу."
-msgstr "Well-planned sitemap, catalog with categories and smart filtering, product pages, cart and checkout, admin panel with a mini-CRM for order processing, legal pages, custom design, responsive version, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, warranty support. We can also implement online payment, delivery service integration, bulk product import and help with filling the catalog."
+msgid "Продумана карта сайту, каталог з категоріями та розумною фільтрацією, картки товарів, кошик і оформлення замовлення, адміністративна панель з міні-CRM для обробки замовлень, юридичні сторінки, індивідуальний дизайн, адаптивна версія, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія 90 днів на код. Можемо реалізувати онлайн-оплату на сайті, інтеграцію зі службами доставки, масовий імпорт товарів і допомогу з наповненням каталогу."
+msgstr "Well-planned sitemap, catalog with categories and smart filtering, product pages, cart and checkout, admin panel with a mini-CRM for order processing, legal pages, custom design, responsive version, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, 90-day code warranty. We can also implement online payment, delivery service integration, bulk product import and help with filling the catalog."
 
 msgid "Веб-додаток / SaaS"
 msgstr "Web app / SaaS"
 
-msgid "Аналіз задачі й технічне завдання, проєктування логіки та структури, індивідуальний дизайн інтерфейсу, розробка функціоналу за ТЗ, адміністративна панель, підключення аналітики, розгортання на сервері, навчання роботі з системою, гарантійна підтримка. За потреби можемо реалізувати особистий кабінет, ролі користувачів та інтеграції з потрібними сервісами."
-msgstr "Task analysis and specification, logic and structure design, custom interface design, functionality development per specification, admin panel, analytics setup, server deployment, system training, warranty support. If needed, we can implement user accounts, user roles and integrations with the services you need."
+msgid "Аналіз задачі й технічне завдання, проєктування логіки та структури, індивідуальний дизайн інтерфейсу, розробка функціоналу за ТЗ, адміністративна панель, підключення аналітики, розгортання на сервері, навчання роботі з системою, гарантія 90 днів на код. За потреби можемо реалізувати особистий кабінет, ролі користувачів та інтеграції з потрібними сервісами."
+msgstr "Task analysis and specification, logic and structure design, custom interface design, functionality development per specification, admin panel, analytics setup, server deployment, system training, 90-day code warranty. If needed, we can implement user accounts, user roles and integrations with the services you need."
 
 msgid "У кожен проєкт входить:"
 msgstr "Every project includes:"
 
-msgid "індивідуальний дизайн, адаптивна версія, адмінпанель, базова SEO-підготовка, аналітика, домен і SSL, розгортання на сервері, навчання роботі з адмінкою та гарантійна підтримка."
-msgstr "custom design, responsive version, admin panel, basic SEO setup, analytics, domain and SSL, server deployment, admin panel training and warranty support."
+msgid "індивідуальний дизайн, адаптивна версія, адмінпанель, базова SEO-підготовка, аналітика, домен і SSL, розгортання на сервері, навчання роботі з адмінкою та гарантія 90 днів на код."
+msgstr "custom design, responsive version, admin panel, basic SEO setup, analytics, domain and SSL, server deployment, admin panel training and 90-day code warranty."
 
 msgid "Читати більше"
 msgstr "Read more"
 
-msgid "Розробка сайтів у Києві та по всій Україні"
-msgstr "Website development in Kyiv and across Ukraine"
+msgid "Розробка сайтів у Києві, по Україні та за кордоном"
+msgstr "Website development in Kyiv, across Ukraine and abroad"
 
-msgid "PrometeyLabs — веб-студія з Києва. Ми розробляємо сайти для бізнесу в Києві та по всій Україні: зустрічаємось онлайн або в нашому офісі в Києві, а договір, оплата і передача доступів можуть відбуватися дистанційно. Серед наших проєктів — офіційний портал Федерації профспілок України, сайти для підрядників, дистриб'юторів і локального бізнесу."
-msgstr "PrometeyLabs is a web studio from Kyiv. We build websites for businesses in Kyiv and across Ukraine: we meet online or at our office in Kyiv, and the contract, payment and handover of access can take place remotely. Our projects include the official portal of the Federation of Trade Unions of Ukraine and websites for contractors, distributors and local businesses."
-
-msgid "Адреса:"
-msgstr "Address:"
+msgid "Наш офіс у Києві, а працюємо з клієнтами по всій Україні та з інших країн. Зустрічі проводимо в офісі або онлайн, усі етапи фіксуємо в договорі."
+msgstr "Our office is in Kyiv, and we work with clients across Ukraine and from other countries. Meetings take place at our office or online, and every stage is set out in the contract."
 
 msgctxt "rs-kyiv"
 msgid "Ми в Google Картах"
 msgstr "We are on Google Maps"
 
-msgid "створення інтернет-магазину"
-msgstr "online store development"
+msgid "Створення інтернет-магазину"
+msgstr "Online store development"
 
-msgid "розробка Telegram-бота"
+msgid "Розробка Telegram-бота"
 msgstr "Telegram bot development"
 
-msgid "скільки коштує сайт у 2026 — детальний розбір"
-msgstr "how much a website costs in 2026 — a detailed breakdown"
+msgid "Скільки коштує сайт у 2026"
+msgstr "How much a website costs in 2026"
 
 msgid "Ціну й строк фіксуємо в договорі, а точний перелік робіт — у ТЗ до нього. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
 msgstr "Price and deadline are fixed in the contract, and the exact scope of work in its specification. Payment in stages; for stores and corporate sites, in instalments of up to 15 payments."
@@ -11206,3 +11202,14 @@ msgstr "Price and deadline are fixed in the contract, and the exact scope of wor
 msgctxt "footer-legal"
 msgid "Київ, бульвар Тараса Шевченка, 46А"
 msgstr "Kyiv, Taras Shevchenko Blvd, 46A"
+
+# Figma 2026-12 why/kyiv
+
+msgid "Гарантія 90 днів на код"
+msgstr "90-day code warranty"
+
+msgid "Google Карта"
+msgstr "Google Maps"
+
+msgid "Детальний розбір"
+msgstr "Detailed breakdown"

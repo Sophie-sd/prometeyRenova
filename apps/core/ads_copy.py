@@ -283,9 +283,11 @@ RS = {
                 'corporate',
             ),
         ],
-        'guarantee_h2': 'Гарантія і підтримка',
+        'guarantee_h2': 'Гарантія 90 днів на код',
         'guarantee': (
-            'Пожиттєва гарантія на код і рік безкоштовної підтримки. Включає: виправлення технічних помилок, '
+            'Гарантія 90 календарних днів на код від дня запуску сайту на вашому домені й хостингу: '
+            'безкоштовно виправляємо помилки коду, через які не працює функція з ТЗ. '
+            'Включає: виправлення технічних помилок, '
             'підтримку працездатності коду, реакцію на критичні технічні збої, відповідність функціоналу ТЗ. '
             'Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами.'
         ),
@@ -314,11 +316,11 @@ RS = {
             *_FAQ_BUILDER['uk'],
             (
                 'Яка гарантія?',
-                'Пожиттєва гарантія на код і рік безкоштовної підтримки. Включає: виправлення технічних помилок, підтримку працездатності коду, реакцію на критичні технічні збої, відповідність функціоналу ТЗ. Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами.',
+                'Гарантія 90 календарних днів на код від дня запуску сайту на вашому домені й хостингу: безкоштовно виправляємо помилки коду, через які не працює функція з ТЗ.',
             ),
             (
                 'Ви працюєте лише з Києвом?',
-                'Ні. Ми з Києва, але робимо сайти для клієнтів по всій Україні й за кордоном. Уся робота йде онлайн: бриф, погодження дизайну, договір і запуск.',
+                'Ні. Ми з Києва, але робимо сайти по всій Україні й за кордоном. Зустрічі — в офісі або онлайн, а бриф, договір і запуск можна провести дистанційно.',
             ),
             (
                 'Чи робите сайти для державних установ і за тендерами?',
@@ -356,9 +358,11 @@ RS = {
                 'corporate',
             ),
         ],
-        'guarantee_h2': 'Гарантия и поддержка',
+        'guarantee_h2': 'Гарантия 90 дней на код',
         'guarantee': (
-            'Пожизненная гарантия на код и год бесплатной поддержки. Включает: исправление технических ошибок, '
+            'Гарантия 90 календарных дней на код со дня запуска сайта на вашем домене и хостинге: '
+            'бесплатно исправляем ошибки кода, из-за которых не работает функция из ТЗ. '
+            'Включает: исправление технических ошибок, '
             'поддержку работоспособности кода, реакцию на критические технические сбои, соответствие функционала ТЗ. '
             'Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами.'
         ),
@@ -387,11 +391,11 @@ RS = {
             *_FAQ_BUILDER['ru'],
             (
                 'Какая гарантия?',
-                'Пожизненная гарантия на код и год бесплатной поддержки. Включает: исправление технических ошибок, поддержку работоспособности кода, реакцию на критические технические сбои, соответствие функционала ТЗ. Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами.',
+                'Гарантия 90 календарных дней на код со дня запуска сайта на вашем домене и хостинге: бесплатно исправляем ошибки кода, из-за которых не работает функция из ТЗ.',
             ),
             (
                 'Вы работаете только с Киевом?',
-                'Нет. Мы из Киева, но делаем сайты для клиентов по всей Украине и за рубежом. Вся работа идёт онлайн: бриф, согласование дизайна, договор и запуск.',
+                'Нет. Мы из Киева, но делаем сайты по всей Украине и за рубежом. Встречи — в офисе или онлайн, а бриф, договор и запуск можно провести дистанционно.',
             ),
             (
                 'Делаете ли вы сайты для государственных учреждений и по тендерам?',
@@ -404,6 +408,13 @@ RS = {
         'description': (
             'Turnkey website development in Kyiv and across Ukraine: landing page €150–300, '
             'corporate site €350–500, online store from €650. Price and deadline in contract.'
+        ),
+        'guarantee_h2': '90-day code warranty',
+        'guarantee': (
+            'A 90-day code warranty from the day the site goes live on your domain and hosting: '
+            'we fix, free of charge, any code errors that stop a feature from the brief from working. '
+            'It includes fixing technical errors, keeping the code working, a response to critical technical failures, '
+            'and matching the specification. It does not include new functions, design updates, or integrations with new services.'
         ),
         'crumb': 'Website development',
         'faq_h2': 'Common questions about website development',
@@ -431,11 +442,11 @@ RS = {
             *_FAQ_BUILDER['en'],
             (
                 'What is the warranty?',
-                'Lifetime code warranty and 1 year of free support. It includes fixing technical errors, keeping the code working, a response to critical technical failures, and matching the specification. It does not include new functions, design updates, or integrations with new services.',
+                'A 90-day code warranty from the day the site goes live on your domain and hosting: we fix, free of charge, any code errors that stop a feature from the brief from working.',
             ),
             (
                 'Do you only work with Kyiv?',
-                'No. We are based in Kyiv, but we build websites for clients across Ukraine and abroad. All work is done online: brief, design approval, contract and launch.',
+                'No. We are based in Kyiv, but we build websites across Ukraine and abroad. Meetings take place at our office or online, and the brief, contract and launch can be handled remotely.',
             ),
             (
                 'Do you build websites for government bodies and through tenders?',

@@ -1,18 +1,60 @@
-{% load i18n %}
+{% load i18n static %}
 {% get_current_language as RS_KYIV_LANG %}
-<section class="pl-rs-blocks pl-rs-kyiv" id="rs-kyiv" aria-labelledby="pl-rs-kyiv-title">
-    <div class="pl-rs__inner">
-        <div class="pl-rs-blocks__head">
-            <h2 class="pl-rs-blocks__h2" id="pl-rs-kyiv-title">{% trans "Розробка сайтів у Києві та по всій Україні" %}</h2>
-            <p class="pl-rs-blocks__lead">{% trans "PrometeyLabs — веб-студія з Києва. Ми розробляємо сайти для бізнесу в Києві та по всій Україні: зустрічаємось онлайн або в нашому офісі в Києві, а договір, оплата і передача доступів можуть відбуватися дистанційно. Серед наших проєктів — офіційний портал Федерації профспілок України, сайти для підрядників, дистриб'юторів і локального бізнесу." %}</p>
+<section class="pl-rs-kyiv hf-wrap" id="rs-kyiv" aria-labelledby="pl-rs-kyiv-title">
+    <div class="pl-rs-kyiv__card">
+        <div class="pl-rs-kyiv__globe" aria-hidden="true">
+            <img class="pl-rs-kyiv__img" src="{% static 'img/rozrobka-figma/why-kyiv/kyiv-globe-880.webp' %}" srcset="{% static 'img/rozrobka-figma/why-kyiv/kyiv-globe-880.webp' %} 880w, {% static 'img/rozrobka-figma/why-kyiv/kyiv-globe.webp' %} 1536w" sizes="(max-width: 640px) 640px, 880px" alt="" width="880" height="587" loading="lazy" decoding="async">
         </div>
-        <p class="pl-rs-kyiv__nap">{% trans "Адреса:" %} Київ, бульвар Тараса Шевченка, 46А · +38 (063) 952-05-65 · <a href="https://maps.google.com/maps?cid=14470082583700063662" target="_blank" rel="noopener">{% trans "Ми в Google Картах" context "rs-kyiv" %}</a></p>
-        <ul class="pl-rs-kyiv__links">
-            <li><a href="{% url 'internet_shop_v2' %}">{% trans "створення інтернет-магазину" %}</a></li>
-            <li><a href="{% url 'telegram_bot' %}">{% trans "розробка Telegram-бота" %}</a></li>
-            {% if RS_KYIV_LANG == 'uk' %}
-            <li><a href="{% url 'blog:blog_detail' slug='skilky-koshtuye-zrobyty-sajt-v-ukrayini-realni-tsiny' %}">{% trans "скільки коштує сайт у 2026 — детальний розбір" %}</a></li>
-            {% endif %}
-        </ul>
+        <div class="pl-rs-kyiv__text">
+            <h2 class="pl-rs-kyiv__heading" id="pl-rs-kyiv-title">{% trans "Розробка сайтів у Києві, по Україні та за кордоном" %}</h2>
+            <p class="pl-rs-kyiv__lead">{% trans "Наш офіс у Києві, а працюємо з клієнтами по всій Україні та з інших країн. Зустрічі проводимо в офісі або онлайн, усі етапи фіксуємо в договорі." %}</p>
+        </div>
+        <div class="pl-rs-kyiv__body">
+            <div class="pl-rs-kyiv__metrics">
+                <a class="pl-rs-kyiv__metric" href="https://maps.google.com/maps?cid=14470082583700063662" target="_blank" rel="noopener">
+                    <span class="pl-rs-kyiv__head">
+                        <span class="pl-rs-kyiv__title">{% trans "Адреса" %}</span>
+                        <img class="pl-rs-kyiv__icon" src="{% static 'images/ct-figma/location.svg' %}" width="24" height="24" alt="">
+                    </span>
+                    <span class="pl-rs-kyiv__value">{% trans "Київ, бульвар Тараса Шевченка, 46А" context "footer-legal" %}</span>
+                </a>
+                <a class="pl-rs-kyiv__metric" href="tel:+380639520565">
+                    <span class="pl-rs-kyiv__head">
+                        <span class="pl-rs-kyiv__title">{% trans "Звʼязок" %}</span>
+                        <img class="pl-rs-kyiv__icon" src="{% static 'images/ct-figma/call.svg' %}" width="24" height="24" alt="">
+                    </span>
+                    <span class="pl-rs-kyiv__value">+38 (063) 952-05-65</span>
+                </a>
+                <a class="pl-rs-kyiv__metric" href="https://maps.google.com/maps?cid=14470082583700063662" target="_blank" rel="noopener">
+                    <span class="pl-rs-kyiv__head">
+                        <span class="pl-rs-kyiv__title">{% trans "Google Карта" %}</span>
+                        <picture>
+                            <source srcset="{% static 'img/rozrobka-figma/why-kyiv/kyiv-google-pin.webp' %}" type="image/webp">
+                            <img class="pl-rs-kyiv__icon pl-rs-kyiv__icon--pin" src="{% static 'img/rozrobka-figma/why-kyiv/kyiv-google-pin.png' %}" width="28" height="35" alt="">
+                        </picture>
+                    </span>
+                    <span class="pl-rs-kyiv__value">{% trans "Ми в Google Картах" context "rs-kyiv" %}</span>
+                </a>
+            </div>
+            <div class="pl-rs-kyiv__actions">
+                <a class="pl-rs-kyiv__btn" href="{% url 'internet_shop_v2' %}">
+                    <span class="pl-rs-kyiv__label">{% trans "Створення інтернет-магазину" %}</span>
+                    <img class="pl-rs-kyiv__icon" src="{% static 'img/rozrobka-figma/why-kyiv/kyiv-icon-buy.svg' %}" width="24" height="24" alt="">
+                </a>
+                <a class="pl-rs-kyiv__btn" href="{% url 'telegram_bot' %}">
+                    <span class="pl-rs-kyiv__label">{% trans "Розробка Telegram-бота" %}</span>
+                    <img class="pl-rs-kyiv__icon" src="{% static 'img/rozrobka-figma/why-kyiv/kyiv-icon-telegram.svg' %}" width="24" height="24" alt="">
+                </a>
+                {% if RS_KYIV_LANG == 'uk' %}
+                <a class="pl-rs-kyiv__btn" href="{% url 'blog:blog_detail' slug='skilky-koshtuye-zrobyty-sajt-v-ukrayini-realni-tsiny' %}">
+                    <span class="pl-rs-kyiv__copy">
+                        <span class="pl-rs-kyiv__label">{% trans "Скільки коштує сайт у 2026" %}</span>
+                        <span class="pl-rs-kyiv__sub">{% trans "Детальний розбір" %}</span>
+                    </span>
+                    <img class="pl-rs-kyiv__icon" src="{% static 'img/rozrobka-figma/why-kyiv/kyiv-icon-arrow-right.svg' %}" width="24" height="24" alt="">
+                </a>
+                {% endif %}
+            </div>
+        </div>
     </div>
 </section>
