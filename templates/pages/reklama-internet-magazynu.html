@@ -16,10 +16,74 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Що таке Google Shopping і чим він відрізняється від реклами в пошуку?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Google Shopping — це товарні оголошення з фото, назвою, ціною й назвою магазину просто у видачі Google. У пошуковій рекламі людина бачить лише текст і посилання. У Shopping вона ще до кліку бачить товар і ціну. Тому на сайт переходять ті, хто вже готовий купити." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
       "name": "{% filter escapejs %}{% trans "Що таке Merchant Center і навіщо потрібен товарний фід?" %}{% endfilter %}",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "{% filter escapejs %}{% trans "Merchant Center — сервіс Google, у якому зберігаються дані про ваші товари. Товарний фід — файл із назвою, ціною, наявністю, фото й описом кожного товару. З нього працюють Shopping і Performance Max. Якщо у фіді помилки, товари можуть не показуватися" %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чи доступний Google Shopping в Україні?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Перед запуском ми перевіряємо, які формати зараз доступні для вашого магазину, і пропонуємо робочий варіант." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Скільки коштує налаштування Google Shopping?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Супровід після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чим Shopping відрізняється від Performance Max?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Shopping показує товарні оголошення в пошуку Google і на вкладці «Покупки». Performance Max використовує той самий фід, але показує рекламу ще й на YouTube, у Gmail, на сайтах партнерів і в Картах. Shopping дає більше ручного контролю, а Performance Max більше покладається на алгоритми Google. Яку кампанію обрати, ми радимо під ваш асортимент і бюджет." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чому Merchant Center відхиляє товари або блокує акаунт?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Найчастіше причина в тому, що дані у фіді не збігаються із сайтом: інша ціна, наявність або фото. Також Google перевіряє, чи є на сайті контакти, умови доставки й повернення та політика конфіденційності. Деякі товари обмежені правилами Google. Ми перевіряємо фід і сайт до запуску, а якщо акаунт уже заблоковано, знаходимо причину й готуємо звернення на перевірку." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Які вимоги до сайту магазину для Shopping?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Сайт має працювати на захищеному протоколі HTTPS. На ньому мають бути сторінки товарів із ціною й наявністю та можливість оформити замовлення. Потрібні контакти магазину, умови доставки й повернення та політика конфіденційності. Якщо чогось бракує, ми підкажемо, що додати, або допрацюємо сайт самі." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чи можна запустити Shopping, якщо магазин зроблено не у вас?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Так, ми працюємо з магазинами на будь-якій платформі. Спочатку перевіряємо сайт і можливість вивантажити товарний фід, потім налаштовуємо Merchant Center і кампанію. Запуск займає 3 робочі дні. Усі акаунти реєструються на вас і залишаються вашими." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Як ви відстежуєте заявки: форми, дзвінки, месенджери?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Ми налаштовуємо відстеження через Google Analytics 4 і Google Tag Manager. Фіксуються замовлення в кошику, відправлені форми й кліки на телефон і месенджери. Так ви бачите, які кампанії й товари приносять продажі, а ми оптимізуємо рекламу саме під них." %}{% endfilter %}"
       }
     }
   ]
@@ -438,6 +502,7 @@
                 <div class="pl-kr-faq__list">
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Що таке Google Shopping і чим він відрізняється від реклами в пошуку?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Google Shopping — це товарні оголошення з фото, назвою, ціною й назвою магазину просто у видачі Google. У пошуковій рекламі людина бачить лише текст і посилання. У Shopping вона ще до кліку бачить товар і ціну. Тому на сайт переходять ті, хто вже готовий купити." %}</p>
                     </details>
                     <details class="pl-kr-faq__item" open>
                         <summary class="pl-kr-faq__q">{% trans "Що таке Merchant Center і навіщо потрібен товарний фід?" %}</summary>
@@ -445,24 +510,31 @@
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чи доступний Google Shopping в Україні?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Перед запуском ми перевіряємо, які формати зараз доступні для вашого магазину, і пропонуємо робочий варіант." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Скільки коштує налаштування Google Shopping?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Супровід після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чим Shopping відрізняється від Performance Max?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Shopping показує товарні оголошення в пошуку Google і на вкладці «Покупки». Performance Max використовує той самий фід, але показує рекламу ще й на YouTube, у Gmail, на сайтах партнерів і в Картах. Shopping дає більше ручного контролю, а Performance Max більше покладається на алгоритми Google. Яку кампанію обрати, ми радимо під ваш асортимент і бюджет." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чому Merchant Center відхиляє товари або блокує акаунт?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Найчастіше причина в тому, що дані у фіді не збігаються із сайтом: інша ціна, наявність або фото. Також Google перевіряє, чи є на сайті контакти, умови доставки й повернення та політика конфіденційності. Деякі товари обмежені правилами Google. Ми перевіряємо фід і сайт до запуску, а якщо акаунт уже заблоковано, знаходимо причину й готуємо звернення на перевірку." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Які вимоги до сайту магазину для Shopping?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Сайт має працювати на захищеному протоколі HTTPS. На ньому мають бути сторінки товарів із ціною й наявністю та можливість оформити замовлення. Потрібні контакти магазину, умови доставки й повернення та політика конфіденційності. Якщо чогось бракує, ми підкажемо, що додати, або допрацюємо сайт самі." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чи можна запустити Shopping, якщо магазин зроблено не у вас?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Так, ми працюємо з магазинами на будь-якій платформі. Спочатку перевіряємо сайт і можливість вивантажити товарний фід, потім налаштовуємо Merchant Center і кампанію. Запуск займає 3 робочі дні. Усі акаунти реєструються на вас і залишаються вашими." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Як ви відстежуєте заявки: форми, дзвінки, месенджери?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "Ми налаштовуємо відстеження через Google Analytics 4 і Google Tag Manager. Фіксуються замовлення в кошику, відправлені форми й кліки на телефон і месенджери. Так ви бачите, які кампанії й товари приносять продажі, а ми оптимізуємо рекламу саме під них." %}</p>
                     </details>
                 </div>
             </div>
