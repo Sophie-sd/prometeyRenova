@@ -17,6 +17,8 @@ _FAQ_H2 = frozenset({
 })
 _CAPTURE = frozenset({'h2', 'h3', 'p', 'ul', 'ol'})
 _ANSWER = frozenset({'p', 'ul', 'ol'})
+# Space before a nested block so adjacent items are not glued («Бета» + «Гама»).
+_BLOCK_BREAK = frozenset({'li', 'p', 'div', 'blockquote', 'tr', 'h2', 'h3'})
 _WS = re.compile(r'\s+')
 
 
@@ -34,6 +36,8 @@ class _BlockParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
+        if self._capturing is not None and tag in _BLOCK_BREAK:
+            self._buf.append(' ')
         if self._capturing is None and tag in _CAPTURE:
             self._capturing = tag
             self._buf = []

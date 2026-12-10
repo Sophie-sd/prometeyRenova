@@ -2,7 +2,9 @@
 import importlib
 
 from django.apps import apps
-from django.test import TestCase
+from django.db import connection
+from django.db.migrations.executor import MigrationExecutor
+from django.test import TestCase, TransactionTestCase
 
 from apps.blog.models import BlogPost
 
@@ -126,3 +128,41 @@ class ArticleCostCopyTests(TestCase):
         mig.backwards(apps, None)
         post.refresh_from_db()
         self.assertEqual(post.content, mig.HTML_UK)
+
+
+class ArticleCostExecutorTests(TransactionTestCase):
+    """0006 applied by MigrationExecutor, the same path as manage.py migrate."""
+
+    def _migrate(self, name):
+        executor = MigrationExecutor(connection)
+        executor.migrate([('blog', name)])
+
+    def test_migrate_creates_article_when_missing(self):
+        self._migrate('0005_blogpost_en_and_meta_i18n_fields')
+        BlogPost.objects.filter(slug=mig.SLUG).delete()
+        self._migrate('0006_article_cost_2026')
+        post = BlogPost.objects.get(slug=mig.SLUG)
+        self.assertEqual(post.content, mig.HTML_UK)
+        self.assertEqual(post.title, mig.UK_H1)
+        self.assertEqual(post.content_ru, mig.HTML_RU)
+        self.assertEqual(post.content_en, mig.HTML_EN)
+
+    def test_migrate_rewrites_article_that_has_the_old_marker(self):
+        self._migrate('0005_blogpost_en_and_meta_i18n_fields')
+        BlogPost.objects.filter(slug=mig.SLUG).delete()
+        BlogPost.objects.create(
+            title='Стара',
+            slug=mig.SLUG,
+            excerpt='старий',
+            content='Передмова. Реальні ціни станом на кінець 2024.',
+            seo_title='seo',
+            seo_description='опис',
+            keywords='старі',
+            category='web-development',
+            is_published=True,
+        )
+        self._migrate('0006_article_cost_2026')
+        post = BlogPost.objects.get(slug=mig.SLUG)
+        self.assertEqual(post.content, mig.HTML_UK)
+        self.assertEqual(post.title, mig.UK_H1)
+        self.assertNotIn(mig.OLD_MARKER, post.content)

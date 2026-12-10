@@ -7,7 +7,7 @@ and writes go through QuerySet.update().
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from django.db import migrations
+from django.db import migrations, transaction
 
 SLUG = 'skilky-koshtuye-zrobyty-sajt-v-ukrayini-realni-tsiny'
 OLD_MARKER = 'Реальні ціни станом на кінець 2024'
@@ -665,17 +665,10 @@ def _apply(apps):
 
 
 def forwards(apps, schema_editor):
-    connection = getattr(schema_editor, 'connection', None)
-    try:
-        if connection is not None:
-            # Savepoint: a database error rolls this article back and does not
-            # abort the migration transaction, so the deploy keeps going.
-            with connection.atomic():
-                _apply(apps)
-        else:
-            _apply(apps)
-    except Exception as exc:
-        print(f'blog.0006 article cost 2026: {type(exc).__name__}: {exc}')
+    # An error inside the savepoint propagates, so this migration is not
+    # recorded as applied.
+    with transaction.atomic():
+        _apply(apps)
 
 
 def backwards(apps, schema_editor):

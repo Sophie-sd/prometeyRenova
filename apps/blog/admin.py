@@ -26,6 +26,12 @@ class BlogPostAdminForm(forms.ModelForm):
             'content': AdminTinyMCE(),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # The price article stores keywords='' so the public keyword block stays
+        # hidden. The model field stays required; only this form allows blank.
+        self.fields['keywords'].required = False
+
     def clean_title(self):
         raw = self.cleaned_data.get('title', '')
         cleaned = sanitize_blog_title(raw)
