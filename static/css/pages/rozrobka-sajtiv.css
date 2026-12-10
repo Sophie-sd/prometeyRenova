@@ -2463,7 +2463,7 @@
 .hf-why--rs .hf-ai { margin-top: 50px; }
 
 .pl-rs-pt {
-    --pl-rs-pt-cols: minmax(0, 217fr) 30px minmax(0, 107fr) 50px minmax(0, 304fr) 24px minmax(94px, 133px);
+    --pl-rs-pt-cols: minmax(0, 217fr) 30px minmax(max-content, 107fr) 50px minmax(0, 304fr) 24px minmax(94px, 133px);
     position: relative;
     width: 100%;
     border-collapse: collapse;
@@ -2558,7 +2558,7 @@ a.pl-rs-pt__name:focus-visible { color: var(--hf-white); }
     font-weight: 500;
     line-height: normal;
     letter-spacing: -0.66px;
-    overflow-wrap: break-word;
+    white-space: nowrap;
 }
 
 .pl-rs-pt__term {
@@ -2767,7 +2767,7 @@ a.pl-rs-pt__name:focus-visible { color: var(--hf-white); }
         margin: 16px 0 0 auto;
     }
 
-    .pl-rs-pt { --pl-rs-pt-cols: minmax(0, 120fr) minmax(0, 124fr) minmax(0, 118fr); }
+    .pl-rs-pt { --pl-rs-pt-cols: minmax(0, 120fr) minmax(max-content, 124fr) minmax(0, 118fr); }
 
     .pl-rs-pt thead tr,
     .pl-rs-pt__row { align-items: start; }
