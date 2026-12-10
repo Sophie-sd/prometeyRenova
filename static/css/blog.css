@@ -1332,3 +1332,85 @@ body {
     opacity: 0.7;
     margin: 0 0 1rem;
 }
+
+/* Price table and in-article CTA. Colors and spacing come from :root tokens. */
+.article-text table {
+    width: 100%;
+    max-width: 100%;
+    margin: var(--space-sm) 0;
+    border-collapse: collapse;
+    border: 1px solid var(--color-beige);
+    background: var(--color-black);
+}
+
+.article-text th,
+.article-text td {
+    padding: var(--space-xs);
+    border: 1px solid var(--color-beige);
+    color: var(--color-white);
+    text-align: left;
+    vertical-align: top;
+}
+
+.article-text th {
+    color: var(--color-brand-orange);
+    font-weight: 700;
+}
+
+@media (max-width: 767px) {
+    .article-text table {
+        display: block;
+        overflow-x: auto;
+        max-width: 100%;
+    }
+
+    .article-text thead,
+    .article-text tbody,
+    .article-text tr {
+        display: block;
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .article-text tr {
+        display: flex;
+    }
+
+    .article-text th,
+    .article-text td {
+        flex: 1 0 9rem;
+        box-sizing: border-box;
+    }
+}
+
+.article-text a.article-cta {
+    display: inline-block;
+    margin: var(--space-xs) 0;
+    padding: 12px 24px;
+    background: var(--color-brand-orange);
+    color: var(--color-white);
+    border: 2px solid var(--color-brand-orange);
+    text-decoration: none;
+    text-transform: none;
+    font-weight: 600;
+    line-height: 1.4;
+    opacity: 1;
+    transition: background-color var(--transition-normal) var(--easing-default),
+                color var(--transition-normal) var(--easing-default),
+                border-color var(--transition-normal) var(--easing-default),
+                transform var(--transition-normal) var(--easing-default);
+}
+
+.article-text a.article-cta:hover {
+    background: var(--color-white);
+    color: var(--color-brand-orange);
+    border-color: var(--color-brand-orange);
+    text-decoration: none;
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-orange-md);
+}
+
+.article-text a.article-cta:active {
+    transform: translateY(0);
+}

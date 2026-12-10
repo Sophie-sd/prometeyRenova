@@ -44,6 +44,27 @@ class BlogPostAdminForm(forms.ModelForm):
         raw = self.cleaned_data.get('content', '')
         return sanitize_blog_html(raw)
 
+    def _clean_excerpt_translation(self, field_name):
+        raw = self.cleaned_data.get(field_name, '') or ''
+        cleaned = sanitize_blog_html(raw)
+        if len(cleaned) > BlogPost._meta.get_field(field_name).max_length:
+            raise ValidationError('Короткий опис занадто довгий (макс. 300 символів).')
+        return cleaned
+
+    def clean_excerpt_ru(self):
+        return self._clean_excerpt_translation('excerpt_ru')
+
+    def clean_excerpt_en(self):
+        return self._clean_excerpt_translation('excerpt_en')
+
+    def clean_content_ru(self):
+        raw = self.cleaned_data.get('content_ru', '') or ''
+        return sanitize_blog_html(raw)
+
+    def clean_content_en(self):
+        raw = self.cleaned_data.get('content_en', '') or ''
+        return sanitize_blog_html(raw)
+
 
 @admin.register(BlogPost)
 class BlogPostAdmin(UnfoldModelAdmin):
@@ -61,14 +82,18 @@ class BlogPostAdmin(UnfoldModelAdmin):
     fieldsets = (
         ('Основна інформація', {
             'fields': (
-                'title', 'title_ru', 'slug', 'excerpt', 'excerpt_ru',
-                'content', 'content_ru', 'category', 'featured_image',
+                'title', 'title_ru', 'title_en', 'slug',
+                'excerpt', 'excerpt_ru', 'excerpt_en',
+                'content', 'content_ru', 'content_en',
+                'category', 'featured_image',
             )
         }),
         ('SEO налаштування', {
             'fields': (
-                'seo_title', 'seo_description', 'keywords', 'keywords_ru',
-                'meta_title', 'meta_description', 'og_title', 'og_description',
+                'seo_title', 'seo_description', 'keywords', 'keywords_ru', 'keywords_en',
+                'meta_title', 'meta_title_ru', 'meta_title_en',
+                'meta_description', 'meta_description_ru', 'meta_description_en',
+                'og_title', 'og_description',
             )
         }),
         ('Додаткові налаштування', {

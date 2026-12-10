@@ -205,10 +205,12 @@ def localized_path(name: str, lang: str, kwargs: dict | None = None) -> str | No
 
 
 def blog_post_languages(post) -> tuple[str, ...]:
-    """uk always; ru only when the post has its own RU title and body. No EN copy exists."""
+    """uk always; ru/en only when that language has its own title and body."""
     langs = ['uk']
     if (getattr(post, 'title_ru', '') or '').strip() and (getattr(post, 'content_ru', '') or '').strip():
         langs.append('ru')
+    if (getattr(post, 'title_en', '') or '').strip() and (getattr(post, 'content_en', '') or '').strip():
+        langs.append('en')
     return tuple(langs)
 
 
