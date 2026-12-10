@@ -4,105 +4,22 @@
 
 {% block body_attrs %} class="pl-bot-body" data-modal-source-page="telegram-bot-modal"{% endblock %}
 
-{% block title %}{% trans "Розробка Telegram-бота під ключ — пакети, строки, інтеграції | PrometeyLabs" %}{% endblock %}
-{% block description %}{% trans "Замовити Telegram-бота під ключ: заявки, запис, CRM і оплата в чаті. Індивідуальний кошторис після брифу." %}{% endblock %}
+{% block title %}{% trans "Розробка Telegram-бота під ключ від 100 € | PrometeyLabs" %}{% endblock %}
+{% block description %}{% trans "Розробка чат-бота в Telegram під ключ від 100 €: заявки, онлайн-запис, CRM і оплата в чаті. Ціна й строк у договорі, код і токен ваші, гарантія на код." %}{% endblock %}
 {% block keywords %}{% trans "розробка telegram бота під ключ, замовити telegram бота, telegram бот ціна, чат-бот telegram для бізнесу" %}{% endblock %}
-{% block og_title %}{% trans "Telegram-бот під ключ для бізнесу | PrometeyLabs" %}{% endblock %}
-{% block og_description %}{% trans "Сценарій, інтеграції та запуск Telegram-бота під ключ. Кошторис після короткого брифу — без вигаданих пакетних цін." %}{% endblock %}
+{% block og_title %}{% trans "Розробка Telegram-бота під ключ від 100 € | PrometeyLabs" %}{% endblock %}
 
 {% block extra_head %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "{% trans "Розробка Telegram-бота під ключ" %}",
-  "provider": {"@id": "https://www.prometeylabs.com/#organization"},
-  "description": "{% trans "Telegram-бот для заявок, запису, CRM та оплати в чаті. Індивідуальний кошторис після брифу." %}",
-  "url": "https://www.prometeylabs.com{% url 'telegram_bot' %}",
-  "areaServed": "UA"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "{% trans "Скільки коштує Telegram-бот під ключ у PrometeyLabs?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "Ціну рахуємо після брифу: сценарій, інтеграції, чи потрібні оплата або Mini App. Публічного прайсу немає — надішліть задачу й отримаєте кошторис." %}"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "{% trans "Скільки триває розробка бота?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "Від сценарію й інтеграцій. Орієнтир — у кошторисі після брифу, не один дедлайн на всі боти." %}"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "{% trans "Що входить у вартість, а що оплачується окремо?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "У кошторисі: сценарій, розробка, тести, запуск. Хостинг, домен, платні API й токени ШІ — окремо, якщо потрібні." %}"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "{% trans "Чи інтегруєте CRM, таблиці та оплату?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "Так — під ваш проєкт. На оцінці називаємо лише сервіси, з якими вже працювали." %}"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "{% trans "Де хоститься бот і хто володіє кодом після оплати?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "Після повної оплати передаємо доступи, токен і код — як в оферті. Хостинг: ваш сервер або узгоджена інфраструктура." %}"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "{% trans "Чи робите AI-відповіді в Telegram?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "Додаємо за запитом і з межами: бот не вигадує ціни чи наявність поза базою знань." %}"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "{% trans "Як відбувається оплата проєкту?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "Етапами за договором. За потреби — покупка частинами monobank (окрема сторінка)." %}"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "{% trans "Що з підтримкою після запуску?" %}",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "{% trans "На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо." %}"
-      }
-    }
-  ]
-}
-</script>
+{% include 'components/ads/json_ld.html' %}
 {% endblock %}
 
 {% block page_css %}
-{# Telegram-бот — Figma Qo9oWqyyJHO8KP00TC7IKO (Desktop 1:23 / Mobile 1:325). #}
+{# Telegram-бот — Figma Qo9oWqyyJHO8KP00TC7IKO (Desktop 1:23 / Mobile 1:325). Нові блоки 3–7, 9–10 зібрані з токенів сторінки: макета Figma для них немає. #}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" crossorigin>
 <link rel="preload" as="image" href="{% static 'images/tg-figma/hero-bg.webp' %}" imagesrcset="{% static 'images/tg-figma/hero-bg-800.webp' %} 800w, {% static 'images/tg-figma/hero-bg.webp' %} 992w" imagesizes="(max-width: 767px) 492px, 100vw">
-<link rel="stylesheet" href="{% static 'css/tg-figma/tg-figma.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/tg-figma/tg-figma.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
@@ -112,17 +29,13 @@
             <img src="{% static 'images/tg-figma/hero-bg.webp' %}" srcset="{% static 'images/tg-figma/hero-bg-800.webp' %} 800w, {% static 'images/tg-figma/hero-bg.webp' %} 992w" sizes="(max-width: 767px) 492px, 100vw" width="992" height="1586" alt="" fetchpriority="high" decoding="async">
         </div>
         <div class="tgf-hero__content">
-            <h1 class="tgf-hero__title" id="tgf-hero-title">{% trans "Telegram-бот під ключ для бізнесу: заявки, CRM і оплата в чаті" %}</h1>
-            <p class="tgf-hero__lead">{% trans "Бот як частина системи PrometeyLabs: сценарій → інтеграції → за бажанням сайт або реклама. Кошторис після брифу, без вигаданих «від N євро»." %}</p>
+            <h1 class="tgf-hero__title" id="tgf-hero-title">{% trans "Розробка Telegram-бота під ключ від 100 €" %}</h1>
+            <p class="tgf-hero__lead">{% trans "Чат-бот для бізнесу: збирає заявки, записує клієнтів, відповідає на питання, передає ліди в CRM і приймає оплату прямо в Telegram. Робимо будь-яких ботів, зокрема з ШІ. Вартість залежить від функціоналу, її фіксуємо в договорі." %}</p>
             <div class="tgf-hero__cta">
-                <div class="tgf-hero__actions">
-                    <a href="#pl-bot-form" class="tgf-btn tgf-btn--light">{% trans "Отримати прорахунок" %}</a>
-                    <a href="{{ site_contact.telegram_url }}" class="tgf-btn tgf-btn--ghost" target="_blank" rel="noopener noreferrer">{% trans "Написати в Telegram" %}</a>
-                </div>
-                <p class="tgf-hero__meta">
-                    {% trans "Що далі: після брифу надішлемо орієнтир по сценарію та інтеграціях — без публічного прайса." %}<br>
-                    <a href="{% url 'offer' %}">{% trans "Оферта" %}</a> · {% trans "після оплати код і токен — у замовника" %} · {% trans "гарантія на код" %}
-                </p>
+                <a href="#pl-bot-form" class="tgf-btn tgf-btn--light">{% trans "Розрахувати вартість бота →" %}</a>
+                <a href="{{ site_contact.telegram_url }}" class="tgf-hero__tg" target="_blank" rel="noopener noreferrer">{% trans "Або напишіть у Telegram" %}</a>
+                <p class="tgf-hero__meta">{% trans "Від 100 € · запуск від 7 днів · код і токен — ваші після оплати · гарантія на код" %}</p>
+                <p class="tgf-hero__meta">{% trans "5,0 ★ на Google · 60+ відгуків · 50+ запущених проєктів" %}</p>
             </div>
         </div>
 
@@ -155,135 +68,250 @@
         </figure>
     </section>
 
-    <section class="tgf-audience tgf-wrap" aria-labelledby="tgf-who-title">
-        <h2 class="tgf-h2 tgf-audience__title" id="tgf-who-title">{% trans "Кому потрібен Telegram-бот" %}</h2>
+    <section class="tgf-audience tgf-wrap" id="pl-bot-who" aria-labelledby="tgf-who-title">
+        <h2 class="tgf-h2 tgf-audience__title" id="tgf-who-title">{% trans "Для чого потрібен Telegram-бот" %}</h2>
+        <p class="tgf-audience__lead">{% trans "Бот працює цілодобово там, де клієнт уже сидить, — у Telegram. Найчастіше його замовляють, щоб:" %}</p>
         <ul class="tgf-audience__list">
             <li class="tgf-card tgf-aud tgf-aud--1">
                 <img class="tgf-aud__glow" src="{% static 'images/tg-figma/glow.webp' %}" width="332" height="316" alt="" loading="lazy" decoding="async">
-                <h3 class="tgf-aud__title">{% trans "Заявки й кваліфікація ліда" %}</h3>
-                <p class="tgf-aud__text">{% trans "Збирає контакти, фільтрує запити й передає менеджеру замість нічного листування в чаті" %}</p>
+                <h3 class="tgf-aud__title">{% trans "Збирати заявки" %}</h3>
+                <p class="tgf-aud__text">{% trans "Бот запитує ім'я, телефон і суть запиту та одразу передає менеджеру. Ви не губите клієнтів уночі й у вихідні." %}</p>
             </li>
             <li class="tgf-card tgf-aud tgf-aud--2">
                 <img class="tgf-aud__glow" src="{% static 'images/tg-figma/glow.webp' %}" width="332" height="316" alt="" loading="lazy" decoding="async">
-                <h3 class="tgf-aud__title">{% trans "Статуси замовлень / e-com" %}</h3>
-                <p class="tgf-aud__text">{% trans "Каталог, кошик і статуси доставки в чаті. Для магазину можна поєднати з окремим сайтом" %}</p>
+                <h3 class="tgf-aud__title">{% trans "Записувати на послуги" %}</h3>
+                <p class="tgf-aud__text">{% trans "Клієнт обирає зручний час, бот підтверджує запис і нагадує про нього." %}</p>
             </li>
             <li class="tgf-card tgf-aud tgf-aud--3">
                 <img class="tgf-aud__glow" src="{% static 'images/tg-figma/glow.webp' %}" width="332" height="316" alt="" loading="lazy" decoding="async">
-                <h3 class="tgf-aud__title">{% trans "FAQ підтримки" %}</h3>
-                <p class="tgf-aud__text">{% trans "Типові відповіді 24/7 і кнопка «людина», коли сценарій закінчується" %}</p>
+                <h3 class="tgf-aud__title">{% trans "Відповідати на типові питання" %}</h3>
+                <p class="tgf-aud__text">{% trans "Ціни, адреса, умови доставки, статус замовлення. Складні питання передаються людині." %}</p>
             </li>
             <li class="tgf-card tgf-aud tgf-aud--4">
                 <img class="tgf-aud__glow" src="{% static 'images/tg-figma/glow.webp' %}" width="332" height="316" alt="" loading="lazy" decoding="async">
-                <h3 class="tgf-aud__title">{% trans "Запис на послуги" %}</h3>
-                <p class="tgf-aud__text">{% trans "Слот, підтвердження, нагадування — менше ручних дзвінків для салону, школи чи сервісу" %}</p>
+                <h3 class="tgf-aud__title">{% trans "Продавати" %}</h3>
+                <p class="tgf-aud__text">{% trans "Каталог, кошик і оплата в чаті, а менеджер бачить замовлення в CRM." %}</p>
             </li>
         </ul>
     </section>
 
-    <section class="tgf-flow tgf-wrap" aria-labelledby="tgf-flow-title">
+    <section class="tgf-block tgf-types tgf-wrap" aria-labelledby="tgf-types-title">
+        <div class="tgf-split">
+            <div class="tgf-types__intro">
+                <h2 class="tgf-h2" id="tgf-types-title">{% trans "Які боти ми робимо" %}</h2>
+                <p class="tgf-lead-p">{% trans "Ми розробляємо будь-яких Telegram-ботів під задачу бізнесу:" %}</p>
+            </div>
+            <ol class="tgf-types__list">
+                <li>
+                    <span class="tgf-types__name">{% trans "Бот для заявок і кваліфікації ліда" %}</span>
+                    <span class="tgf-types__desc">{% trans "збирає контакти, ставить уточнювальні питання, відсікає нецільові звернення." %}</span>
+                </li>
+                <li>
+                    <span class="tgf-types__name">{% trans "Бот для запису" %}</span>
+                    <span class="tgf-types__desc">{% trans "слоти, підтвердження, нагадування (салони, клініки, школи, сервіси)." %}</span>
+                </li>
+                <li>
+                    <span class="tgf-types__name">{% trans "Бот-магазин" %}</span>
+                    <span class="tgf-types__desc">{% trans "каталог, кошик, оплата, статуси замовлень." %}</span>
+                </li>
+                <li>
+                    <span class="tgf-types__name">{% trans "Бот підтримки (FAQ)" %}</span>
+                    <span class="tgf-types__desc">{% trans "відповіді 24/7 і кнопка «покликати людину»." %}</span>
+                </li>
+                <li>
+                    <span class="tgf-types__name">{% trans "Бот із ШІ-асистентом" %}</span>
+                    <span class="tgf-types__desc">{% trans "відповідає своїми словами на основі ваших матеріалів (розділ нижче)." %}</span>
+                </li>
+                <li>
+                    <span class="tgf-types__name">{% trans "Внутрішні боти для команди" %}</span>
+                    <span class="tgf-types__desc">{% trans "сповіщення, звіти, облік заявок, інтеграції з таблицями та CRM." %}</span>
+                </li>
+                <li>
+                    <span class="tgf-types__name">{% trans "Бот + Mini App" %}</span>
+                    <span class="tgf-types__desc">{% trans "коли кнопок недостатньо й потрібен повноцінний інтерфейс усередині Telegram." %}</span>
+                </li>
+                <li>
+                    <span class="tgf-types__name">{% trans "Нестандартний бот під ваш процес" %}</span>
+                    <span class="tgf-types__desc">{% trans "опишіть задачу, а ми оцінимо." %}</span>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="tgf-block tgf-incl tgf-wrap" id="pl-bot-incl" aria-labelledby="tgf-incl-title">
+        <h2 class="tgf-h2" id="tgf-incl-title">{% trans "Що входить у «від 100 €»" %}</h2>
+        <p class="tgf-lead-p">{% trans "Від 100 € починається простий бот для заявок. У нього входить:" %}</p>
+        <ul class="tgf-checks">
+            <li>{% trans "діалог із меню й кнопками під вашу задачу (до кількох простих сценаріїв);" %}</li>
+            <li>{% trans "збір заявки: ім'я, телефон, коротке повідомлення;" %}</li>
+            <li>{% trans "сповіщення про нову заявку вам або команді в Telegram;" %}</li>
+            <li>{% trans "тестування сценаріїв перед запуском;" %}</li>
+            <li>{% trans "запуск і передача доступів: токен і код — ваші;" %}</li>
+            <li>{% trans "гарантія на код." %}</li>
+        </ul>
+        <div class="tgf-incl__foot">
+            <p class="tgf-prose">{% trans "Вартість залежить від функціоналу. Чим більше сценаріїв, мов і підключених сервісів, тим складніша робота, і сума зростає. Точну ціну називаємо після короткого брифу й фіксуємо в договорі." %}</p>
+            <p class="tgf-note">{% trans "Ціна без хостингу й платних сервісів: їх оплачуєте окремо, якщо вони потрібні (див. нижче)." %}</p>
+        </div>
+    </section>
+
+    <section class="tgf-block tgf-ai tgf-wrap" aria-labelledby="tgf-ai-title">
+        <h2 class="tgf-h2" id="tgf-ai-title">{% trans "Telegram-бот із ШІ" %}</h2>
+        <p class="tgf-prose tgf-prose--wide">{% trans "ШІ-бот не просто показує кнопки, а розуміє питання, написане вільним текстом, і відповідає за вашими матеріалами: прайсом, умовами, інструкціями, поширеними питаннями. Ми підключаємо мовну модель, яка найкраще підходить під задачу, і налаштовуємо її так, щоб вона працювала в рамках бізнесу." %}</p>
+        <h3 class="tgf-subh">{% trans "Що ми закладаємо:" %}</h3>
+        <ul class="tgf-pairs">
+            <li class="tgf-pairs__item">
+                <p class="tgf-pairs__name">{% trans "База знань." %}</p>
+                <p class="tgf-pairs__text">{% trans "Бот відповідає лише на основі ваших документів і тексту, які ми підготуємо разом." %}</p>
+            </li>
+            <li class="tgf-pairs__item">
+                <p class="tgf-pairs__name">{% trans "Межі відповідей." %}</p>
+                <p class="tgf-pairs__text">{% trans "Бот не вигадує ціни, акції чи наявність поза базою знань. Якщо не знає, чесно каже про це й передає питання людині." %}</p>
+            </li>
+            <li class="tgf-pairs__item">
+                <p class="tgf-pairs__name">{% trans "Передача менеджеру." %}</p>
+                <p class="tgf-pairs__text">{% trans "Складну розмову підхоплює жива людина з історією діалогу." %}</p>
+            </li>
+            <li class="tgf-pairs__item">
+                <p class="tgf-pairs__name">{% trans "Оновлення" %}.</p>
+                <p class="tgf-pairs__text">{% trans "Ви можете змінювати матеріали бази, а бот буде відповідати по-новому." %}</p>
+            </li>
+            <li class="tgf-pairs__item">
+                <p class="tgf-pairs__name">{% trans "Інтеграції" %}.</p>
+                <p class="tgf-pairs__text">{% trans "ШІ-бот може створити заявку в CRM, записати клієнта або передати замовлення, як і звичайний бот." %}</p>
+            </li>
+        </ul>
+        <p class="tgf-prose tgf-ai__end">{% trans "За роботу ШІ платите постачальнику моделі за використання (токени). Ми пояснимо орієнтовні витрати на вашому сценарії до старту." %}</p>
+    </section>
+
+    <section class="tgf-block tgf-integ tgf-wrap" aria-labelledby="tgf-int-title">
+        <div class="tgf-split">
+            <div>
+                <h2 class="tgf-h2" id="tgf-int-title">{% trans "Інтеграції" %}</h2>
+                <p class="tgf-lead-p">{% trans "Підключаємо бота до сервісів, якими ви вже користуєтесь:" %}</p>
+            </div>
+            <ul class="tgf-integ__list">
+                <li>{% trans "будь-яка CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive тощо);" %}</li>
+                <li>{% trans "Google Таблиці;" %}</li>
+                <li>{% trans "платежі (LiqPay, Mono та інші за домовленістю);" %}</li>
+                <li>{% trans "ваш сайт і форми заявок;" %}</li>
+                <li>{% trans "Нова Пошта та інші служби доставки;" %}</li>
+                <li>{% trans "сповіщення в Telegram-чат команди;" %}</li>
+                <li>{% trans "інші сервіси через API — після оцінки обсягу роботи." %}</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="tgf-block tgf-price tgf-wrap" id="pl-bot-price" aria-labelledby="tgf-price-title">
+        <h2 class="tgf-h2" id="tgf-price-title">{% trans "Скільки коштує Telegram-бот" %}</h2>
+        <p class="tgf-lead-p">{% trans "Простий бот для заявок — від 100 €. Інші боти оцінюємо індивідуально, бо вартість залежить від функціоналу. На ціну впливає:" %}</p>
+        <ul class="tgf-price__factors">
+            <li>{% trans "кількість сценаріїв і гілок діалогу;" %}</li>
+            <li>{% trans "кількість мов;" %}</li>
+            <li>{% trans "інтеграції: CRM, оплата, склад, таблиці, сайт;" %}</li>
+            <li>{% trans "чи потрібен Mini App замість кнопок;" %}</li>
+            <li>{% trans "чи потрібен ШІ, база знань і передача людині;" %}</li>
+            <li>{% trans "чи потрібна адмін-панель для вас." %}</li>
+        </ul>
+        <h3 class="tgf-subh">{% trans "Що оплачується окремо, якщо потрібне:" %}</h3>
+        <ul class="tgf-price__extra">
+            <li><span class="tgf-price__name">{% trans "Хостинг" %}</span> {% trans "— сервер, на якому працює бот. Зазвичай це приблизно 7–8 $ на місяць. Також можна розмістити бота на вашому сервері." %}</li>
+            <li><span class="tgf-price__name">{% trans "Платні сервіси" %}</span> {% trans "— токени ШІ, платіжні системи, сторонні API." %}</li>
+        </ul>
+        <p class="tgf-prose">{% trans "Оплата проєкту етапами за договором. Можна купити частинами через monobank." %}</p>
+        <p class="tgf-price__pay"><a class="tgf-textlink" href="{% url 'monobank_chastynamy' %}">{% trans "Покупка частинами monobank" %}</a></p>
+    </section>
+
+    <section class="tgf-block tgf-flow tgf-wrap" aria-labelledby="tgf-flow-title">
         <h2 class="tgf-h2 tgf-flow__title" id="tgf-flow-title">{% trans "Як ми працюємо" %}</h2>
         <ol class="tgf-flow__list">
-            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Бриф: ніша, задача, інтеграції" %}</span><span class="tgf-step__num" aria-hidden="true">01</span></li>
-            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Сценарій діалогу й узгодження" %}</span><span class="tgf-step__num" aria-hidden="true">02</span></li>
-            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Розробка та підключення сервісів" %}</span><span class="tgf-step__num" aria-hidden="true">03</span></li>
-            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Тест гілок і крайніх випадків" %}</span><span class="tgf-step__num" aria-hidden="true">04</span></li>
-            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Запуск і передача доступів" %}</span><span class="tgf-step__num" aria-hidden="true">05</span></li>
-            <li class="tgf-card tgf-step"><span class="tgf-step__text">{% trans "Гарантія на код" %}</span><span class="tgf-step__num" aria-hidden="true">06</span></li>
+            <li class="tgf-flow__step">
+                <span class="tgf-step__num" aria-hidden="true">01</span>
+                <div class="tgf-flow__body">
+                    <h3 class="tgf-flow__name">{% trans "Бриф" %}.</h3>
+                    <p class="tgf-flow__desc">{% trans "Ви розповідаєте, що має робити бот, для кого він і з чим повинен інтегруватися." %}</p>
+                </div>
+            </li>
+            <li class="tgf-flow__step">
+                <span class="tgf-step__num" aria-hidden="true">02</span>
+                <div class="tgf-flow__body">
+                    <h3 class="tgf-flow__name">{% trans "Оцінка й договір." %}</h3>
+                    <p class="tgf-flow__desc">{% trans "Називаємо вартість і строк, фіксуємо в договорі." %}</p>
+                </div>
+            </li>
+            <li class="tgf-flow__step">
+                <span class="tgf-step__num" aria-hidden="true">03</span>
+                <div class="tgf-flow__body">
+                    <h3 class="tgf-flow__name">{% trans "Сценарій діалогу." %}</h3>
+                    <p class="tgf-flow__desc">{% trans "Малюємо схему розмови, погоджуємо з вами. Для ШІ-бота готуємо ще й базу знань." %}</p>
+                </div>
+            </li>
+            <li class="tgf-flow__step">
+                <span class="tgf-step__num" aria-hidden="true">04</span>
+                <div class="tgf-flow__body">
+                    <h3 class="tgf-flow__name">{% trans "Розробка й підключення сервісів." %}</h3>
+                </div>
+            </li>
+            <li class="tgf-flow__step">
+                <span class="tgf-step__num" aria-hidden="true">05</span>
+                <div class="tgf-flow__body">
+                    <h3 class="tgf-flow__name">{% trans "Тестування." %}</h3>
+                    <p class="tgf-flow__desc">{% trans "Перевіряємо всі гілки й нестандартні ситуації." %}</p>
+                </div>
+            </li>
+            <li class="tgf-flow__step">
+                <span class="tgf-step__num" aria-hidden="true">06</span>
+                <div class="tgf-flow__body">
+                    <h3 class="tgf-flow__name">{% trans "Запуск" %}.</h3>
+                    <p class="tgf-flow__desc">{% trans "Передаємо токен, код і доступи. Показуємо, як користуватися." %}</p>
+                </div>
+            </li>
+            <li class="tgf-flow__step">
+                <span class="tgf-step__num" aria-hidden="true">07</span>
+                <div class="tgf-flow__body">
+                    <h3 class="tgf-flow__name">{% trans "Гарантія на код" %}.</h3>
+                </div>
+            </li>
         </ol>
+        <p class="tgf-prose tgf-flow__note">{% trans "Строки. Простий бот — від 7 днів. Складніші боти, боти з інтеграціями та ШІ потребують більше часу, строк називаємо після брифу й фіксуємо в договорі." %}</p>
     </section>
 
-    <section class="tgf-pkg tgf-wrap" id="pakety" aria-labelledby="tgf-pkg-title">
-        <div class="tgf-pkg__head">
-            <h2 class="tgf-h2" id="tgf-pkg-title">{% trans "Пакети розробки" %}</h2>
-            <p class="tgf-pkg__note">{% trans "Орієнтири за складністю — не прайс. Суму скажемо після оцінки вашого сценарію." %}</p>
+    <section class="tgf-block tgf-vs tgf-wrap" aria-labelledby="tgf-vs-title">
+        <div class="tgf-split">
+            <h2 class="tgf-h2" id="tgf-vs-title">{% trans "Бот чи конструктор" %}</h2>
+            <p class="tgf-prose">{% trans "Конструктор (наприклад, готові сервіси з підпискою) швидкий для простої розсилки, але ви платите щомісяця, а можливості обмежені платформою. Бот під ключ — це ваш код і ваш токен: логіку, інтеграції й дизайн діалогу ми будуємо під процес вашого бізнесу, і вона росте разом з ним. Якщо вам потрібне просте меню, ми так і скажемо. Якщо ні, порадимо варіант під вашу задачу." %}</p>
         </div>
-        <div class="tgf-pkg__grid">
-            <article class="tgf-card tgf-plan">
-                <div class="tgf-plan__body">
-                    <h3 class="tgf-plan__name">{% trans "MVP / Заявки" %}</h3>
-                    <p class="tgf-plan__desc">{% trans "Меню, фільтр запитів і заявка менеджеру" %}</p>
-                    <p class="tgf-plan__price">{% trans "Індивідуальний кошторис" %}</p>
-                    <ul class="tgf-checks">
-                        <li>{% trans "Діалог і кнопки меню" %}</li>
-                        <li>{% trans "Ім'я та телефон" %}</li>
-                        <li>{% trans "Сповіщення команді в чат" %}</li>
-                    </ul>
-                </div>
-            </article>
-            <article class="tgf-card tgf-plan tgf-plan--featured">
-                <img class="tgf-plan__glow tgf-plan__glow--a" src="{% static 'images/tg-figma/glow.webp' %}" width="552" height="526" alt="" loading="lazy" decoding="async">
-                <img class="tgf-plan__glow tgf-plan__glow--b" src="{% static 'images/tg-figma/glow.webp' %}" width="552" height="526" alt="" loading="lazy" decoding="async">
-                <div class="tgf-plan__body">
-                    <h3 class="tgf-plan__name">{% trans "Бізнес / CRM" %}</h3>
-                    <p class="tgf-plan__desc">{% trans "Запис і статуси з передачею в CRM чи таблицю" %}</p>
-                    <p class="tgf-plan__price">{% trans "Індивідуальний кошторис" %}</p>
-                    <ul class="tgf-checks">
-                        <li>{% trans "Гілки під вашу нішу" %}</li>
-                        <li>{% trans "Інтеграція, яку підтвердимо на оцінці" %}</li>
-                        <li>{% trans "Лід з полями угоди в CRM" %}</li>
-                    </ul>
-                </div>
-            </article>
-            <article class="tgf-card tgf-plan">
-                <div class="tgf-plan__body">
-                    <h3 class="tgf-plan__name">{% trans "Каталог/Оплата" %}</h3>
-                    <p class="tgf-plan__desc">{% trans "Оплата в чаті чи Mini App — лише якщо це треба вам" %}</p>
-                    <p class="tgf-plan__price">{% trans "Індивідуальний кошторис" %}</p>
-                    <ul class="tgf-checks">
-                        <li>{% trans "Каталог або кошик у боті" %}</li>
-                        <li>{% trans "Платіжка за домовленістю" %}</li>
-                        <li>{% trans "Mini App — опція, не за замовчуванням" %}</li>
-                    </ul>
-                </div>
-            </article>
-        </div>
-        <aside class="tgf-int">
-            <img class="tgf-int__swoosh" src="{% static 'images/tg-figma/integrations-swoosh.svg' %}" width="1147" height="459" alt="" aria-hidden="true" loading="lazy">
-            <p class="tgf-int__title">{% trans "Інтеграції" %}</p>
-            <p class="tgf-int__text">{% trans "Підключаємо те, що підтвердимо на оцінці: CRM, оплата, таблиці, склад, сайт. Не обіцяємо сервіси, яких команда не впроваджувала" %}</p>
-            <a class="tgf-int__notice" href="{% url 'monobank_chastynamy' %}">
-                <img src="{% static 'images/tg-figma/payment.webp' %}" width="54" height="54" alt="" loading="lazy">
-                <span>{% trans "Це можна купити частинами," %}<br><strong>{% trans "до 15 платежів" %}</strong></span>
-            </a>
-        </aside>
     </section>
 
-    <section class="tgf-factors" aria-labelledby="tgf-factors-title">
-        <picture class="tgf-factors__bg" aria-hidden="true">
-            <source media="(max-width: 767px)" srcset="{% static 'images/tg-figma/factors-mob.webp' %}">
-            <img src="{% static 'images/tg-figma/factors-bg.webp' %}" width="1799" height="874" alt="" loading="lazy" decoding="async">
-        </picture>
-        <div class="tgf-wrap tgf-factors__inner">
-            <h2 class="tgf-h2 tgf-factors__title" id="tgf-factors-title">{% trans "Що впливає на ціну" %}</h2>
-            <ul class="tgf-factors__list">
-                <li class="tgf-card tgf-factor tgf-factor--1">{% trans "Кількість гілок сценарію та мов" %}</li>
-                <li class="tgf-card tgf-factor tgf-factor--2">{% trans "Інтеграції: CRM, оплата, склад, таблиці" %}</li>
-                <li class="tgf-card tgf-factor tgf-factor--3">{% trans "Чи потрібен Mini App замість кнопок" %}</li>
-                <li class="tgf-card tgf-factor tgf-factor--4">{% trans "AI-база знань і модерація відповідей" %}</li>
-                <li class="tgf-card tgf-factor tgf-factor--5">{% trans "Хто хостить бота і хто адмініструє після запуску" %}</li>
-            </ul>
+    <section class="tgf-block tgf-combo tgf-wrap" aria-labelledby="tgf-combo-title">
+        <div class="tgf-split">
+            <h2 class="tgf-h2" id="tgf-combo-title">{% trans "Бот разом із сайтом і рекламою" %}</h2>
+            <div>
+                <p class="tgf-prose">{% trans "Бот працює найкраще в зв'язці: сайт приводить клієнта, бот збирає заявку й передає менеджеру, а реклама Google Ads дає потік звернень. Ми робимо всі три частини, тож нічого не губиться між підрядниками." %}</p>
+                <p class="tgf-combo__links">
+                    <a class="tgf-textlink" href="{% url 'rozrobka_sajtiv' %}">{% trans "розробка сайтів під ключ" %}</a>
+                    <a class="tgf-textlink" href="{% url 'kontekstna_reklama' %}">{% trans "налаштування Google Ads" %}</a>
+                </p>
+            </div>
         </div>
     </section>
 
     <section class="tgf-faq tgf-wrap" id="pl-bot-faq" aria-labelledby="tgf-faq-title">
         <h2 class="tgf-h2 tgf-faq__title" id="tgf-faq-title">{% trans "Часті запитання" %}</h2>
         <div class="tgf-faq__list">
-            <details class="tgf-faq__item"><summary>{% trans "Скільки коштує Telegram-бот під ключ у PrometeyLabs?" %}</summary><p>{% trans "Ціну рахуємо після брифу: сценарій, інтеграції, чи потрібні оплата або Mini App. Публічного прайсу немає — надішліть задачу й отримаєте кошторис." %}</p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Скільки триває розробка бота?" %}</summary><p>{% trans "Від сценарію й інтеграцій. Орієнтир — у кошторисі після брифу, не один дедлайн на всі боти." %}</p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Що входить у вартість, а що оплачується окремо?" %}</summary><p>{% trans "У кошторисі: сценарій, розробка, тести, запуск. Хостинг, домен, платні API й токени ШІ — окремо, якщо потрібні." %}</p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Чи інтегруєте CRM, таблиці та оплату?" %}</summary><p>{% trans "Так — під ваш проєкт. На оцінці називаємо лише сервіси, з якими вже працювали." %}</p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Де хоститься бот і хто володіє кодом після оплати?" %}</summary><p>{% trans "Після повної оплати передаємо доступи, токен і код — як в оферті. Хостинг: ваш сервер або узгоджена інфраструктура." %}</p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Чи робите AI-відповіді в Telegram?" %}</summary><p>{% trans "Додаємо за запитом і з межами: бот не вигадує ціни чи наявність поза базою знань." %}</p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Як відбувається оплата проєкту?" %}</summary><p>{% trans "Етапами за договором. За потреби — покупка частинами monobank (окрема сторінка)." %} <a href="{% url 'monobank_chastynamy' %}">{% trans "Покупка частинами monobank" %}</a></p></details>
-            <details class="tgf-faq__item"><summary>{% trans "Що з підтримкою після запуску?" %}</summary><p>{% trans "На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо." %}</p></details>
+            {% for item in faq_items %}
+            <details class="tgf-faq__item">
+                <summary>{{ item.q }}</summary>
+                <p>{{ item.a }}</p>
+            </details>
+            {% endfor %}
         </div>
     </section>
 
     <section class="tgf-lead tgf-wrap" id="pl-bot-form" aria-labelledby="pl-bot-form-title">
         <div class="tgf-card tgf-lead__card">
-            <h2 class="tgf-h2 tgf-lead__title" id="pl-bot-form-title">{% trans "Отримати прорахунок" %}</h2>
-            <p class="tgf-lead__note">{% trans "Ніша й задача — відповімо орієнтиром по боту. Це не калькулятор сайтів." %}</p>
+            <h2 class="tgf-h2 tgf-lead__title" id="pl-bot-form-title">{% trans "Розкажіть, що має робити ваш бот" %}</h2>
+            <p class="tgf-lead__note">{% trans "Опишіть задачу, і ми назвемо вартість та строк. Це безкоштовно й без зобов'язань." %}</p>
             <form class="tgf-form" method="post" action="{% url 'form_submit' %}" data-form-type="telegram-bot" data-qa="lead-form">
                 {% csrf_token %}
                 <input type="hidden" name="form_type" value="telegram-bot">
@@ -305,7 +333,8 @@
                         <option value="{% if request.LANGUAGE_CODE == 'en' %}{% trans "Запис на послуги" %}{% else %}Запис на послуги{% endif %}">{% trans "Запис на послуги" %}</option>
                         <option value="{% if request.LANGUAGE_CODE == 'en' %}{% trans "Замовлення / e-com" %}{% else %}Замовлення / e-com{% endif %}">{% trans "Замовлення / e-com" %}</option>
                         <option value="{% if request.LANGUAGE_CODE == 'en' %}{% trans "FAQ підтримки" %}{% else %}FAQ підтримки{% endif %}">{% trans "FAQ підтримки" %}</option>
-                        <option value="{% if request.LANGUAGE_CODE == 'en' %}{% trans "Ще не визначився" %}{% else %}Ще не визначився{% endif %}">{% trans "Ще вирішую" %}</option>
+                        <option value="{% if request.LANGUAGE_CODE == 'en' %}{% trans "ШІ-асистент" %}{% else %}ШІ-асистент{% endif %}">{% trans "ШІ-асистент" %}</option>
+                        <option value="{% if request.LANGUAGE_CODE == 'en' %}{% trans "Інше" %}{% else %}Інше{% endif %}">{% trans "Інше" %}</option>
                     </select>
                 </div>
                 <div class="tgf-form__field">

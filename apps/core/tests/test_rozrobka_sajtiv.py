@@ -91,7 +91,7 @@ class RozrobkaSajtivPageTests(TestCase):
         for gone in ('Ціни на розробку сайтів під ключ', 'який тип обрати', 'Гарантія і підтримка',
                      'Контакти PrometeyLabs', 'ФОП', 'pl-rs__products', 'pl-rs__section--admin',
                      'id="types"', 'id="guarantee"', 'id="contacts"',
-                     '#scale"', '#tech"', '/internet-shop-v2/#pakety', '/telegram-bot/#pakety'):
+                     '#scale"', '#tech"', '/internet-shop-v2/#pakety', '/telegram-bot/#pl-bot-incl'):
             self.assertNotIn(gone, root, gone)
         self.assertEqual(html.count('<h1'), 1)
         self.assertEqual(html.count('</h1>'), 1)

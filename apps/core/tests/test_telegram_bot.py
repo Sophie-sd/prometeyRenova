@@ -1,12 +1,17 @@
 """Telegram-bot money page: routes, sitemap, i18n, form."""
 import json
+import re
 
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
+from django.utils import translation
 
 from apps.core.i18n_views import translate_path
 from apps.core.models import FormSubmission
+from apps.core.seo import META_OVERRIDES
 from apps.core.sitemaps import StaticViewSitemap
+from apps.core.telegram_bot_copy import faq_pairs
+from apps.core.utils import get_site_contact_settings
 
 
 class TelegramBotPageTests(TestCase):
@@ -47,14 +52,36 @@ class TelegramBotPageTests(TestCase):
 
     def test_section_order_and_cta_copy(self):
         html = self.client.get('/telegram-bot/').content.decode()
-        who = html.find('id="tgf-who-title"')
-        process = html.find('id="tgf-flow-title"')
-        pkg = html.find('id="tgf-pkg-title"')
-        price = html.find('id="tgf-factors-title"')
-        faq = html.find('id="pl-bot-faq"')
-        form = html.find('id="pl-bot-form"')
-        self.assertTrue(0 < who < process < pkg < price < faq < form)
+        main = html[html.index('<main'):html.index('</main>')]
+        ids = (
+            'tgf-who-title',
+            'tgf-types-title',
+            'tgf-incl-title',
+            'tgf-ai-title',
+            'tgf-int-title',
+            'tgf-price-title',
+            'tgf-flow-title',
+            'tgf-vs-title',
+            'tgf-combo-title',
+            'pl-bot-faq',
+            'pl-bot-form',
+        )
+        positions = [html.find(f'id="{item}"') for item in ids]
+        self.assertTrue(all(pos > 0 for pos in positions), positions)
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn('id="tgf-pkg-title"', html)
+        self.assertNotIn('id="tgf-factors-title"', html)
         self.assertNotIn('id="pl-bot-int-title"', html)
+        for gone in (
+            'Пакети розробки',
+            'MVP / Заявки',
+            'Індивідуальний кошторис',
+            'без публічного прайса',
+            'Оферта',
+            'Приклади',
+            '/portfolio/',
+        ):
+            self.assertNotIn(gone, main, gone)
         self.assertNotIn('Надіслати бриф', html)
         self.assertNotRegex(
             html,
@@ -62,14 +89,90 @@ class TelegramBotPageTests(TestCase):
         )
         self.assertRegex(
             html,
-            r'<a\b[^>]*href="#pl-bot-form"[^>]*>\s*Отримати прорахунок\s*</a>',
+            r'<a\b[^>]*href="#pl-bot-form"[^>]*class="tgf-btn tgf-btn--light"[^>]*>\s*Розрахувати вартість бота →\s*</a>',
         )
         self.assertRegex(
             html,
             r'<button\b[^>]*type="submit"[^>]*>\s*Отримати прорахунок\s*</button>',
         )
+        self.assertEqual(html.count('<h1'), 1)
         self.assertIn('id="pl-bot-form-title"', html)
-        self.assertGreaterEqual(html.count('Отримати прорахунок'), 2)
+        self.assertIn('>Розробка Telegram-бота під ключ від 100 €</h1>', html)
+
+    def test_meta_jsonld_faq_warranty_and_form(self):
+        for lang, path in (
+            ('uk', '/telegram-bot/'),
+            ('ru', '/ru/telegram-bot/'),
+            ('en', '/en/telegram-bot/'),
+        ):
+            with self.subTest(lang=lang):
+                html = self.client.get(path).content.decode()
+                main = html[html.index('<main'):html.index('</main>')]
+                title, description = META_OVERRIDES[('telegram_bot', lang)]
+                h1 = {
+                    'uk': 'Розробка Telegram-бота під ключ від 100 €',
+                    'ru': 'Разработка Telegram-бота под ключ от 100 €',
+                    'en': 'Turnkey Telegram Bot Development from €100',
+                }[lang]
+                self.assertIn(f'<title>{title}</title>', html)
+                self.assertIn(f'content="{description}"', html)
+                self.assertEqual(html.count('<h1'), 1)
+                self.assertIn(f'>{h1}</h1>', main)
+                for bad in (
+                    'пожиттєв', '1 рік', 'рік підтримки', '90 днів',
+                    'пожизнен', 'год поддержки', '1 год', '90 дней',
+                    'lifetime', '1 year', '90 days',
+                ):
+                    self.assertNotIn(bad, main.lower(), bad)
+
+        html = self.client.get('/telegram-bot/').content.decode()
+        self.assertIn('На всі наші сайти й продукти діє гарантія на код.', html)
+        scripts = re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>',
+            html,
+            flags=re.S,
+        )
+        self.assertEqual(len(scripts), 4)
+        blocks = [json.loads(raw) for raw in scripts]
+        by_type = {}
+        for block in blocks:
+            kind = block['@type']
+            if isinstance(kind, list):
+                kind = '+'.join(kind)
+            by_type[kind] = block
+        self.assertIn('Organization+ProfessionalService', by_type)
+        service = by_type['Service']
+        self.assertEqual(service['offers']['price'], '100')
+        self.assertEqual(service['offers']['priceCurrency'], 'EUR')
+        self.assertNotIn('AggregateRating', html)
+        self.assertNotIn('"Review"', html)
+        faq = by_type['FAQPage']['mainEntity']
+        self.assertEqual(len(faq), 11)
+        self.assertIn('BreadcrumbList', by_type)
+        with translation.override('uk'):
+            pairs = faq_pairs()
+        self.assertEqual(len(pairs), 11)
+        self.assertEqual([item['name'] for item in faq], [item['q'] for item in pairs])
+        self.assertEqual(
+            [item['acceptedAnswer']['text'] for item in faq],
+            [item['a'] for item in pairs],
+        )
+        main = html[html.index('<main'):html.index('</main>')]
+        for item in pairs:
+            self.assertIn(item['q'], main)
+            self.assertIn(item['a'], main)
+        self.assertIn('data-form-type="telegram-bot"', html)
+        self.assertIn('name="honeypot"', html)
+        self.assertIn('name="source_page"', html)
+        self.assertIn('value="telegram-bot"', html)
+        for field in ('name', 'phone', 'bot_task', 'integrations', 'details'):
+            self.assertIn(f'name="{field}"', html)
+        self.assertIn('ШІ-асистент', html)
+        self.assertIn('>Інше<', html)
+        self.assertNotIn('Ще не визначився', html)
+        self.assertIn(f'href="{get_site_contact_settings().telegram_url}"', html)
+        self.assertIn('class="tgf-hero__tg"', html)
+        self.assertIn('https://t.me/', html)
 
     def test_hreflang_and_canonical_use_url_tag_pattern(self):
         html = self.client.get('/telegram-bot/').content.decode()

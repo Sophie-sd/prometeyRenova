@@ -14,7 +14,7 @@ EXPECTED_TILES = [
     ('/corporate-website-v2/', 'economy'),
     ('/internet-shop-v2/', 'pakety'),
     ('/corporate-website-v2/', 'tech'),
-    ('/telegram-bot/', 'pakety'),
+    ('/telegram-bot/', 'pl-bot-incl'),
 ]
 
 

@@ -11049,3 +11049,368 @@ msgstr "Turnkey corporate websites and landing pages: landing €150–€300 in
 
 msgid "Корпоративні сайти та лендінги під ключ: дизайн, код, адмінка, інтеграції, технічне SEO та аналітика. Гарантія на код."
 msgstr "Turnkey corporate websites and landing pages: design, code, admin panel, integrations, technical SEO and analytics. Code warranty."
+
+# telegram-bot SEO TZ1 PR4 (2026-12-10). New page copy. Existing msgids were not duplicated.
+
+msgid "Розробка Telegram-бота під ключ від 100 € | PrometeyLabs"
+msgstr "Turnkey Telegram Bot Development from €100 | PrometeyLabs"
+
+msgid "Розробка чат-бота в Telegram під ключ від 100 €: заявки, онлайн-запис, CRM і оплата в чаті. Ціна й строк у договорі, код і токен ваші, гарантія на код."
+msgstr "Turnkey Telegram bot development from €100: lead capture, bookings, CRM and in-chat payments. Fixed price and deadline, your code and token, code warranty."
+
+msgid "Розробка Telegram-бота під ключ від 100 €"
+msgstr "Turnkey Telegram Bot Development from €100"
+
+msgid "Чат-бот для бізнесу: збирає заявки, записує клієнтів, відповідає на питання, передає ліди в CRM і приймає оплату прямо в Telegram. Робимо будь-яких ботів, зокрема з ШІ. Вартість залежить від функціоналу, її фіксуємо в договорі."
+msgstr "A business chatbot that collects leads, books clients, answers questions, passes leads to your CRM and takes payments right in Telegram. We build any kind of bot, including AI bots. The price depends on the functionality and is fixed in the contract."
+
+msgid "Розрахувати вартість бота →"
+msgstr "Calculate the bot cost →"
+
+msgid "Або напишіть у Telegram"
+msgstr "Or message us on Telegram"
+
+msgid "Від 100 € · запуск від 7 днів · код і токен — ваші після оплати · гарантія на код"
+msgstr "From €100 · launch from 7 days · code and token are yours after payment · code warranty"
+
+msgid "Для чого потрібен Telegram-бот"
+msgstr "Why you need a Telegram bot"
+
+msgid "Бот працює цілодобово там, де клієнт уже сидить, — у Telegram. Найчастіше його замовляють, щоб:"
+msgstr "A bot works around the clock where your customer already is — in Telegram. Most often it is ordered to:"
+
+msgid "Збирати заявки"
+msgstr "Collect leads"
+
+msgid "Бот запитує ім'я, телефон і суть запиту та одразу передає менеджеру. Ви не губите клієнтів уночі й у вихідні."
+msgstr "The bot asks for the name, phone number and the essence of the request and passes it to a manager at once. You don't lose customers at night or on weekends."
+
+msgid "Записувати на послуги"
+msgstr "Book appointments"
+
+msgid "Клієнт обирає зручний час, бот підтверджує запис і нагадує про нього."
+msgstr "The client picks a convenient time, the bot confirms the booking and sends a reminder."
+
+msgid "Відповідати на типові питання"
+msgstr "Answer common questions"
+
+msgid "Ціни, адреса, умови доставки, статус замовлення. Складні питання передаються людині."
+msgstr "Prices, address, delivery terms, order status. Complex questions are handed to a person."
+
+msgid "Продавати"
+msgstr "Sell"
+
+msgid "Каталог, кошик і оплата в чаті, а менеджер бачить замовлення в CRM."
+msgstr "Catalogue, cart and payment in the chat, while the manager sees the order in the CRM."
+
+msgid "Які боти ми робимо"
+msgstr "What bots we build"
+
+msgid "Ми розробляємо будь-яких Telegram-ботів під задачу бізнесу:"
+msgstr "We build any Telegram bot for a business task:"
+
+msgid "Бот для заявок і кваліфікації ліда"
+msgstr "Lead capture and qualification bot"
+
+msgid "збирає контакти, ставить уточнювальні питання, відсікає нецільові звернення."
+msgstr "collects contacts, asks clarifying questions, filters out irrelevant requests."
+
+msgid "Бот для запису"
+msgstr "Booking bot"
+
+msgid "слоти, підтвердження, нагадування (салони, клініки, школи, сервіси)."
+msgstr "slots, confirmations, reminders (salons, clinics, schools, services)."
+
+msgid "Бот-магазин"
+msgstr "Shop bot"
+
+msgid "каталог, кошик, оплата, статуси замовлень."
+msgstr "catalogue, cart, payment, order statuses."
+
+msgid "Бот підтримки (FAQ)"
+msgstr "Support (FAQ) bot"
+
+msgid "відповіді 24/7 і кнопка «покликати людину»."
+msgstr "answers 24/7 and a «call a human» button."
+
+msgid "Бот із ШІ-асистентом"
+msgstr "Bot with an AI assistant"
+
+msgid "відповідає своїми словами на основі ваших матеріалів (розділ нижче)."
+msgstr "answers in its own words based on your materials (see the section below)."
+
+msgid "Внутрішні боти для команди"
+msgstr "Internal bots for your team"
+
+msgid "сповіщення, звіти, облік заявок, інтеграції з таблицями та CRM."
+msgstr "notifications, reports, lead tracking, integrations with spreadsheets and CRM."
+
+msgid "Бот + Mini App"
+msgstr "Bot + Mini App"
+
+msgid "коли кнопок недостатньо й потрібен повноцінний інтерфейс усередині Telegram."
+msgstr "when buttons are not enough and you need a full interface inside Telegram."
+
+msgid "Нестандартний бот під ваш процес"
+msgstr "Custom bot for your process"
+
+msgid "опишіть задачу, а ми оцінимо."
+msgstr "describe the task and we will estimate it."
+
+msgid "Що входить у «від 100 €»"
+msgstr "What's included in «from €100»"
+
+msgid "Від 100 € починається простий бот для заявок. У нього входить:"
+msgstr "A simple lead bot starts from €100. It includes:"
+
+msgid "діалог із меню й кнопками під вашу задачу (до кількох простих сценаріїв);"
+msgstr "a dialogue with a menu and buttons for your task (up to a few simple scenarios);"
+
+msgid "збір заявки: ім'я, телефон, коротке повідомлення;"
+msgstr "lead collection: name, phone number, a short message;"
+
+msgid "сповіщення про нову заявку вам або команді в Telegram;"
+msgstr "a notification about a new lead to you or your team in Telegram;"
+
+msgid "тестування сценаріїв перед запуском;"
+msgstr "scenario testing before launch;"
+
+msgid "запуск і передача доступів: токен і код — ваші;"
+msgstr "launch and handover of access: the token and the code are yours;"
+
+msgid "гарантія на код."
+msgstr "code warranty."
+
+msgid "Вартість залежить від функціоналу. Чим більше сценаріїв, мов і підключених сервісів, тим складніша робота, і сума зростає. Точну ціну називаємо після короткого брифу й фіксуємо в договорі."
+msgstr "The price depends on the functionality. The more scenarios, languages and connected services, the more complex the work and the higher the total. We name the exact price after a short brief and fix it in the contract."
+
+msgid "Ціна без хостингу й платних сервісів: їх оплачуєте окремо, якщо вони потрібні (див. нижче)."
+msgstr "The price excludes hosting and paid services: you pay for them separately if needed (see below)."
+
+msgid "Telegram-бот із ШІ"
+msgstr "Telegram bot with AI"
+
+msgid "ШІ-бот не просто показує кнопки, а розуміє питання, написане вільним текстом, і відповідає за вашими матеріалами: прайсом, умовами, інструкціями, поширеними питаннями. Ми підключаємо мовну модель, яка найкраще підходить під задачу, і налаштовуємо її так, щоб вона працювала в рамках бізнесу."
+msgstr "An AI bot doesn't just show buttons — it understands a question written in free text and answers based on your materials: price list, terms, instructions, common questions. We connect the language model that best fits the task and configure it to stay within the bounds of your business."
+
+msgid "Що ми закладаємо:"
+msgstr "What we build in:"
+
+msgid "База знань."
+msgstr "Knowledge base."
+
+msgid "Бот відповідає лише на основі ваших документів і тексту, які ми підготуємо разом."
+msgstr "The bot answers only from your documents and texts that we prepare together."
+
+msgid "Межі відповідей."
+msgstr "Answer limits."
+
+msgid "Бот не вигадує ціни, акції чи наявність поза базою знань. Якщо не знає, чесно каже про це й передає питання людині."
+msgstr "The bot does not invent prices, promotions or availability outside the knowledge base. If it doesn't know, it says so honestly and passes the question to a person."
+
+msgid "Передача менеджеру."
+msgstr "Handover to a manager."
+
+msgid "Складну розмову підхоплює жива людина з історією діалогу."
+msgstr "A live person picks up a complex conversation with the dialogue history."
+
+msgid "Ви можете змінювати матеріали бази, а бот буде відповідати по-новому."
+msgstr "You can change the knowledge base materials, and the bot will answer differently."
+
+msgid "ШІ-бот може створити заявку в CRM, записати клієнта або передати замовлення, як і звичайний бот."
+msgstr "An AI bot can create a lead in the CRM, book a client or pass an order, just like a regular bot."
+
+msgid "За роботу ШІ платите постачальнику моделі за використання (токени). Ми пояснимо орієнтовні витрати на вашому сценарії до старту."
+msgstr "You pay the model provider for AI usage (tokens). We explain the approximate costs for your scenario before the start."
+
+msgid "Підключаємо бота до сервісів, якими ви вже користуєтесь:"
+msgstr "We connect the bot to the services you already use:"
+
+msgid "будь-яка CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive тощо);"
+msgstr "any CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive, etc.);"
+
+msgid "Google Таблиці;"
+msgstr "Google Sheets;"
+
+msgid "платежі (LiqPay, Mono та інші за домовленістю);"
+msgstr "payments (LiqPay, Mono and others by arrangement);"
+
+msgid "ваш сайт і форми заявок;"
+msgstr "your website and lead forms;"
+
+msgid "Нова Пошта та інші служби доставки;"
+msgstr "Nova Poshta and other delivery services;"
+
+msgid "сповіщення в Telegram-чат команди;"
+msgstr "notifications to your team's Telegram chat;"
+
+msgid "інші сервіси через API — після оцінки обсягу роботи."
+msgstr "other services via API — after we estimate the scope of work."
+
+msgid "Скільки коштує Telegram-бот"
+msgstr "How much a Telegram bot costs"
+
+msgid "Простий бот для заявок — від 100 €. Інші боти оцінюємо індивідуально, бо вартість залежить від функціоналу. На ціну впливає:"
+msgstr "A simple lead bot starts from €100. We estimate other bots individually because the price depends on the functionality. The price is affected by:"
+
+msgid "кількість сценаріїв і гілок діалогу;"
+msgstr "number of scenarios and dialogue branches;"
+
+msgid "кількість мов;"
+msgstr "number of languages;"
+
+msgid "інтеграції: CRM, оплата, склад, таблиці, сайт;"
+msgstr "integrations: CRM, payment, inventory, spreadsheets, website;"
+
+msgid "чи потрібен Mini App замість кнопок;"
+msgstr "whether you need a Mini App instead of buttons;"
+
+msgid "чи потрібен ШІ, база знань і передача людині;"
+msgstr "whether you need AI, a knowledge base and handover to a person;"
+
+msgid "чи потрібна адмін-панель для вас."
+msgstr "whether you need an admin panel."
+
+msgid "Що оплачується окремо, якщо потрібне:"
+msgstr "Paid separately, if needed:"
+
+msgid "Хостинг"
+msgstr "Hosting"
+
+msgid "— сервер, на якому працює бот. Зазвичай це приблизно 7–8 $ на місяць. Також можна розмістити бота на вашому сервері."
+msgstr "— the server the bot runs on. Usually about $7–8 per month. The bot can also be hosted on your server."
+
+msgid "Платні сервіси"
+msgstr "Paid services"
+
+msgid "— токени ШІ, платіжні системи, сторонні API."
+msgstr "— AI tokens, payment systems, third-party APIs."
+
+msgid "Оплата проєкту етапами за договором. Можна купити частинами через monobank."
+msgstr "The project is paid in stages under the contract. You can also pay in parts via monobank."
+
+msgid "Ви розповідаєте, що має робити бот, для кого він і з чим повинен інтегруватися."
+msgstr "You tell us what the bot should do, who it is for and what it must integrate with."
+
+msgid "Оцінка й договір."
+msgstr "Estimate and contract."
+
+msgid "Називаємо вартість і строк, фіксуємо в договорі."
+msgstr "We name the price and deadline and fix them in the contract."
+
+msgid "Сценарій діалогу."
+msgstr "Dialogue scenario."
+
+msgid "Малюємо схему розмови, погоджуємо з вами. Для ШІ-бота готуємо ще й базу знань."
+msgstr "We draw the conversation flow and agree it with you. For an AI bot we also prepare the knowledge base."
+
+msgid "Розробка й підключення сервісів."
+msgstr "Development and service integration."
+
+msgid "Тестування."
+msgstr "Testing."
+
+msgid "Перевіряємо всі гілки й нестандартні ситуації."
+msgstr "We check every branch and edge case."
+
+msgid "Передаємо токен, код і доступи. Показуємо, як користуватися."
+msgstr "We hand over the token, the code and access. We show you how to use it."
+
+msgid "Строки. Простий бот — від 7 днів. Складніші боти, боти з інтеграціями та ШІ потребують більше часу, строк називаємо після брифу й фіксуємо в договорі."
+msgstr "Timeline. A simple bot — from 7 days. More complex bots, bots with integrations and AI need more time; we name the deadline after the brief and fix it in the contract."
+
+msgid "Бот чи конструктор"
+msgstr "Bot or bot builder"
+
+msgid "Конструктор (наприклад, готові сервіси з підпискою) швидкий для простої розсилки, але ви платите щомісяця, а можливості обмежені платформою. Бот під ключ — це ваш код і ваш токен: логіку, інтеграції й дизайн діалогу ми будуємо під процес вашого бізнесу, і вона росте разом з ним. Якщо вам потрібне просте меню, ми так і скажемо. Якщо ні, порадимо варіант під вашу задачу."
+msgstr "A bot builder (for example, ready-made subscription services) is quick for a simple mailing, but you pay every month and the possibilities are limited by the platform. A turnkey bot is your code and your token: we build the logic, integrations and dialogue design around your business process, and it grows together with it. If a simple menu is enough for you, we will say so. If not, we will recommend an option for your task."
+
+msgid "Бот разом із сайтом і рекламою"
+msgstr "Bot together with a website and ads"
+
+msgid "Бот працює найкраще в зв'язці: сайт приводить клієнта, бот збирає заявку й передає менеджеру, а реклама Google Ads дає потік звернень. Ми робимо всі три частини, тож нічого не губиться між підрядниками."
+msgstr "A bot works best as part of a chain: the website brings the client, the bot collects the request and passes it to a manager, and Google Ads advertising delivers a steady flow of enquiries. We build all three parts, so nothing gets lost between contractors."
+
+msgid "розробка сайтів під ключ"
+msgstr "turnkey website development"
+
+msgid "налаштування Google Ads"
+msgstr "Google Ads setup"
+
+msgid "Розкажіть, що має робити ваш бот"
+msgstr "Tell us what your bot should do"
+
+msgid "Опишіть задачу, і ми назвемо вартість та строк. Це безкоштовно й без зобов'язань."
+msgstr "Describe the task and we will name the price and deadline. It's free and with no obligation."
+
+msgid "ШІ-асистент"
+msgstr "AI assistant"
+
+msgid "Розробка Telegram-ботів під ключ"
+msgstr "Turnkey Telegram bot development"
+
+msgid "Скільки коштує Telegram-бот під ключ?"
+msgstr "How much does a turnkey Telegram bot cost?"
+
+msgid "Простий бот для заявок — від 100 €. Вартість залежить від функціоналу: сценаріїв, мов, інтеграцій із CRM чи оплатою, Mini App, ШІ. Точну суму називаємо після брифу й фіксуємо в договорі."
+msgstr "A simple lead bot starts from €100. The price depends on the functionality: scenarios, languages, CRM or payment integrations, Mini App, AI. We name the exact amount after the brief and fix it in the contract."
+
+msgid "Що входить у вартість від 100 €?"
+msgstr "What is included in the price from €100?"
+
+msgid "Діалог із меню й кнопками, збір заявки (ім'я, телефон, повідомлення), сповіщення вам у Telegram, тестування, запуск і передача доступів. Гарантія на код."
+msgstr "A dialogue with a menu and buttons, lead collection (name, phone number, message), a notification to you in Telegram, testing, launch and handover of access. Code warranty."
+
+msgid "Які боти ви робите?"
+msgstr "What bots do you build?"
+
+msgid "Будь-які під задачу бізнесу: для заявок, запису, продажів, підтримки, внутрішні боти, боти з ШІ, боти з Mini App та інтеграціями з CRM і оплатою."
+msgstr "Any bot for a business task: for leads, bookings, sales, support, internal bots, AI bots, bots with a Mini App and integrations with a CRM and payments."
+
+msgid "Чи можете ви зробити Telegram-бота зі штучним інтелектом?"
+msgstr "Can you build a Telegram bot with artificial intelligence?"
+
+msgid "Так. Підключаємо мовну модель, налаштовуємо базу знань, межі відповідей і передачу людині. Платні токени ШІ оплачуються окремо за використання."
+msgstr "Yes. We connect a language model and set up the knowledge base, answer limits and handover to a person. Paid AI tokens are billed separately by usage."
+
+msgid "Бот не вигадуватиме відповіді?"
+msgstr "Won't the bot make up answers?"
+
+msgid "Ми обмежуємо бота вашою базою знань і правилами. Якщо відповіді в базі немає, він каже про це й передає питання менеджеру. Повністю виключити помилки ШІ неможливо, тому перед запуском ми тестуємо складні й провокаційні питання."
+msgstr "We limit the bot to your knowledge base and rules. If the answer is not in the base, it says so and passes the question to a manager. AI errors cannot be ruled out completely, so before launch we test difficult and provocative questions."
+
+msgid "Скільки триває розробка?"
+msgstr "How long does development take?"
+
+msgid "Простий бот — від 7 днів. Для складніших сценаріїв, інтеграцій і ШІ строк називаємо після брифу й фіксуємо в договорі."
+msgstr "A simple bot takes from 7 days. For more complex scenarios, integrations and AI we name the deadline after the brief and fix it in the contract."
+
+msgid "Чи можна підключити CRM, таблиці та оплату?"
+msgstr "Can you connect a CRM, spreadsheets and payments?"
+
+msgid "Так. Підключаємо бота до будь-якої CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive тощо), а також до Google Таблиць, платежів, сайту та інших сервісів. Обсяг нестандартного API оцінюємо окремо."
+msgstr "Yes. We connect the bot to any CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive, etc.), as well as to Google Sheets, payments, your website and other services. We estimate custom API work separately."
+
+msgid "Хто володіє ботом і кодом?"
+msgstr "Who owns the bot and the code?"
+
+msgid "Ви. Після повної оплати передаємо токен, код і доступи, як в оферті."
+msgstr "You do. After full payment we hand over the token, the code and access, as set out in the offer."
+
+msgid "Скільки коштує хостинг бота?"
+msgstr "How much does bot hosting cost?"
+
+msgid "Зазвичай приблизно 7–8 $ на місяць. Бота можна розмістити й на вашому сервері."
+msgstr "Usually about $7–8 per month. The bot can also be hosted on your server."
+
+msgid "Що буде після запуску?"
+msgstr "What happens after launch?"
+
+msgid "Як оплатити?"
+msgstr "How do I pay?"
+
+msgid "Етапами за договором. Також можна купити частинами через monobank."
+msgstr "In stages under the contract. You can also pay in parts via monobank."
+
+msgid "Простий Telegram-бот для заявок, ціна від; вартість залежить від функціоналу"
+msgstr "A simple Telegram bot for leads, price from; the cost depends on the functionality"

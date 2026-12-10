@@ -118,7 +118,7 @@ class RozrobkaStructureTests(TestCase):
                 markers = [
                     'pl-rs__section--services', 'id="types"', 'id="guarantee"',
                     'pl-rs__section--admin', 'id="contacts"', 'pl-rs__floats', 'ФОП',
-                    'href="/corporate-website-v2/#', 'href="/internet-shop-v2/#', '/telegram-bot/#pakety',
+                    'href="/corporate-website-v2/#', 'href="/internet-shop-v2/#', '/telegram-bot/#pl-bot-incl',
                 ]
                 for marker in markers:
                     self.assertNotIn(marker, main)

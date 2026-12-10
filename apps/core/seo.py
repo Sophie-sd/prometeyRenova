@@ -94,19 +94,19 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
         '€350–€500 in 7–14 days. Technical SEO, fast loading and a code warranty.',
     ),
     ('telegram_bot', 'uk'): (
-        'Розробка Telegram-бота під ключ для бізнесу | PrometeyLabs',
-        'Розробка Telegram-бота під ключ: заявки, онлайн-запис, CRM та оплата в чаті. '
-        'Індивідуальний кошторис після брифу, запуск від 7 днів, підтримка після релізу.',
+        'Розробка Telegram-бота під ключ від 100 € | PrometeyLabs',
+        'Розробка чат-бота в Telegram під ключ від 100 €: заявки, онлайн-запис, CRM і оплата в чаті. '
+        'Ціна й строк у договорі, код і токен ваші, гарантія на код.',
     ),
     ('telegram_bot', 'ru'): (
-        'Разработка Telegram-бота под ключ для бизнеса | PrometeyLabs',
-        'Разработка Telegram-бота под ключ: заявки, онлайн-запись, CRM и оплата в чате. '
-        'Индивидуальная смета после брифа, запуск от 7 дней, поддержка после релиза.',
+        'Разработка Telegram-бота под ключ от 100 € | PrometeyLabs',
+        'Разработка чат-бота в Telegram под ключ от 100 €: заявки, онлайн-запись, CRM и оплата в чате. '
+        'Цена и срок в договоре, код и токен ваши, гарантия на код.',
     ),
     ('telegram_bot', 'en'): (
-        'Telegram Bot Development for Business | PrometeyLabs',
-        'Turnkey Telegram bot development: lead capture, online booking, CRM integration and '
-        'in-chat payments. Individual quote after a brief, support after launch.',
+        'Turnkey Telegram Bot Development from €100 | PrometeyLabs',
+        'Turnkey Telegram bot development from €100: lead capture, bookings, CRM and in-chat payments. '
+        'Fixed price and deadline, your code and token, code warranty.',
     ),
     ('rozrobka_sajtiv', 'uk'): (
         'Розробка сайтів під ключ у Києві від 150 € | PrometeyLabs',

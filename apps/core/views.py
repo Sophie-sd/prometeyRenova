@@ -119,21 +119,27 @@ class ContactsView(BasePageView):
 
 
 class TelegramBotView(BasePageView):
-    """Lean money-сторінка Telegram-бота під ключ."""
+    """Money-сторінка Telegram-бота: одна ціна «від 100 €», без пакетів."""
 
     template_name = 'pages/telegram-bot.html'
-    page_title = _(
-        'Розробка Telegram-бота під ключ — пакети, строки, інтеграції | PrometeyLabs'
-    )
+    page_title = _('Розробка Telegram-бота під ключ від 100 € | PrometeyLabs')
     meta_description = _(
-        'Замовити Telegram-бота під ключ: заявки, запис, CRM і оплата в чаті. '
-        'Індивідуальний кошторис після брифу.'
+        'Розробка чат-бота в Telegram під ключ від 100 €: заявки, онлайн-запис, CRM і оплата в чаті. '
+        'Ціна й строк у договорі, код і токен ваші, гарантія на код.'
     )
-    og_title = _('Telegram-бот під ключ для бізнесу | PrometeyLabs')
+    og_title = _('Розробка Telegram-бота під ключ від 100 € | PrometeyLabs')
     keywords = _(
         'розробка telegram бота під ключ, замовити telegram бота, telegram бот ціна, '
         'чат-бот telegram для бізнесу'
     )
+
+    def get_context_data(self, **kwargs):
+        from .telegram_bot_copy import faq_pairs, json_ld_blocks
+
+        context = super().get_context_data(**kwargs)
+        context['faq_items'] = faq_pairs()
+        context['ads_json_ld'] = json_ld_blocks()
+        return context
 
 def rozrobka_proof_context():
     """rs_showcase and rs_review_bodies for the homepage, /rozrobka-sajtiv/ and /corporate-website-v2/."""
