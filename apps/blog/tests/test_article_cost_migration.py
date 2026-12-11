@@ -39,22 +39,29 @@ class ArticleCostCopyTests(TestCase):
         for phrase in FORBIDDEN:
             self.assertNotIn(phrase, blob)
 
-    def test_migration_creates_the_article_and_second_run_is_idle(self):
-        post = BlogPost.objects.get(slug=mig.SLUG)
-        self.assertEqual(post.content, mig.HTML_UK)
-        self.assertEqual(post.content_ru, mig.HTML_RU)
-        self.assertEqual(post.content_en, mig.HTML_EN)
-        self.assertEqual(post.title, mig.UK_H1)
-        self.assertEqual(post.meta_title, mig.UK_META_TITLE)
-        self.assertEqual(post.og_title, mig.UK_META_TITLE)
-        self.assertEqual(post.seo_title, mig.UK_META_TITLE)
-        self.assertEqual(post.excerpt, mig.UK_DESCRIPTION)
-        self.assertEqual(post.keywords, '')
-        self.assertEqual(post.keywords_en, '')
-        self.assertEqual(post.reading_time, 4)
-        self.assertEqual(post.created_at, mig.PUBLISHED_AT)
-        self.assertTrue(post.is_published)
-        self.assertEqual(post.category, 'web-development')
+    def test_missing_article_is_not_inserted(self):
+        BlogPost.objects.filter(slug=mig.SLUG).delete()
+        mig.forwards(apps, None)
+        self.assertFalse(BlogPost.objects.filter(slug=mig.SLUG).exists())
+
+    def test_second_run_does_not_touch_updated_at(self):
+        post = _price_article(
+            title=mig.UK_H1,
+            excerpt=mig.UK_DESCRIPTION,
+            content=mig.HTML_UK,
+            content_ru=mig.HTML_RU,
+            content_en=mig.HTML_EN,
+            title_ru=mig.RU_H1,
+            title_en=mig.EN_H1,
+            keywords='',
+            keywords_ru='',
+            keywords_en='',
+            meta_title_ru=mig.RU_META_TITLE,
+            meta_description_ru=mig.RU_DESCRIPTION,
+            meta_title_en=mig.EN_META_TITLE,
+            meta_description_en=mig.EN_DESCRIPTION,
+            reading_time=4,
+        )
         stamp = post.updated_at
         mig.forwards(apps, None)
         post.refresh_from_db()
@@ -62,9 +69,7 @@ class ArticleCostCopyTests(TestCase):
         self.assertEqual(post.content, mig.HTML_UK)
 
     def test_marker_rewrites_and_keeps_created_at_and_custom_meta(self):
-        post = BlogPost.objects.get(slug=mig.SLUG)
-        created = post.created_at
-        BlogPost.objects.filter(pk=post.pk).update(
+        post = _price_article(
             content='Передмова. Реальні ціни станом на кінець 2024. Далі.',
             content_ru='',
             content_en='',
@@ -73,6 +78,7 @@ class ArticleCostCopyTests(TestCase):
             reading_time=10,
             keywords='старі',
         )
+        created = post.created_at
         mig.forwards(apps, None)
         post.refresh_from_db()
         self.assertEqual(post.content, mig.HTML_UK)
@@ -85,8 +91,7 @@ class ArticleCostCopyTests(TestCase):
         self.assertEqual(post.reading_time, 4)
 
     def test_admin_edit_and_other_posts_are_kept(self):
-        post = BlogPost.objects.get(slug=mig.SLUG)
-        BlogPost.objects.filter(pk=post.pk).update(
+        post = _price_article(
             content='Ручний текст без маркера',
             content_ru='Ручной текст',
             content_en='Manual english',
@@ -106,8 +111,7 @@ class ArticleCostCopyTests(TestCase):
         self.assertEqual(other.title_en, '')
 
     def test_ru_marker_updates_only_ru_when_uk_was_edited(self):
-        post = BlogPost.objects.get(slug=mig.SLUG)
-        BlogPost.objects.filter(pk=post.pk).update(
+        post = _price_article(
             content='Ручний uk',
             content_ru='старі Реальні ціни станом на кінець 2024',
         )
@@ -117,52 +121,89 @@ class ArticleCostCopyTests(TestCase):
         self.assertEqual(post.content_ru, mig.HTML_RU)
         self.assertEqual(post.title_ru, mig.RU_H1)
 
-    def test_recreate_when_missing_sets_published_date(self):
-        BlogPost.objects.filter(slug=mig.SLUG).delete()
-        mig.forwards(apps, None)
-        post = BlogPost.objects.get(slug=mig.SLUG)
-        self.assertEqual(post.created_at, mig.PUBLISHED_AT)
-        self.assertEqual(post.content_en, mig.HTML_EN)
-        self.assertTrue(post.is_published)
-        self.assertEqual(post.category, 'web-development')
-        mig.backwards(apps, None)
-        post.refresh_from_db()
-        self.assertEqual(post.content, mig.HTML_UK)
+
+def _price_article(**overrides):
+    data = dict(
+        title='Стара',
+        slug=mig.SLUG,
+        excerpt='старий',
+        content='Передмова. Реальні ціни станом на кінець 2024.',
+        seo_title='seo',
+        seo_description='опис',
+        keywords='старі',
+        category='web-development',
+        is_published=True,
+        reading_time=10,
+    )
+    data.update(overrides)
+    return BlogPost.objects.create(**data)
+
+
+_EN_COLUMNS = ('title_en', 'excerpt_en', 'content_en', 'keywords_en')
+_META_COLUMNS = (
+    'meta_title_ru', 'meta_description_ru', 'meta_title_en', 'meta_description_en',
+)
+
+
+def _blog_columns():
+    with connection.cursor() as cursor:
+        description = connection.introspection.get_table_description(cursor, 'blog_blogpost')
+    return {column.name for column in description}
 
 
 class ArticleCostExecutorTests(TransactionTestCase):
-    """0006 applied by MigrationExecutor, the same path as manage.py migrate."""
+    """0005/0006 applied by MigrationExecutor, the same path as manage.py migrate."""
 
     def _migrate(self, name):
         executor = MigrationExecutor(connection)
         executor.migrate([('blog', name)])
 
-    def test_migrate_creates_article_when_missing(self):
+    def test_migrate_skips_when_article_missing(self):
         self._migrate('0005_blogpost_en_and_meta_i18n_fields')
         BlogPost.objects.filter(slug=mig.SLUG).delete()
         self._migrate('0006_article_cost_2026')
-        post = BlogPost.objects.get(slug=mig.SLUG)
-        self.assertEqual(post.content, mig.HTML_UK)
-        self.assertEqual(post.title, mig.UK_H1)
-        self.assertEqual(post.content_ru, mig.HTML_RU)
-        self.assertEqual(post.content_en, mig.HTML_EN)
+        self.assertFalse(BlogPost.objects.filter(slug=mig.SLUG).exists())
 
     def test_migrate_rewrites_article_that_has_the_old_marker(self):
         self._migrate('0005_blogpost_en_and_meta_i18n_fields')
         BlogPost.objects.filter(slug=mig.SLUG).delete()
-        BlogPost.objects.create(
-            title='Стара',
-            slug=mig.SLUG,
-            excerpt='старий',
-            content='Передмова. Реальні ціни станом на кінець 2024.',
-            seo_title='seo',
-            seo_description='опис',
-            keywords='старі',
-            category='web-development',
-            is_published=True,
-        )
+        _price_article()
         self._migrate('0006_article_cost_2026')
         post = BlogPost.objects.get(slug=mig.SLUG)
         self.assertEqual(post.content, mig.HTML_UK)
         self.assertEqual(post.title, mig.UK_H1)
         self.assertNotIn(mig.OLD_MARKER, post.content)
+
+    def test_0005_passes_when_en_columns_already_exist(self):
+        self._migrate('0004_latin_blog_slugs')
+        specs = {
+            'title_en': 'varchar(200)',
+            'keywords_en': 'varchar(255)',
+            'excerpt_en': 'text',
+            'content_en': 'text',
+        }
+        with connection.schema_editor() as schema_editor:
+            existing = _blog_columns()
+            quoted_table = schema_editor.quote_name('blog_blogpost')
+            for name in _META_COLUMNS:
+                if name in existing:
+                    schema_editor.execute(
+                        'ALTER TABLE %s DROP COLUMN %s'
+                        % (quoted_table, schema_editor.quote_name(name))
+                    )
+            for name, column_type in specs.items():
+                if name in existing:
+                    continue
+                schema_editor.execute(
+                    'ALTER TABLE %s ADD COLUMN %s %s NOT NULL DEFAULT \'\''
+                    % (quoted_table, schema_editor.quote_name(name), column_type)
+                )
+        before = _blog_columns()
+        for name in _EN_COLUMNS:
+            self.assertIn(name, before)
+        for name in _META_COLUMNS:
+            self.assertNotIn(name, before)
+        self._migrate('0005_blogpost_en_and_meta_i18n_fields')
+        after = _blog_columns()
+        for name in _EN_COLUMNS + _META_COLUMNS:
+            self.assertIn(name, after)
