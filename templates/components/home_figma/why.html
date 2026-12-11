@@ -17,17 +17,7 @@
                 <div class="pl-rs-pt-slot">
                     {% include 'fx/rs_prices_table.html' %}
                 </div>
-                <article class="hf-card hf-card--why pl-rs-why__guarantee">
-                    {% trans "Гарантія включає" as tg %}{% include 'components/home_figma/_tag.html' with label=tg %}
-                    <h3 class="hf-card__title">{% trans "Гарантія на код" %}</h3>
-                    <ul class="hf-rows">
-                        <li class="hf-row"><span class="hf-row__key">{% trans "Виправлення технічних помилок" %}</span></li>
-                        <li class="hf-row"><span class="hf-row__key">{% trans "Підтримку працездатності коду" %}</span></li>
-                        <li class="hf-row"><span class="hf-row__key">{% trans "Реакцію на критичні технічні збої" %}</span></li>
-                        <li class="hf-row"><span class="hf-row__key">{% trans "Відповідність функціоналу ТЗ" %}</span></li>
-                    </ul>
-                    {% trans "Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами" as ng %}{% include 'components/home_figma/_note.html' with text=ng %}
-                </article>
+                {% include 'components/home_figma/_guarantee_card.html' with guarantee_class='pl-rs-why__guarantee' %}
             </div>
             <div class="pl-rs-why__after">
                 <div class="pl-rs-why__plaque">
@@ -59,17 +49,8 @@
             <h3 class="hf-card__title">{% trans "Справедлива вартість та гнучкі умови оплати" %}</h3>
             {% include 'fx/home_prices.html' %}
             {% trans "Пропонуємо розбиття оплати на етапи — без переплат та прихованих умов" as n2 %}{% include 'components/home_figma/_note.html' with text=n2 %}
-        </article>{% endif %}
-
-        {% if not why_prices_table %}
-        <article class="hf-card hf-card--why">
-            {% trans "Гарантія включає" as t3 %}{% include 'components/home_figma/_tag.html' with label=t3 %}
-            <h3 class="hf-card__title">{% trans "Гарантія на код" %}</h3>
-            <ul class="hf-rows">
-                <li class="hf-row"><span class="hf-row__key">{% trans "Безкоштовно виправляємо помилки коду після запуску" %}</span></li>
-                <li class="hf-row"><span class="hf-row__key">{% trans "Нові функції та зміни дизайну обговорюємо окремо" %}</span></li>
-            </ul>
         </article>
+        {% include 'components/home_figma/_guarantee_card.html' %}
         {% endif %}
     </div>
 
