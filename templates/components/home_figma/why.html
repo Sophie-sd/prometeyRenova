@@ -1,7 +1,7 @@
 {% load i18n static fx_tags %}
 {# Reused on /rozrobka-sajtiv/ (ТЗ 27.10.2026 п. 3.2): why_title_id = Ads anchor on the H2, why_fx_slot = 2nd switcher of region "soft" there. #}
 {% with why_h2_id=why_title_id|default:"hf-why-title" %}
-<section class="hf-why hf-wrap" id="why" aria-labelledby="{{ why_h2_id }}">
+<section class="hf-why hf-wrap{% if why_prices_table %} hf-why--rs{% endif %}" id="why" aria-labelledby="{{ why_h2_id }}">
     <div class="hf-why__intro">
         <div class="hf-why__text">
             <h2 class="hf-h2 hf-why__title" id="{{ why_h2_id }}"><span class="hf-why__line">{% trans "Чому варто обрати" %}</span><br><span class="hf-accent">PrometeyLabs</span></h2>
@@ -11,7 +11,38 @@
     </div>
 
     <div class="hf-why__cards">
-        <article class="hf-card hf-card--why">
+        {% if why_prices_table %}
+        <div class="pl-rs-why__stack">
+            <div class="pl-rs-why__row">
+                <div class="pl-rs-pt-slot">
+                    {% include 'fx/rs_prices_table.html' %}
+                </div>
+                <article class="hf-card hf-card--why pl-rs-why__guarantee">
+                    {% trans "Гарантія включає" as tg %}{% include 'components/home_figma/_tag.html' with label=tg %}
+                    <h3 class="hf-card__title">{% trans "Гарантія на код" %}</h3>
+                    <ul class="hf-rows">
+                        <li class="hf-row"><span class="hf-row__key">{% trans "Виправлення технічних помилок" %}</span></li>
+                        <li class="hf-row"><span class="hf-row__key">{% trans "Підтримку працездатності коду" %}</span></li>
+                        <li class="hf-row"><span class="hf-row__key">{% trans "Реакцію на критичні технічні збої" %}</span></li>
+                        <li class="hf-row"><span class="hf-row__key">{% trans "Відповідність функціоналу ТЗ" %}</span></li>
+                    </ul>
+                    {% trans "Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами" as ng %}{% include 'components/home_figma/_note.html' with text=ng %}
+                </article>
+            </div>
+            <div class="pl-rs-why__after">
+                <div class="pl-rs-why__plaque">
+                    <span class="pl-rs-why__icon">
+                        <img src="{% static 'img/rozrobka-figma/why-kyiv/why-shield-tick.svg' %}" width="24" height="24" alt="">
+                    </span>
+                    <p class="pl-rs-why__text"><strong>{% trans "У кожен проєкт входить:" %}</strong> {% trans "індивідуальний дизайн, адаптивна версія, адмінпанель, базова SEO-підготовка, аналітика, домен і SSL, розгортання на сервері, навчання роботі з адмінкою та гарантія на код." %}</p>
+                </div>
+                <p class="pl-rs-why__note">
+                    <img class="pl-rs-why__note-icon" src="{% static 'images/home-figma/info.svg' %}" width="20" height="20" alt="">
+                    <span>{% trans "Ціну й строк фіксуємо в договорі, а точний перелік робіт — у ТЗ до нього. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів." %}</span>
+                </p>
+            </div>
+        </div>
+        {% else %}<article class="hf-card hf-card--why">
             {% trans "Базові терміни виконання" as t1 %}{% include 'components/home_figma/_tag.html' with label=t1 %}
             <h3 class="hf-card__title">{% trans "Прозорі строки, яких ми дотримуємося" %}</h3>
             <ul class="hf-rows">
@@ -28,19 +59,18 @@
             <h3 class="hf-card__title">{% trans "Справедлива вартість та гнучкі умови оплати" %}</h3>
             {% include 'fx/home_prices.html' %}
             {% trans "Пропонуємо розбиття оплати на етапи — без переплат та прихованих умов" as n2 %}{% include 'components/home_figma/_note.html' with text=n2 %}
-        </article>
+        </article>{% endif %}
 
+        {% if not why_prices_table %}
         <article class="hf-card hf-card--why">
             {% trans "Гарантія включає" as t3 %}{% include 'components/home_figma/_tag.html' with label=t3 %}
-            <h3 class="hf-card__title">{% trans "Пожиттєва гарантія на код і рік безкоштовної підтримки" %}</h3>
+            <h3 class="hf-card__title">{% trans "Гарантія на код" %}</h3>
             <ul class="hf-rows">
-                <li class="hf-row"><span class="hf-row__key">{% trans "Виправлення технічних помилок" %}</span></li>
-                <li class="hf-row"><span class="hf-row__key">{% trans "Підтримку працездатності коду" %}</span></li>
-                <li class="hf-row"><span class="hf-row__key">{% trans "Реакцію на критичні технічні збої" %}</span></li>
-                <li class="hf-row"><span class="hf-row__key">{% trans "Відповідність функціоналу ТЗ" %}</span></li>
+                <li class="hf-row"><span class="hf-row__key">{% trans "Безкоштовно виправляємо помилки коду після запуску" %}</span></li>
+                <li class="hf-row"><span class="hf-row__key">{% trans "Нові функції та зміни дизайну обговорюємо окремо" %}</span></li>
             </ul>
-            {% trans "Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами" as n3 %}{% include 'components/home_figma/_note.html' with text=n3 %}
         </article>
+        {% endif %}
     </div>
 
     <div class="hf-ai">

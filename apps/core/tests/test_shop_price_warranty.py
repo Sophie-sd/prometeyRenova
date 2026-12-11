@@ -1,4 +1,4 @@
-"""Ціна старту магазину 650 €, дропшиппінг від 1 500 €, гарантія: пожиттєва на код + 1 рік безкоштовної підтримки (doc 16.10, завдання 5)."""
+"""Ціна старту магазину 650 €, дропшиппінг від 1 500 €. Публічні сторінки: гарантія на код без строку. Оферта (п. 8) лишається зі старою формулою, доки її не оновлять окремо."""
 from decimal import Decimal
 
 from django.test import TestCase
@@ -110,21 +110,21 @@ class WarrantyLifetimeTests(TestCase):
 
     def test_lifetime_and_support_claims_present(self):
         checks = {
-            # ТЗ 27.10.2026: hero lead uses the canon wording; «Чому варто обрати» card comes from home
-            '/rozrobka-sajtiv/': ('Пожиттєва гарантія на код, <span class="pl-rs__acc">1 рік безкоштовної підтримки</span>',
-                                  'Пожиттєва гарантія на код і рік безкоштовної підтримки'),
-            '/ru/rozrobka-sajtiv/': ('Пожизненная гарантия на код, <span class="pl-rs__acc">1 год бесплатной поддержки</span>',
-                                     'Пожизненная гарантия на код и год бесплатной поддержки'),
-            '/en/rozrobka-sajtiv/': ('Lifetime code warranty and 1 year of free support',),
-            '/corporate-website-v2/': ('Пожиттєва гарантія на код · 1 рік підтримки безкоштовно',
-                                       'Безкоштовна підтримка після запуску'),
-            '/ru/corporate-website-v2/': ('Пожизненная гарантия на код · 1 год поддержки бесплатно',
-                                          'Бесплатная поддержка после запуска'),
-            '/internet-shop-v2/': ('Пожиттєва гарантія на код', '1 рік безкоштовної підтримки'),
-            '/ru/internet-shop-v2/': ('Пожизненная гарантия на код', '1 год поддержки'),
-            '/': ('Пожиттєва гарантія на код і рік безкоштовної підтримки',),
-            '/ru/': ('Пожизненная гарантия на код и год бесплатной поддержки',),
-            '/en/': ('Lifetime',),
+            '/rozrobka-sajtiv/': ('Гарантія <span class="pl-rs__acc">на код</span>',
+                                  'Гарантія на код'),
+            '/ru/rozrobka-sajtiv/': ('Гарантия <span class="pl-rs__acc">на код</span>',
+                                     'Гарантия на код'),
+            '/en/rozrobka-sajtiv/': ('<span class="pl-rs__acc">Code</span> warranty.',
+                                     'Code warranty'),
+            '/corporate-website-v2/': ('Гарантія на код', 'Безкоштовно виправляємо помилки коду після запуску.'),
+            '/ru/corporate-website-v2/': ('Гарантия на код', 'Бесплатно исправляем ошибки кода после запуска.'),
+            '/en/corporate-website-v2/': ('Code warranty', 'We fix code errors free of charge after launch.'),
+            '/internet-shop-v2/': ('Гарантія на код', 'Безкоштовно виправляємо помилки коду після запуску.'),
+            '/ru/internet-shop-v2/': ('Гарантия на код', 'Бесплатно исправляем ошибки кода после запуска.'),
+            '/en/internet-shop-v2/': ('Code warranty', 'We fix code errors free of charge after launch.'),
+            '/': ('Гарантія на код', 'Безкоштовно виправляємо помилки коду після запуску', 'Нові функції та зміни дизайну обговорюємо окремо'),
+            '/ru/': ('Гарантия на код', 'Бесплатно исправляем ошибки кода после запуска', 'Новые функции и изменения дизайна обсуждаем отдельно'),
+            '/en/': ('Code warranty', 'We fix code errors free of charge after launch', 'New features and design changes are discussed separately'),
         }
         for url, texts in checks.items():
             html = self.client.get(url).content.decode()
@@ -133,8 +133,9 @@ class WarrantyLifetimeTests(TestCase):
 
     def test_telegram_bot_and_offer_follow_canon(self):
         html = self.client.get('/telegram-bot/').content.decode()
-        self.assertIn('пожиттєва гарантія на код', html.lower())
-        self.assertIn('1 рік безкоштовної підтримки', html)
+        self.assertIn('На всі наші сайти й продукти діє гарантія на код.', html)
+        self.assertNotIn('пожиттєва', html.lower())
+        self.assertNotIn('1 рік безкоштовної підтримки', html)
         for url, life, sup in (('/offer/', 'пожиттєву гарантію на код', '1 (один) рік безкоштовної підтримки'),
                                ('/ru/offer/', 'пожизненную гарантию на код', '1 (один) год бесплатной поддержки')):
             html = self.client.get(url).content.decode()

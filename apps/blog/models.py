@@ -11,16 +11,28 @@ class BlogPost(models.Model):
     excerpt = models.TextField(max_length=300, verbose_name=_("Короткий опис"))
     content = models.TextField(verbose_name=_("Контент"))
     title_ru = models.CharField(max_length=200, blank=True, verbose_name=_("Заголовок (RU)"))
+    title_en = models.CharField(max_length=200, blank=True, default='', verbose_name=_("Заголовок (EN)"))
     excerpt_ru = models.TextField(max_length=300, blank=True, verbose_name=_("Короткий опис (RU)"))
+    excerpt_en = models.TextField(max_length=300, blank=True, default='', verbose_name=_("Короткий опис (EN)"))
     content_ru = models.TextField(blank=True, verbose_name=_("Контент (RU)"))
+    content_en = models.TextField(blank=True, default='', verbose_name=_("Контент (EN)"))
     seo_title = models.CharField(max_length=70, verbose_name=_("SEO заголовок"))
     seo_description = models.CharField(max_length=160, verbose_name=_("SEO опис"))
     keywords = models.CharField(max_length=255, verbose_name=_("Ключові слова"))
     keywords_ru = models.CharField(max_length=255, blank=True, verbose_name=_("Ключові слова (RU)"))
+    keywords_en = models.CharField(max_length=255, blank=True, default='', verbose_name=_("Ключові слова (EN)"))
     
     # Нові поля для SEO
     meta_title = models.CharField(max_length=60, verbose_name=_("Meta Title"), blank=True)
+    meta_title_ru = models.CharField(max_length=60, blank=True, default='', verbose_name=_("Meta Title (RU)"))
+    meta_title_en = models.CharField(max_length=60, blank=True, default='', verbose_name=_("Meta Title (EN)"))
     meta_description = models.CharField(max_length=160, verbose_name=_("Meta Description"), blank=True)
+    meta_description_ru = models.CharField(
+        max_length=160, blank=True, default='', verbose_name=_("Meta Description (RU)"),
+    )
+    meta_description_en = models.CharField(
+        max_length=160, blank=True, default='', verbose_name=_("Meta Description (EN)"),
+    )
     og_title = models.CharField(max_length=60, verbose_name=_("OG Title"), blank=True)
     og_description = models.CharField(max_length=160, verbose_name=_("OG Description"), blank=True)
     
@@ -81,22 +93,38 @@ class BlogPost(models.Model):
     def get_localized_title(self) -> str:
         from apps.core.i18n_content import localized_text
 
-        return localized_text(self.title, self.title_ru)
+        return localized_text(self.title, self.title_ru, self.title_en)
 
     def get_localized_excerpt(self) -> str:
         from apps.core.i18n_content import localized_text
 
-        return localized_text(self.excerpt, self.excerpt_ru)
+        return localized_text(self.excerpt, self.excerpt_ru, self.excerpt_en)
 
     def get_localized_content(self) -> str:
         from apps.core.i18n_content import localized_text
 
-        return localized_text(self.content, self.content_ru)
+        return localized_text(self.content, self.content_ru, self.content_en)
 
     def get_localized_keywords(self) -> str:
         from apps.core.i18n_content import localized_text
 
-        return localized_text(self.keywords, self.keywords_ru)
+        return localized_text(self.keywords, self.keywords_ru, self.keywords_en)
+
+    def get_localized_meta_title(self) -> str:
+        """uk meta_title; ru/en use their field, then uk meta, then the localized H1."""
+        from apps.core.i18n_content import localized_text
+
+        value = localized_text(self.meta_title, self.meta_title_ru, self.meta_title_en)
+        return value or self.get_localized_title()
+
+    def get_localized_meta_description(self) -> str:
+        """uk meta_description; ru/en use their field, then uk meta, then the localized excerpt."""
+        from apps.core.i18n_content import localized_text
+
+        value = localized_text(
+            self.meta_description, self.meta_description_ru, self.meta_description_en,
+        )
+        return value or self.get_localized_excerpt()
     
     def get_reading_time_text(self):
         """Повертає текст часу читання"""

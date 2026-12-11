@@ -145,7 +145,7 @@ class AdsLandingSeoTests(TestCase):
         self.assertNotIn('id="pl-ads-contacts"', html)
         self.assertIn('ФОП Дмитренко Софія Дмитрівна', html)
         self.assertIn('class="plf__nw">РНОКПП 3770706565</span>', html)
-        self.assertIn('Київ, бульвар Тараса Шевченка 46а', html)
+        self.assertIn('Київ, бульвар Тараса Шевченка, 46А', html)
         self.assertIn('class="plf__nw">Цілодобово</span>', html)
         self.assertNotIn('Відкрити магазин', html)
         self.assertNotIn('pl-ads-cases', html)
@@ -159,7 +159,7 @@ class AdsLandingSeoTests(TestCase):
         self.assertIn('id="process"', html)
         self.assertIn('Часті питання про розробку сайтів', html)
         self.assertIn('"FAQPage"', html)
-        self.assertIn('5,0 ★ на Google\u00a0· 51 відгук\u00a0· 50+ запущених проєктів', html)
+        self.assertIn('5,0 ★ на Google\u00a0· 60+ відгуків\u00a0· 50+ запущених проєктів', html)
         self.assertIn('Відгуки клієнтів на Google', html)
 
     def test_home_has_no_dorobka_link(self):

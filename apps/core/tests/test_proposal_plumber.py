@@ -31,8 +31,8 @@ class PlumberProposalTests(TestCase):
         self.assertIn('100 €', payments[0].title)
         self.assertIn('100 €', payments[1].title)
         self.assertIn('67 €', payments[2].title)
-        self.assertIn('пожиттєву гарантію на код', proposal.guarantee_html)
-        self.assertIn('1 рік безкоштовної підтримки', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
+        self.assertIn('безкоштовно її виправимо', proposal.guarantee_html)
         self.assertIn('office@prometeylabs.com', proposal.intro_html)
 
     def test_page_noindex_with_single_landing_demo(self):

@@ -45,12 +45,11 @@ SHOP = {
         'title': 'Створення інтернет-магазину під ключ — ціна від 650 € | PrometeyLabs',
         'description': (
             'Створити або замовити інтернет-магазин під ключ від 650 €: дизайн, код, LiqPay, Mono, '
-            'Нова Пошта. Запуск за 3 тижні, 1 рік підтримки безкоштовно.'
+            'Нова Пошта. Запуск за 3 тижні. Гарантія на код, без щомісячної абонплати.'
         ),
         'h1': 'Створення інтернет-магазину під ключ',
         'line': (
-            'Розробка інтернет-магазину від 650 €: запуск за 3 тижні, 1 рік підтримки безкоштовно '
-            'і пожиттєва гарантія на код.'
+            'Розробка інтернет-магазину від 650 €: запуск за 3 тижні, гарантія на код.'
         ),
         'lead': 'Дизайн, код і інтеграції. Без плагінів і без щомісячної абонплати. Магазин залишається вашим.',
         'form_note': 'Телефон потрібен, щоб менеджер передзвонив і назвав орієнтовну вартість.',
@@ -85,8 +84,7 @@ SHOP = {
             ),
             (
                 'Що з гарантією і підтримкою?',
-                'Пожиттєва гарантія на код: технічні баги з нашої вини виправляємо безкоштовно, без обмеження строку. '
-                'Плюс 1 рік безкоштовної підтримки: технічні питання, дрібні правки та консультації.',
+                'На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо.',
             ),
             (
                 'Чи перенесете товари з Prom, Rozetka, Хорошоп або WooCommerce?',
@@ -106,12 +104,11 @@ SHOP = {
         'title': 'Создание интернет-магазина под ключ — цена от 650 € | PrometeyLabs',
         'description': (
             'Создать или заказать интернет-магазин под ключ от 650 €: дизайн, код, LiqPay, Mono, '
-            'Новая Почта. Запуск за 3 недели, 1 год поддержки бесплатно.'
+            'Новая Почта. Запуск за 3 недели. Гарантия на код, без ежемесячной абонплаты.'
         ),
         'h1': 'Создание интернет-магазина под ключ',
         'line': (
-            'Разработка интернет-магазина от 650 €: запуск за 3 недели, 1 год поддержки бесплатно '
-            'и пожизненная гарантия на код.'
+            'Разработка интернет-магазина от 650 €: запуск за 3 недели, гарантия на код.'
         ),
         'lead': 'Дизайн, код и интеграции. Без плагинов и без ежемесячной абонплаты. Магазин остаётся вашим.',
         'form_note': 'Телефон нужен, чтобы менеджер перезвонил и назвал ориентировочную стоимость.',
@@ -146,8 +143,7 @@ SHOP = {
             ),
             (
                 'Что с гарантией и поддержкой?',
-                'Пожизненная гарантия на код: технические баги по нашей вине исправляем бесплатно, без ограничения срока. '
-                'Плюс 1 год бесплатной поддержки: технические вопросы, мелкие правки и консультации.',
+                'На все наши сайты и продукты действует гарантия на код. Если после запуска обнаружится ошибка в коде или функция из ТЗ работает не так, как согласовано, мы бесплатно её исправим. Новые функции и изменения дизайна обсуждаем отдельно.',
             ),
             (
                 'Перенесёте товары с Prom, Rozetka, Хорошоп или WooCommerce?',
@@ -167,12 +163,11 @@ SHOP = {
         'title': 'Turnkey online store development — price from €650 | PrometeyLabs',
         'description': (
             'Create or order a turnkey online store from €650: design, code, LiqPay, Mono, '
-            'Nova Poshta. Launch in 3 weeks, 1 year of free support.'
+            'Nova Poshta. Launch in 3 weeks. A code warranty and no subscription fees.'
         ),
         'h1': 'Turnkey online store development',
         'line': (
-            'Online store development from €650 · launch in 3 weeks · 1 year of free support · '
-            'lifetime code warranty.'
+            'Online store development from €650 · launch in 3 weeks · code warranty.'
         ),
         'lead': 'Design, code and integrations. No plugins and no monthly fees. The store stays yours.',
         'crumb': 'E-commerce stores',
@@ -196,8 +191,7 @@ SHOP = {
             ),
             (
                 'What about the warranty and support?',
-                'Lifetime code warranty: technical bugs caused by us are fixed free of charge, with no time limit. '
-                'Plus 1 year of free support: technical questions, minor edits and consultations.',
+                'All our websites and products come with a code warranty. If a code error turns up after launch or a feature from the brief does not work as agreed, we fix it free of charge. New features and design changes are discussed separately.',
             ),
             (
                 'Will you migrate products from Prom, Rozetka, Horoshop or WooCommerce?',
@@ -254,10 +248,10 @@ for _faq_lang in ('uk', 'ru', 'en'):
 
 RS = {
     'uk': {
-        'title': 'Створити сайт під ключ — розробка сайтів від 150 € | PrometeyLabs',
+        'title': 'Розробка сайтів під ключ у Києві від 150 € | PrometeyLabs',
         'description': (
-            'Розробка і створення сайтів під ключ: лендінги 150–300 €, корпоративні 350–500 €, '
-            'магазини від 650 €. Ціна і строк у договорі, рік підтримки безкоштовно.'
+            'Розробка сайтів під ключ у Києві та по всій Україні: лендінг 150–300 €, '
+            'корпоративний сайт 350–500 €, магазин від 650 €. Ціну й строк фіксуємо в договорі.'
         ),
         'crumb': 'Розробка сайтів',
         'types_h2': 'Створити сайт для бізнесу: який тип обрати',
@@ -283,9 +277,12 @@ RS = {
                 'corporate',
             ),
         ],
-        'guarantee_h2': 'Гарантія і підтримка',
+        'guarantee_h2': 'Гарантія на код',
         'guarantee': (
-            'Пожиттєва гарантія на код і рік безкоштовної підтримки. Включає: виправлення технічних помилок, '
+            'На всі наші сайти й продукти діє гарантія на код. '
+            'Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. '
+            'Нові функції та зміни дизайну обговорюємо окремо. '
+            'Включає: виправлення технічних помилок, '
             'підтримку працездатності коду, реакцію на критичні технічні збої, відповідність функціоналу ТЗ. '
             'Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами.'
         ),
@@ -314,15 +311,23 @@ RS = {
             *_FAQ_BUILDER['uk'],
             (
                 'Яка гарантія?',
-                'Пожиттєва гарантія на код і рік безкоштовної підтримки. Включає: виправлення технічних помилок, підтримку працездатності коду, реакцію на критичні технічні збої, відповідність функціоналу ТЗ. Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами.',
+                'На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо.',
+            ),
+            (
+                'Ви працюєте лише з Києвом?',
+                'Ні. Ми з Києва, але робимо сайти по всій Україні й за кордоном. Зустрічі — в офісі або онлайн, а бриф, договір і запуск можна провести дистанційно.',
+            ),
+            (
+                'Чи робите сайти для державних установ і за тендерами?',
+                'Так. Ми працюємо з державними установами й беремо участь у тендерах. Наприклад, розробили офіційний портал Федерації профспілок України.',
             ),
         ],
     },
     'ru': {
-        'title': 'Создать сайт под ключ — разработка сайтов от 150 € | PrometeyLabs',
+        'title': 'Разработка сайтов под ключ в Киеве от 150 € | PrometeyLabs',
         'description': (
-            'Разработка и создание сайтов под ключ: лендинги 150–300 €, корпоративные 350–500 €, '
-            'магазины от 650 €. Цена и срок в договоре, год поддержки бесплатно.'
+            'Разработка сайтов под ключ в Киеве и по всей Украине: лендинг 150–300 €, '
+            'корпоративный сайт 350–500 €, магазин от 650 €. Цену и срок фиксируем в договоре.'
         ),
         'crumb': 'Разработка сайтов',
         'types_h2': 'Создать сайт для бизнеса: какой тип выбрать',
@@ -348,9 +353,12 @@ RS = {
                 'corporate',
             ),
         ],
-        'guarantee_h2': 'Гарантия и поддержка',
+        'guarantee_h2': 'Гарантия на код',
         'guarantee': (
-            'Пожизненная гарантия на код и год бесплатной поддержки. Включает: исправление технических ошибок, '
+            'На все наши сайты и продукты действует гарантия на код. '
+            'Если после запуска обнаружится ошибка в коде или функция из ТЗ работает не так, как согласовано, мы бесплатно её исправим. '
+            'Новые функции и изменения дизайна обсуждаем отдельно. '
+            'Включает: исправление технических ошибок, '
             'поддержку работоспособности кода, реакцию на критические технические сбои, соответствие функционала ТЗ. '
             'Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами.'
         ),
@@ -379,16 +387,31 @@ RS = {
             *_FAQ_BUILDER['ru'],
             (
                 'Какая гарантия?',
-                'Пожизненная гарантия на код и год бесплатной поддержки. Включает: исправление технических ошибок, поддержку работоспособности кода, реакцию на критические технические сбои, соответствие функционала ТЗ. Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами.',
+                'На все наши сайты и продукты действует гарантия на код. Если после запуска обнаружится ошибка в коде или функция из ТЗ работает не так, как согласовано, мы бесплатно её исправим. Новые функции и изменения дизайна обсуждаем отдельно.',
+            ),
+            (
+                'Вы работаете только с Киевом?',
+                'Нет. Мы из Киева, но делаем сайты по всей Украине и за рубежом. Встречи — в офисе или онлайн, а бриф, договор и запуск можно провести дистанционно.',
+            ),
+            (
+                'Делаете ли вы сайты для государственных учреждений и по тендерам?',
+                'Да. Мы работаем с государственными учреждениями и участвуем в тендерах. Например, разработали официальный портал Федерации профсоюзов Украины.',
             ),
         ],
     },
     'en': {
-        'title': 'Turnkey website development in Ukraine | PrometeyLabs',
+        'title': 'Website Development in Kyiv from €150 | PrometeyLabs',
         'description': (
-            'Turnkey websites: landing pages €150–€300, corporate sites €350–€500, '
-            'online stores from €650. Price and deadline are fixed in the contract. '
-            'Lifetime code warranty and 1 year of free support.'
+            'Turnkey website development in Kyiv and across Ukraine: landing page €150–300, '
+            'corporate site €350–500, online store from €650. Price and deadline in contract.'
+        ),
+        'guarantee_h2': 'Code warranty',
+        'guarantee': (
+            'All our websites and products come with a code warranty. '
+            'If a code error turns up after launch or a feature from the brief does not work as agreed, we fix it free of charge. '
+            'New features and design changes are discussed separately. '
+            'It includes fixing technical errors, keeping the code working, a response to critical technical failures, '
+            'and matching the specification. It does not include new functions, design updates, or integrations with new services.'
         ),
         'crumb': 'Website development',
         'faq_h2': 'Common questions about website development',
@@ -416,7 +439,15 @@ RS = {
             *_FAQ_BUILDER['en'],
             (
                 'What is the warranty?',
-                'Lifetime code warranty and 1 year of free support. It includes fixing technical errors, keeping the code working, a response to critical technical failures, and matching the specification. It does not include new functions, design updates, or integrations with new services.',
+                'All our websites and products come with a code warranty. If a code error turns up after launch or a feature from the brief does not work as agreed, we fix it free of charge. New features and design changes are discussed separately.',
+            ),
+            (
+                'Do you only work with Kyiv?',
+                'No. We are based in Kyiv, but we build websites across Ukraine and abroad. Meetings take place at our office or online, and the brief, contract and launch can be handled remotely.',
+            ),
+            (
+                'Do you build websites for government bodies and through tenders?',
+                'Yes. We work with government bodies and take part in tenders. For example, we built the official portal of the Federation of Trade Unions of Ukraine.',
             ),
         ],
     },
@@ -450,7 +481,7 @@ CORP = {
             ),
             (
                 'Яка гарантія?',
-                'Пожиттєва гарантія на код і рік безкоштовної підтримки. Включає: виправлення технічних помилок, підтримку працездатності коду, реакцію на критичні технічні збої, відповідність функціоналу ТЗ. Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами.',
+                'На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо.',
             ),
             *_FAQ_BUILDER['uk'],
         ],
@@ -481,7 +512,7 @@ CORP = {
             ),
             (
                 'Какая гарантия?',
-                'Пожизненная гарантия на код и год бесплатной поддержки. Включает: исправление технических ошибок, поддержку работоспособности кода, реакцию на критические технические сбои, соответствие функционала ТЗ. Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами.',
+                'На все наши сайты и продукты действует гарантия на код. Если после запуска обнаружится ошибка в коде или функция из ТЗ работает не так, как согласовано, мы бесплатно её исправим. Новые функции и изменения дизайна обсуждаем отдельно.',
             ),
             *_FAQ_BUILDER['ru'],
         ],
@@ -512,7 +543,7 @@ CORP = {
             ),
             (
                 'What is the warranty?',
-                'Lifetime code warranty and 1 year of free support. It includes fixing technical errors, keeping the code working, a response to critical technical failures, and matching the specification. It does not include new functions, design updates, or integrations with new services.',
+                'All our websites and products come with a code warranty. If a code error turns up after launch or a feature from the brief does not work as agreed, we fix it free of charge. New features and design changes are discussed separately.',
             ),
             *_FAQ_BUILDER['en'],
         ],

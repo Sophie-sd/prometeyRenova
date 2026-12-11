@@ -31,8 +31,8 @@ class RybalkaProposalTests(TestCase):
         self.assertIn('475 €', payments[0].title)
         self.assertIn('475 €', payments[1].title)
         self.assertIn('190 €/міс', payments[2].title)
-        self.assertIn('пожиттєву гарантію на код', proposal.guarantee_html)
-        self.assertIn('1 рік безкоштовної підтримки', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
+        self.assertIn('безкоштовно її виправимо', proposal.guarantee_html)
 
     def test_wording_rules(self):
         text = self._all_text(Proposal.objects.get(slug=self.slug))

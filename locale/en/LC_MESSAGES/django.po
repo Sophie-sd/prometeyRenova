@@ -1297,31 +1297,12 @@ msgstr "E-commerce stores"
 msgid "Створення інтернет-магазину під ключ від 650€ | PrometeyLabs"
 msgstr "Turnkey online store development from €650 | PrometeyLabs"
 
-#: apps/core/views.py:194
-msgid ""
-"Створення інтернет-магазину під ключ від 650 €: дизайн, код і інтеграції без "
-"плагінів і абонплати. Запуск за 3 тижні, пожиттєва гарантія на код і 1 рік "
-"підтримки безкоштовно."
-msgstr ""
-"Turnkey online store development from €650: design, code and integrations "
-"with no plugins and no subscription fees. Launch in 3 weeks, lifetime code "
-"warranty and 1 year of free support."
-
 #: apps/core/views.py:208
 #, fuzzy
 #| msgid "Корпоративний сайт або сайт послуг"
 msgid ""
 "Корпоративні сайти та лендінги під ключ — швидка розробка | PrometeyLabs"
 msgstr "Corporate website or service website"
-
-#: apps/core/views.py:210
-msgid ""
-"Розробка корпоративних сайтів та лендінгів з нативною архітектурою. 100/100 "
-"Core Web Vitals, технічне SEO, пожиттєва гарантія на код."
-msgstr ""
-"Corporate website and landing page development with native architecture. "
-"100/100 Core Web Vitals, technical SEO, lifetime code warranty and 1 year of "
-"free support."
 
 #: apps/core/views.py:213
 msgid "Корпоративні сайти, що домінують у пошуку — PrometeyLabs"
@@ -2658,10 +2639,6 @@ msgstr "€1,500–€5,000"
 msgid "Пропонуємо розбиття оплати на етапи — без переплат та прихованих умов."
 msgstr ""
 "We offer payment in installments — without overpayments or hidden terms."
-
-#: templates/components/home/redesign_why.html:58
-msgid "Річна"
-msgstr "Lifetime"
 
 #: templates/components/home/redesign_why.html:58
 msgid "гарантія"
@@ -5228,11 +5205,6 @@ msgstr ""
 msgid "B2B / B2C під ключ"
 msgstr "Turnkey Website Development"
 
-#: templates/proposal/detail.html:33
-#| msgid "Підтримку працездатності коду"
-msgid "Пожиттєва гарантія коду"
-msgstr "Lifetime code warranty"
-
 #: templates/proposal/detail.html:59
 msgid "Про компанію та стек"
 msgstr ""
@@ -5503,15 +5475,6 @@ msgid "Що з підтримкою після запуску?"
 msgstr "What about support after launch?"
 
 #: templates/pages/telegram-bot.html
-msgid ""
-"Гарантійна підтримка — 1 рік на усунення технічних багів з вини виконавця, як"
-" у публічній оферті. Нові функції та сторонні API не входять у гарантію."
-msgstr ""
-"Lifetime code warranty: technical bugs caused by the contractor are fixed "
-"free of charge with no time limit, plus 1 year of free support, as in the "
-"public offer. New features and third-party APIs are not covered."
-
-#: templates/pages/telegram-bot.html
 msgid "Telegram-бот під ключ"
 msgstr "Turnkey Telegram bot"
 
@@ -5701,10 +5664,6 @@ msgid "Запуск і передача доступів"
 msgstr "Launch and access handoff"
 
 #: templates/pages/telegram-bot.html
-msgid "Гарантійний супровід за офертою"
-msgstr "Warranty support per the offer"
-
-#: templates/pages/telegram-bot.html
 msgid ""
 "Підключаємо те, що підтвердимо на оцінці: CRM, оплата, таблиці, склад, сайт. "
 "Не обіцяємо сервіси, яких команда не впроваджувала."
@@ -5717,15 +5676,6 @@ msgid "Часті запитання"
 msgstr "Frequently asked questions"
 
 #: templates/pages/telegram-bot.html
-msgid ""
-"Гарантія збігається з публічним договором: 1 рік на багфікс з вини виконавця."
-" Не плутати з маркетинговими формулюваннями «пожиттєво» чи «5 років» на інших"
-" сторінках."
-msgstr ""
-"The warranty matches the public contract: lifetime code warranty (bugs caused"
-" by the contractor are fixed free of charge) plus 1 year of free support."
-
-#: templates/pages/telegram-bot.html
 msgid "Оферта"
 msgstr "Offer"
 
@@ -5733,9 +5683,6 @@ msgstr "Offer"
 # Separate block, not at EOF, so it stays clear of entries other branches append.
 msgid "<span class=\"pl-shop__title-line\">Створення інтернет-магазину</span> <span class=\"pl-shop__title-line\">під ключ</span>"
 msgstr "<span class=\"pl-shop__title-line\">Turnkey online store</span> <span class=\"pl-shop__title-line\">development</span>"
-
-msgid "Розробка <span class=\"pl-shop__nowrap\">інтернет-магазину</span> <strong class=\"pl-shop__hero-acc\">від 650 €</strong> · запуск <strong class=\"pl-shop__hero-acc\">за 3 тижні</strong> · 1 рік підтримки безкоштовно · пожиттєва гарантія на код"
-msgstr "<span class=\"pl-shop__nowrap\">Online store</span> development <strong class=\"pl-shop__hero-acc\">from €650</strong> · launch <strong class=\"pl-shop__hero-acc\">in 3 weeks</strong> · 1 year of free support · lifetime code warranty"
 
 msgid "Ціна і строк у договорі"
 msgstr "Price and deadline in the contract"
@@ -5786,9 +5733,6 @@ msgstr "Who owns the store"
 
 msgid "Ваш код, без щомісячної плати платформі. Конструктор зручний, доки ви залишаєтесь на платформі й оплачуєте тариф."
 msgstr "Your code, with no monthly fee to a platform. A website builder is convenient as long as you stay on the platform and pay the plan."
-
-msgid "Пожиттєва гарантія на код і 1 рік безкоштовної підтримки від команди, яка зробила магазин. У конструкторі — довідка платформи або самі."
-msgstr "Lifetime code warranty and 1 year of free support from the team that built the store. In a website builder — platform help docs or doing it yourself."
 
 msgid "Розрахуємо вартість вашого магазину"
 msgstr "We'll estimate the cost of your store"
@@ -5939,16 +5883,6 @@ msgid "Розробка сайтів будь-якої складності пі
 msgstr "Turnkey websites of any complexity"
 
 #: templates/pages/rozrobka-sajtiv.html
-msgid ""
-"Лендінг від 150 € за 3–7 днів, корпоративний сайт від 350 €, інтернет-магазин"
-" від 650 €. Ціну й строк фіксуємо в договорі. Пожиттєва гарантія на код, рік "
-"підтримки безкоштовно, адмінка залишається у вас."
-msgstr ""
-"Landing page from €150 in 3–7 days, corporate website from €350, online store"
-" from €650. Price and timeline are fixed in the contract. Lifetime code "
-"warranty, 1 year of free support, and the admin panel stays yours."
-
-#: templates/pages/rozrobka-sajtiv.html
 msgid "Орієнтир ціни"
 msgstr "Price guide"
 
@@ -6016,11 +5950,10 @@ msgstr "Turnkey website development in Ukraine | PrometeyLabs"
 msgid ""
 "Розробка сайтів будь-якої складності під ключ: лендінги від 150 €, "
 "корпоративні від 350 €, магазини від 650 €. Бюджет і строки у договорі, "
-"пожиттєва гарантія на код і рік підтримки безкоштовно. Отримати консультацію."
+"гарантія на код. Отримати консультацію."
 msgstr ""
 "Turnkey websites of any complexity: landings from €150, corporate sites from "
-"€350, stores from €650. Budget and timeline in the contract, lifetime code "
-"warranty and 1 year of free support. Get a consultation."
+"€350, stores from €650. Budget and timeline in the contract, code warranty. Get a consultation."
 
 #: templates/pages/rozrobka-sajtiv.html
 msgid ""
@@ -6105,12 +6038,12 @@ msgstr ""
 msgid ""
 "Розробка сайтів будь-якої складності під ключ: лендінги 150–300 €, "
 "корпоративні 350–500 €, магазини від 650 €, платформи 1 500–5 000 €. Бюджет і"
-" строки у договорі, пожиттєва гарантія на код і рік підтримки безкоштовно. "
+" строки у договорі, гарантія на код. "
 "Отримати консультацію."
 msgstr ""
 "Turnkey websites of any complexity: landings €150–€300, corporate €350–€500, "
 "online stores from €650, platforms €1,500–€5,000. Budget and timeline in the "
-"contract, lifetime code warranty and 1 year of free support. Get a "
+"contract, code warranty. Get a "
 "consultation."
 
 msgid "Лендінг"
@@ -6164,9 +6097,6 @@ msgstr "We split payment into stages — no overpayments or hidden terms"
 
 msgid "Гарантія включає"
 msgstr "The warranty includes"
-
-msgid "Пожиттєва гарантія на код і рік безкоштовної підтримки"
-msgstr "Lifetime code warranty and 1 year of free support"
 
 msgid ""
 "Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами"
@@ -6337,15 +6267,6 @@ msgstr ""
 "Turnkey corporate websites and landing pages — prices and timelines | "
 "PrometeyLabs"
 
-msgid ""
-"Корпоративні сайти та лендінги під ключ: лендінг 150–300 € за 3–7 днів, "
-"корпоративний сайт 350–500 € за 7–14 днів. Технічне SEO, швидке завантаження,"
-" пожиттєва гарантія на код."
-msgstr ""
-"Turnkey corporate websites and landing pages: a landing page for €150–€300 in "
-"3–7 days, a corporate website for €350–€500 in 7–14 days. Technical SEO, fast "
-"loading, lifetime code warranty."
-
 msgid "Корпоративні сайти та лендінги під ключ, що домінують у пошуку"
 msgstr "Turnkey corporate websites and landing pages that dominate search"
 
@@ -6365,9 +6286,6 @@ msgstr "SEO-ready from launch day"
 msgid "Аналітика і трекінг налаштовані разом із запуском"
 msgstr "Analytics and tracking set up at launch"
 
-msgid "Пожиттєва гарантія на код · 1 рік підтримки безкоштовно"
-msgstr "Lifetime code warranty · 1 year of free support"
-
 msgid "Складна внутрішня архітектура та інтеграції: CRM, ERP, оплати"
 msgstr "Complex internal architecture and integrations: CRM, ERP, payments"
 
@@ -6376,9 +6294,6 @@ msgstr "High level of data protection"
 
 msgid "Створення інтернет-магазину під ключ"
 msgstr "Turnkey online store development"
-
-msgid "Від 650€. Запуск за 3 тижні. 1 рік підтримки безкоштовно."
-msgstr "From €650. Launch in 3 weeks. 1 year of free support."
 
 msgid ""
 "Дизайн, код і інтеграції. Без плагінів і без щомісячної абонплати. Магазин "
@@ -6562,26 +6477,6 @@ msgstr "Order a dropshipping platform"
 msgid "Ми створюємо — ми й відповідаємо."
 msgstr "We build it — we stand behind it."
 
-msgid "1 рік безкоштовної підтримки"
-msgstr "1 year of free support"
-
-msgid ""
-"Технічні питання, дрібні правки та консультації протягом першого року — без "
-"доплат"
-msgstr ""
-"Technical questions, small edits and consultations throughout the first year "
-"— at no extra cost"
-
-msgid "Пожиттєва гарантія на код"
-msgstr "Lifetime code warranty"
-
-msgid ""
-"Чистий код без плагінів і залежностей. Гарантія на код пожиттєва — технічні "
-"баги з нашої вини виправляємо безкоштовно, без обмеження строку"
-msgstr ""
-"Clean code with no plugins or dependencies. Lifetime code warranty — "
-"technical bugs on our side are fixed free of charge, with no time limit"
-
 msgid "Інтернет-магазин v2 · перший екран"
 msgstr "Online store v2 · first screen"
 
@@ -6638,9 +6533,6 @@ msgstr "Nova Poshta"
 
 msgid "Адмінка"
 msgstr "Admin panel"
-
-msgid "1 рік підтримки"
-msgstr "1 year of support"
 
 msgid "Каталог до 100 товарів"
 msgstr "Catalogue of up to 100 products"
@@ -7264,23 +7156,6 @@ msgstr ""
 "Need a landing page for a new service or city? We build it on the same "
 "foundation and agree the price before work begins."
 
-msgid "1 рік"
-msgstr "1 year"
-
-msgid "Безкоштовна підтримка після запуску"
-msgstr "Free support after launch"
-
-msgid "Технічні питання, дрібні правки та консультації протягом першого року"
-msgstr ""
-"Technical questions, small edits and consultations throughout the first year"
-
-msgid ""
-"Сайт лишається таким, яким ми його здали: стабільним і спокійним. Якщо в "
-"нашому коді щось піде не так, ми поруч"
-msgstr ""
-"The site stays exactly as we delivered it: stable and worry-free. If anything"
-" goes wrong in our code, we're right there"
-
 msgid "Нові лендінги з готового сайту"
 msgstr "New landing pages from your existing site"
 
@@ -7389,15 +7264,6 @@ msgstr ""
 
 msgid "Корпоративний сайт під ключ"
 msgstr "Turnkey corporate website"
-
-msgid ""
-"Корпоративні сайти та лендінги під ключ: дизайн, код, адмінка, інтеграції, "
-"технічне SEO та аналітика. Пожиттєва гарантія на код і 1 рік підтримки "
-"безкоштовно."
-msgstr ""
-"Turnkey corporate websites and landing pages: design, code, admin panel, "
-"integrations, technical SEO and analytics. Lifetime code warranty and 1 year "
-"of free support."
 
 msgid ""
 "Односторінковий сайт із формою заявок, технічним SEO, аналітикою і трекінгом,"
@@ -9239,40 +9105,8 @@ msgstr ""
 "Price and timeline in the contract · The admin panel stays yours · 50+ "
 "launched projects · We reply within 15 minutes"
 
-msgid "1 рік підтримки · пожиттєва гарантія на код"
-msgstr "1 year of free support · lifetime code warranty"
-
-msgid "Пожиттєва гарантія на код і 1 рік безкоштовної підтримки."
-msgstr "Lifetime code warranty and 1 year of free support."
-
-msgid "Пожиттєва"
-msgstr "Lifetime"
-
 msgid "гарантія на код"
 msgstr "code warranty"
-
-msgid "+ 1 рік безкоштовної підтримки"
-msgstr "+ 1 year of free support"
-
-msgid ""
-"Пожиттєва гарантія на код: техбаги з нашої вини виправляємо безкоштовно без "
-"обмеження строку. Плюс 1 рік безкоштовної підтримки, як в оферті. Нові "
-"функції й сторонні API в гарантію не входять."
-msgstr ""
-"Lifetime code warranty: technical bugs on our side are fixed free of charge "
-"with no time limit. Plus 1 year of free support, as set out in the offer. New"
-" features and third-party APIs are not covered by the warranty."
-
-msgid "пожиттєва гарантія на код + 1 рік безкоштовної підтримки"
-msgstr "lifetime code warranty + 1 year of free support"
-
-msgid ""
-"Як у публічній оферті: пожиттєва гарантія на код (баги з нашої вини "
-"виправляємо безкоштовно, без обмеження строку) і 1 рік безкоштовної "
-"підтримки."
-msgstr ""
-"As in the public offer: lifetime code warranty (bugs on our side are fixed "
-"free of charge, with no time limit) and 1 year of free support."
 
 msgid ""
 "Виконавець надає пожиттєву гарантію на код: технічні баги, допущені з вини "
@@ -9285,14 +9119,8 @@ msgstr ""
 "Contractor provides 1 (one) year of free support from the moment of full "
 "payment and handover of access."
 
-msgid "Пожиттєва гарантія на код + 1 рік безкоштовної підтримки"
-msgstr "Lifetime code warranty + 1 year of free support"
-
 msgid "Розробка сайтів"
 msgstr "Website development"
-
-#~ msgid "1 рік гарантії на наші програмні продукти."
-#~ msgstr "Lifetime code warranty and 1 year of free support."
 
 #~ msgid "До і після: хаос → структуроване ТЗ"
 #~ msgstr "Before & after: chaos → structured brief"
@@ -10098,26 +9926,6 @@ msgstr "Website development"
 #~ msgid "Банківський переказ"
 #~ msgstr "Bank Transfer"
 
-#~ msgid "1 рік гарантії на код"
-#~ msgstr "Lifetime code warranty"
-
-#~ msgid ""
-#~ "1 рік на техбаги з нашої вини — як в оферті. Нові функції й сторонні API в "
-#~ "гарантію не входять."
-#~ msgstr ""
-#~ "1 year for technical bugs on our side — as set out in the offer. New features"
-#~ " and third-party APIs are not covered by the warranty."
-
-#~ msgid "гарантія 1 рік на багфікс"
-#~ msgstr "1-year bug-fix warranty"
-
-#~ msgid ""
-#~ "Як у публічній оферті: 1 рік на багфікс з нашої вини. Не «пожиттєво» і не «5 "
-#~ "років»."
-#~ msgstr ""
-#~ "As in the public offer: 1 year of bug fixes for issues on our side. Not "
-#~ "\"lifetime\" and not \"5 years\"."
-
 #~ msgid ""
 #~ "Виконавець надає гарантійну підтримку терміном на 1 (один) рік з моменту "
 #~ "повної оплати та передачі доступів. Гарантія поширюється виключно на усунення"
@@ -10136,16 +9944,12 @@ msgid "Розробка сайтів під ключ. Створення сай�
 msgstr "Turnkey website development. Websites from €150"
 
 #: rozrobka-sajtiv (ТЗ 27.10.2026)
-msgid "Замовте сайт для бізнесу: лендінг від 150 € за 3–7 днів, корпоративний сайт від 350 €, інтернет-магазин від 650 €. Ціну й строк фіксуємо в договорі. Пожиттєва гарантія на код, 1 рік безкоштовної підтримки, адмінка залишається у вас."
-msgstr "Order a business website: a landing page from €150 in 3–7 days, a corporate website from €350, an online store from €650. Price and deadline are fixed in the contract. Lifetime code warranty, 1 year of free support, and the admin panel stays yours."
-
-#: rozrobka-sajtiv (ТЗ 27.10.2026)
 msgid "Менеджер передзвонить за 15 хвилин"
 msgstr "A manager will call you back within 15 minutes"
 
 #: rozrobka-sajtiv (ТЗ 27.10.2026)
-msgid "5,0 ★ на Google · 51 відгук · 50+ запущених проєктів"
-msgstr "5.0 ★ on Google · 51 reviews · 50+ launched projects"
+msgid "5,0 ★ на Google · 60+ відгуків · 50+ запущених проєктів"
+msgstr "5.0 ★ on Google · 60+ reviews · 50+ launched projects"
 
 #: rozrobka-sajtiv (ТЗ 27.10.2026)
 msgid "Наші роботи — сайти від веб-студії PrometeyLabs"
@@ -10349,11 +10153,11 @@ msgstr "Customer reviews on Google"
 msgid "5 зірок"
 msgstr "5 stars"
 
-msgid "51 відгук на Google, станом на листопад 2026"
-msgstr "51 Google reviews, as of November 2026"
+msgid "60+ відгуків на Google, станом на грудень 2026"
+msgstr "60+ reviews on Google, as of December 2026"
 
-msgid "Усі 51 відгук на Google"
-msgstr "All 51 Google reviews"
+msgid "Усі відгуки на Google"
+msgstr "All reviews on Google"
 
 #: templates/pages/rozrobka-sajtiv.html
 msgid "Відео"
@@ -10386,8 +10190,8 @@ msgstr "and a cost estimate"
 msgid "Спеціалісти PrometeyLabs мають роки практики у веб-розробці, дизайні, інтеграціях, мобільних додатках та інтернет-маркетингу. Це гарантує, що ваш проєкт буде реалізований системно, технологічно та з розумінням бізнес-задач."
 msgstr "PrometeyLabs specialists have years of practice in web development, design, integrations, mobile apps and internet marketing. This means your project is delivered systematically, with the right technology and a clear understanding of the business task."
 
-msgid "<span class=\"pl-rs-mline\">Лендінг <span class=\"pl-rs__acc\">від 150 €</span>,</span> <span class=\"pl-rs-mline\">корпоративний сайт <span class=\"pl-rs__acc\">від 350 €</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">інтернет-магазин <span class=\"pl-rs__acc\">від 650 €</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\">Пожиттєва гарантія на код, <span class=\"pl-rs__acc\">1 рік безкоштовної підтримки</span>.</span>"
-msgstr "<span class=\"pl-rs-mline\">A landing page <span class=\"pl-rs__acc\">from €150</span>,</span> <span class=\"pl-rs-mline\">a corporate website <span class=\"pl-rs__acc\">from €350</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">an online store <span class=\"pl-rs__acc\">from €650</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\">Lifetime code warranty and <span class=\"pl-rs__acc\">1 year of free support</span>.</span>"
+msgid "<span class=\"pl-rs-mline\">Лендінг <span class=\"pl-rs__acc\">від 150 €</span>,</span> <span class=\"pl-rs-mline\">корпоративний сайт <span class=\"pl-rs__acc\">від 350 €</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">інтернет-магазин <span class=\"pl-rs__acc\">від 650 €</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\">Гарантія <span class=\"pl-rs__acc\">на код</span>.</span>"
+msgstr "<span class=\"pl-rs-mline\">A landing page <span class=\"pl-rs__acc\">from €150</span>,</span> <span class=\"pl-rs-mline\">a corporate website <span class=\"pl-rs__acc\">from €350</span>,</span><br class=\"pl-rs-br-d\"> <span class=\"pl-rs-mline\">an online store <span class=\"pl-rs__acc\">from €650</span>.</span> <span class=\"pl-rs-mline pl-rs-mline--fit\"><span class=\"pl-rs__acc\">Code</span> warranty.</span>"
 
 msgid "Менеджер передзвонить за 15 хвилин, цілодобово"
 msgstr "A manager will call you back within 15 minutes, 24/7"
@@ -10398,9 +10202,6 @@ msgstr "FOP Dmytrenko Sofiia Dmytrivna"
 msgid "РНОКПП 3770706565"
 msgstr "Tax ID (RNOKPP) 3770706565"
 
-msgctxt "footer-legal"
-msgid "Київ, бульвар Тараса Шевченка 46а"
-msgstr "Kyiv, 46a Taras Shevchenko Blvd"
 
 msgid "Цілодобово"
 msgstr "24/7"
@@ -10505,8 +10306,8 @@ msgid "5,0 ★ на Google"
 msgstr "5.0 ★ on Google"
 
 #: templates/pages/kontekstna-reklama.html
-msgid "51 відгук"
-msgstr "51 reviews"
+msgid "60+ відгуків"
+msgstr "60+ reviews"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Отримати розрахунок вартості Google Ads"
@@ -11143,3 +10944,482 @@ msgstr "Google reviews"
 #: templates/components/footer.html templates/components/home_figma/cta.html
 msgid "Офіс: Пн–Пт 10:00–18:00 · онлайн — цілодобово"
 msgstr "Office: Mon–Fri 10:00–18:00 · online 24/7"
+
+# SEO TZ1 PR2 — /rozrobka-sajtiv/ prices table, Kyiv block, footer legal
+
+msgctxt "rs-prices"
+msgid "Що входить"
+msgstr "What's included"
+
+msgid "Тип сайту"
+msgstr "Website type"
+
+msgid "Розробка структури сайту під ваші цілі, індивідуальний дизайн, форма заявки, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія на код."
+msgstr "Site structure built around your goals, custom design, lead form, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, code warranty."
+
+msgid "Продумана карта сайту з погодженням структури, індивідуальний дизайн, форми заявок, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія на код."
+msgstr "Well-planned sitemap with structure approval, custom design, lead forms, admin panel to manage the site, responsive version for all devices, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, code warranty."
+
+msgctxt "rs-prices"
+msgid "Інтернет-магазин"
+msgstr "Online store"
+
+msgid "Продумана карта сайту, каталог з категоріями та розумною фільтрацією, картки товарів, кошик і оформлення замовлення, адміністративна панель з міні-CRM для обробки замовлень, юридичні сторінки, індивідуальний дизайн, адаптивна версія, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія на код. Можемо реалізувати онлайн-оплату на сайті, інтеграцію зі службами доставки, масовий імпорт товарів і допомогу з наповненням каталогу."
+msgstr "Well-planned sitemap, catalog with categories and smart filtering, product pages, cart and checkout, admin panel with a mini-CRM for order processing, legal pages, custom design, responsive version, basic SEO setup, analytics setup, domain and SSL certificate connection, server deployment, admin panel training, code warranty. We can also implement online payment, delivery service integration, bulk product import and help with filling the catalog."
+
+msgid "Веб-додаток / SaaS"
+msgstr "Web app / SaaS"
+
+msgid "Аналіз задачі й технічне завдання, проєктування логіки та структури, індивідуальний дизайн інтерфейсу, розробка функціоналу за ТЗ, адміністративна панель, підключення аналітики, розгортання на сервері, навчання роботі з системою, гарантія на код. За потреби можемо реалізувати особистий кабінет, ролі користувачів та інтеграції з потрібними сервісами."
+msgstr "Task analysis and specification, logic and structure design, custom interface design, functionality development per specification, admin panel, analytics setup, server deployment, system training, code warranty. If needed, we can implement user accounts, user roles and integrations with the services you need."
+
+msgid "У кожен проєкт входить:"
+msgstr "Every project includes:"
+
+msgid "індивідуальний дизайн, адаптивна версія, адмінпанель, базова SEO-підготовка, аналітика, домен і SSL, розгортання на сервері, навчання роботі з адмінкою та гарантія на код."
+msgstr "custom design, responsive version, admin panel, basic SEO setup, analytics, domain and SSL, server deployment, admin panel training and code warranty."
+
+msgid "Читати більше"
+msgstr "Read more"
+
+msgid "Розробка сайтів у Києві, по Україні та за кордоном"
+msgstr "Website development in Kyiv, across Ukraine and abroad"
+
+msgid "Наш офіс у Києві, а працюємо з клієнтами по всій Україні та з інших країн. Зустрічі проводимо в офісі або онлайн, усі етапи фіксуємо в договорі."
+msgstr "Our office is in Kyiv, and we work with clients across Ukraine and from other countries. Meetings take place at our office or online, and every stage is set out in the contract."
+
+msgctxt "rs-kyiv"
+msgid "Ми в Google Картах"
+msgstr "We are on Google Maps"
+
+msgid "Створення інтернет-магазину"
+msgstr "Online store development"
+
+msgid "Розробка Telegram-бота"
+msgstr "Telegram bot development"
+
+msgid "Скільки коштує сайт у 2026"
+msgstr "How much a website costs in 2026"
+
+msgid "Ціну й строк фіксуємо в договорі, а точний перелік робіт — у ТЗ до нього. Оплата етапами, для магазинів і корпоративних сайтів — частинами до 15 платежів."
+msgstr "Price and deadline are fixed in the contract, and the exact scope of work in its specification. Payment in stages; for stores and corporate sites, in instalments of up to 15 payments."
+
+msgctxt "footer-legal"
+msgid "Київ, бульвар Тараса Шевченка, 46А"
+msgstr "Kyiv, Taras Shevchenko Blvd, 46A"
+
+# Figma 2026-12 why/kyiv
+
+msgid "Гарантія на код"
+msgstr "Code warranty"
+
+msgid "Google Карта"
+msgstr "Google Maps"
+
+msgid "Детальний розбір"
+msgstr "Detailed breakdown"
+
+
+msgid "Розробка <span class=\"pl-shop__nowrap\">інтернет-магазину</span> <strong class=\"pl-shop__hero-acc\">від 650 €</strong> · запуск <strong class=\"pl-shop__hero-acc\">за 3 тижні</strong> · гарантія на код"
+msgstr "<span class=\"pl-shop__nowrap\">Online store</span> development <strong class=\"pl-shop__hero-acc\">from €650</strong> · launch <strong class=\"pl-shop__hero-acc\">in 3 weeks</strong> · code warranty"
+
+msgid "На всі наші сайти й продукти діє гарантія на код. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо."
+msgstr "All our websites and products come with a code warranty. If a code error turns up after launch or a feature from the brief does not work as agreed, we fix it free of charge. New features and design changes are discussed separately."
+
+msgid "Безкоштовно виправляємо помилки коду після запуску."
+msgstr "We fix code errors free of charge after launch."
+
+msgid "Безкоштовно виправляємо помилки коду після запуску"
+msgstr "We fix code errors free of charge after launch"
+
+msgid "Нові функції та зміни дизайну обговорюємо окремо"
+msgstr "New features and design changes are discussed separately"
+
+msgid "Гарантія на код. Безкоштовно виправляємо помилки коду після запуску."
+msgstr "Code warranty. We fix code errors free of charge after launch."
+
+msgid "Гарантія на код від команди, яка зробила магазин. У конструкторі — довідка платформи або самі."
+msgstr "Code warranty from the team that built the store. In a website builder — platform help docs or doing it yourself."
+
+msgid "Створення інтернет-магазину під ключ від 650 €: дизайн, код і інтеграції без плагінів і абонплати. Запуск за 3 тижні, гарантія на код. Магазин лишається вашим."
+msgstr "Turnkey online store from €650: design, code and integrations with no plugins and no subscription fees. Launch in 3 weeks, code warranty. The store stays yours."
+
+msgid "Корпоративні сайти та лендінги під ключ: лендінг 150–300 € за 3–7 днів, сайт 350–500 € за 7–14 днів. Технічне SEO, швидке завантаження, гарантія на код."
+msgstr "Turnkey corporate websites and landing pages: landing €150–€300 in 3–7 days, website €350–€500 in 7–14 days. Technical SEO, fast loading and a code warranty."
+
+msgid "Корпоративні сайти та лендінги під ключ: дизайн, код, адмінка, інтеграції, технічне SEO та аналітика. Гарантія на код."
+msgstr "Turnkey corporate websites and landing pages: design, code, admin panel, integrations, technical SEO and analytics. Code warranty."
+
+# telegram-bot SEO TZ1 PR4 (2026-12-10). New page copy. Existing msgids were not duplicated.
+
+msgid "Розробка Telegram-бота під ключ від 100 € | PrometeyLabs"
+msgstr "Turnkey Telegram Bot Development from €100 | PrometeyLabs"
+
+msgid "Розробка чат-бота в Telegram під ключ від 100 €: заявки, онлайн-запис, CRM і оплата в чаті. Ціна й строк у договорі, код і токен ваші, гарантія на код."
+msgstr "Turnkey Telegram bot development from €100: lead capture, bookings, CRM and in-chat payments. Fixed price and deadline, your code and token, code warranty."
+
+msgid "Розробка Telegram-бота під ключ від 100 €"
+msgstr "Turnkey Telegram Bot Development from €100"
+
+msgid "Чат-бот для бізнесу: збирає заявки, записує клієнтів, відповідає на питання, передає ліди в CRM і приймає оплату прямо в Telegram. Робимо будь-яких ботів, зокрема з ШІ. Вартість залежить від функціоналу, її фіксуємо в договорі."
+msgstr "A business chatbot that collects leads, books clients, answers questions, passes leads to your CRM and takes payments right in Telegram. We build any kind of bot, including AI bots. The price depends on the functionality and is fixed in the contract."
+
+msgid "Розрахувати вартість бота →"
+msgstr "Calculate the bot cost →"
+
+msgid "Або напишіть у Telegram"
+msgstr "Or message us on Telegram"
+
+msgid "Від 100 € · запуск від 7 днів · код і токен — ваші після оплати · гарантія на код"
+msgstr "From €100 · launch from 7 days · code and token are yours after payment · code warranty"
+
+msgid "Для чого потрібен Telegram-бот"
+msgstr "Why you need a Telegram bot"
+
+msgid "Бот працює цілодобово там, де клієнт уже сидить, — у Telegram. Найчастіше його замовляють, щоб:"
+msgstr "A bot works around the clock where your customer already is — in Telegram. Most often it is ordered to:"
+
+msgid "Збирати заявки"
+msgstr "Collect leads"
+
+msgid "Бот запитує ім'я, телефон і суть запиту та одразу передає менеджеру. Ви не губите клієнтів уночі й у вихідні."
+msgstr "The bot asks for the name, phone number and the essence of the request and passes it to a manager at once. You don't lose customers at night or on weekends."
+
+msgid "Записувати на послуги"
+msgstr "Book appointments"
+
+msgid "Клієнт обирає зручний час, бот підтверджує запис і нагадує про нього."
+msgstr "The client picks a convenient time, the bot confirms the booking and sends a reminder."
+
+msgid "Відповідати на типові питання"
+msgstr "Answer common questions"
+
+msgid "Ціни, адреса, умови доставки, статус замовлення. Складні питання передаються людині."
+msgstr "Prices, address, delivery terms, order status. Complex questions are handed to a person."
+
+msgid "Продавати"
+msgstr "Sell"
+
+msgid "Каталог, кошик і оплата в чаті, а менеджер бачить замовлення в CRM."
+msgstr "Catalogue, cart and payment in the chat, while the manager sees the order in the CRM."
+
+msgid "Які боти ми робимо"
+msgstr "What bots we build"
+
+msgid "Ми розробляємо будь-яких Telegram-ботів під задачу бізнесу:"
+msgstr "We build any Telegram bot for a business task:"
+
+msgid "Бот для заявок і кваліфікації ліда"
+msgstr "Lead capture and qualification bot"
+
+msgid "збирає контакти, ставить уточнювальні питання, відсікає нецільові звернення."
+msgstr "collects contacts, asks clarifying questions, filters out irrelevant requests."
+
+msgid "Бот для запису"
+msgstr "Booking bot"
+
+msgid "слоти, підтвердження, нагадування (салони, клініки, школи, сервіси)."
+msgstr "slots, confirmations, reminders (salons, clinics, schools, services)."
+
+msgid "Бот-магазин"
+msgstr "Shop bot"
+
+msgid "каталог, кошик, оплата, статуси замовлень."
+msgstr "catalogue, cart, payment, order statuses."
+
+msgid "Бот підтримки (FAQ)"
+msgstr "Support (FAQ) bot"
+
+msgid "відповіді 24/7 і кнопка «покликати людину»."
+msgstr "answers 24/7 and a «call a human» button."
+
+msgid "Бот із ШІ-асистентом"
+msgstr "Bot with an AI assistant"
+
+msgid "відповідає своїми словами на основі ваших матеріалів (розділ нижче)."
+msgstr "answers in its own words based on your materials (see the section below)."
+
+msgid "Внутрішні боти для команди"
+msgstr "Internal bots for your team"
+
+msgid "сповіщення, звіти, облік заявок, інтеграції з таблицями та CRM."
+msgstr "notifications, reports, lead tracking, integrations with spreadsheets and CRM."
+
+msgid "Бот + Mini App"
+msgstr "Bot + Mini App"
+
+msgid "коли кнопок недостатньо й потрібен повноцінний інтерфейс усередині Telegram."
+msgstr "when buttons are not enough and you need a full interface inside Telegram."
+
+msgid "Нестандартний бот під ваш процес"
+msgstr "Custom bot for your process"
+
+msgid "опишіть задачу, а ми оцінимо."
+msgstr "describe the task and we will estimate it."
+
+msgid "Що входить у «від 100 €»"
+msgstr "What's included in «from €100»"
+
+msgid "Від 100 € починається простий бот для заявок. У нього входить:"
+msgstr "A simple lead bot starts from €100. It includes:"
+
+msgid "діалог із меню й кнопками під вашу задачу (до кількох простих сценаріїв);"
+msgstr "a dialogue with a menu and buttons for your task (up to a few simple scenarios);"
+
+msgid "збір заявки: ім'я, телефон, коротке повідомлення;"
+msgstr "lead collection: name, phone number, a short message;"
+
+msgid "сповіщення про нову заявку вам або команді в Telegram;"
+msgstr "a notification about a new lead to you or your team in Telegram;"
+
+msgid "тестування сценаріїв перед запуском;"
+msgstr "scenario testing before launch;"
+
+msgid "запуск і передача доступів: токен і код — ваші;"
+msgstr "launch and handover of access: the token and the code are yours;"
+
+msgid "гарантія на код."
+msgstr "code warranty."
+
+msgid "Вартість залежить від функціоналу. Чим більше сценаріїв, мов і підключених сервісів, тим складніша робота, і сума зростає. Точну ціну називаємо після короткого брифу й фіксуємо в договорі."
+msgstr "The price depends on the functionality. The more scenarios, languages and connected services, the more complex the work and the higher the total. We name the exact price after a short brief and fix it in the contract."
+
+msgid "Ціна без хостингу й платних сервісів: їх оплачуєте окремо, якщо вони потрібні (див. нижче)."
+msgstr "The price excludes hosting and paid services: you pay for them separately if needed (see below)."
+
+msgid "Telegram-бот із ШІ"
+msgstr "Telegram bot with AI"
+
+msgid "ШІ-бот не просто показує кнопки, а розуміє питання, написане вільним текстом, і відповідає за вашими матеріалами: прайсом, умовами, інструкціями, поширеними питаннями. Ми підключаємо мовну модель, яка найкраще підходить під задачу, і налаштовуємо її так, щоб вона працювала в рамках бізнесу."
+msgstr "An AI bot doesn't just show buttons — it understands a question written in free text and answers based on your materials: price list, terms, instructions, common questions. We connect the language model that best fits the task and configure it to stay within the bounds of your business."
+
+msgid "Що ми закладаємо:"
+msgstr "What we build in:"
+
+msgid "База знань."
+msgstr "Knowledge base."
+
+msgid "Бот відповідає лише на основі ваших документів і тексту, які ми підготуємо разом."
+msgstr "The bot answers only from your documents and texts that we prepare together."
+
+msgid "Межі відповідей."
+msgstr "Answer limits."
+
+msgid "Бот не вигадує ціни, акції чи наявність поза базою знань. Якщо не знає, чесно каже про це й передає питання людині."
+msgstr "The bot does not invent prices, promotions or availability outside the knowledge base. If it doesn't know, it says so honestly and passes the question to a person."
+
+msgid "Передача менеджеру."
+msgstr "Handover to a manager."
+
+msgid "Складну розмову підхоплює жива людина з історією діалогу."
+msgstr "A live person picks up a complex conversation with the dialogue history."
+
+msgid "Ви можете змінювати матеріали бази, а бот буде відповідати по-новому."
+msgstr "You can change the knowledge base materials, and the bot will answer differently."
+
+msgid "ШІ-бот може створити заявку в CRM, записати клієнта або передати замовлення, як і звичайний бот."
+msgstr "An AI bot can create a lead in the CRM, book a client or pass an order, just like a regular bot."
+
+msgid "За роботу ШІ платите постачальнику моделі за використання (токени). Ми пояснимо орієнтовні витрати на вашому сценарії до старту."
+msgstr "You pay the model provider for AI usage (tokens). We explain the approximate costs for your scenario before the start."
+
+msgid "Підключаємо бота до сервісів, якими ви вже користуєтесь:"
+msgstr "We connect the bot to the services you already use:"
+
+msgid "будь-яка CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive тощо);"
+msgstr "any CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive, etc.);"
+
+msgid "Google Таблиці;"
+msgstr "Google Sheets;"
+
+msgid "платежі (LiqPay, Mono та інші за домовленістю);"
+msgstr "payments (LiqPay, Mono and others by arrangement);"
+
+msgid "ваш сайт і форми заявок;"
+msgstr "your website and lead forms;"
+
+msgid "Нова Пошта та інші служби доставки;"
+msgstr "Nova Poshta and other delivery services;"
+
+msgid "сповіщення в Telegram-чат команди;"
+msgstr "notifications to your team's Telegram chat;"
+
+msgid "інші сервіси через API — після оцінки обсягу роботи."
+msgstr "other services via API — after we estimate the scope of work."
+
+msgid "Скільки коштує Telegram-бот"
+msgstr "How much a Telegram bot costs"
+
+msgid "Простий бот для заявок — від 100 €. Інші боти оцінюємо індивідуально, бо вартість залежить від функціоналу. На ціну впливає:"
+msgstr "A simple lead bot starts from €100. We estimate other bots individually because the price depends on the functionality. The price is affected by:"
+
+msgid "кількість сценаріїв і гілок діалогу;"
+msgstr "number of scenarios and dialogue branches;"
+
+msgid "кількість мов;"
+msgstr "number of languages;"
+
+msgid "інтеграції: CRM, оплата, склад, таблиці, сайт;"
+msgstr "integrations: CRM, payment, inventory, spreadsheets, website;"
+
+msgid "чи потрібен Mini App замість кнопок;"
+msgstr "whether you need a Mini App instead of buttons;"
+
+msgid "чи потрібен ШІ, база знань і передача людині;"
+msgstr "whether you need AI, a knowledge base and handover to a person;"
+
+msgid "чи потрібна адмін-панель для вас."
+msgstr "whether you need an admin panel."
+
+msgid "Що оплачується окремо, якщо потрібне:"
+msgstr "Paid separately, if needed:"
+
+msgid "Хостинг"
+msgstr "Hosting"
+
+msgid "— сервер, на якому працює бот. Зазвичай це приблизно 7–8 $ на місяць. Також можна розмістити бота на вашому сервері."
+msgstr "— the server the bot runs on. Usually about $7–8 per month. The bot can also be hosted on your server."
+
+msgid "Платні сервіси"
+msgstr "Paid services"
+
+msgid "— токени ШІ, платіжні системи, сторонні API."
+msgstr "— AI tokens, payment systems, third-party APIs."
+
+msgid "Оплата проєкту етапами за договором. Можна купити частинами через monobank."
+msgstr "The project is paid in stages under the contract. You can also pay in parts via monobank."
+
+msgid "Ви розповідаєте, що має робити бот, для кого він і з чим повинен інтегруватися."
+msgstr "You tell us what the bot should do, who it is for and what it must integrate with."
+
+msgid "Оцінка й договір."
+msgstr "Estimate and contract."
+
+msgid "Називаємо вартість і строк, фіксуємо в договорі."
+msgstr "We name the price and deadline and fix them in the contract."
+
+msgid "Сценарій діалогу."
+msgstr "Dialogue scenario."
+
+msgid "Малюємо схему розмови, погоджуємо з вами. Для ШІ-бота готуємо ще й базу знань."
+msgstr "We draw the conversation flow and agree it with you. For an AI bot we also prepare the knowledge base."
+
+msgid "Розробка й підключення сервісів."
+msgstr "Development and service integration."
+
+msgid "Тестування."
+msgstr "Testing."
+
+msgid "Перевіряємо всі гілки й нестандартні ситуації."
+msgstr "We check every branch and edge case."
+
+msgid "Передаємо токен, код і доступи. Показуємо, як користуватися."
+msgstr "We hand over the token, the code and access. We show you how to use it."
+
+msgid "Строки. Простий бот — від 7 днів. Складніші боти, боти з інтеграціями та ШІ потребують більше часу, строк називаємо після брифу й фіксуємо в договорі."
+msgstr "Timeline. A simple bot — from 7 days. More complex bots, bots with integrations and AI need more time; we name the deadline after the brief and fix it in the contract."
+
+msgid "Бот чи конструктор"
+msgstr "Bot or bot builder"
+
+msgid "Конструктор (наприклад, готові сервіси з підпискою) швидкий для простої розсилки, але ви платите щомісяця, а можливості обмежені платформою. Бот під ключ — це ваш код і ваш токен: логіку, інтеграції й дизайн діалогу ми будуємо під процес вашого бізнесу, і вона росте разом з ним. Якщо вам потрібне просте меню, ми так і скажемо. Якщо ні, порадимо варіант під вашу задачу."
+msgstr "A bot builder (for example, ready-made subscription services) is quick for a simple mailing, but you pay every month and the possibilities are limited by the platform. A turnkey bot is your code and your token: we build the logic, integrations and dialogue design around your business process, and it grows together with it. If a simple menu is enough for you, we will say so. If not, we will recommend an option for your task."
+
+msgid "Бот разом із сайтом і рекламою"
+msgstr "Bot together with a website and ads"
+
+msgid "Бот працює найкраще в зв'язці: сайт приводить клієнта, бот збирає заявку й передає менеджеру, а реклама Google Ads дає потік звернень. Ми робимо всі три частини, тож нічого не губиться між підрядниками."
+msgstr "A bot works best as part of a chain: the website brings the client, the bot collects the request and passes it to a manager, and Google Ads advertising delivers a steady flow of enquiries. We build all three parts, so nothing gets lost between contractors."
+
+msgid "розробка сайтів під ключ"
+msgstr "turnkey website development"
+
+msgid "налаштування Google Ads"
+msgstr "Google Ads setup"
+
+msgid "Розкажіть, що має робити ваш бот"
+msgstr "Tell us what your bot should do"
+
+msgid "Опишіть задачу, і ми назвемо вартість та строк. Це безкоштовно й без зобов'язань."
+msgstr "Describe the task and we will name the price and deadline. It's free and with no obligation."
+
+msgid "ШІ-асистент"
+msgstr "AI assistant"
+
+msgid "Розробка Telegram-ботів під ключ"
+msgstr "Turnkey Telegram bot development"
+
+msgid "Скільки коштує Telegram-бот під ключ?"
+msgstr "How much does a turnkey Telegram bot cost?"
+
+msgid "Простий бот для заявок — від 100 €. Вартість залежить від функціоналу: сценаріїв, мов, інтеграцій із CRM чи оплатою, Mini App, ШІ. Точну суму називаємо після брифу й фіксуємо в договорі."
+msgstr "A simple lead bot starts from €100. The price depends on the functionality: scenarios, languages, CRM or payment integrations, Mini App, AI. We name the exact amount after the brief and fix it in the contract."
+
+msgid "Що входить у вартість від 100 €?"
+msgstr "What is included in the price from €100?"
+
+msgid "Діалог із меню й кнопками, збір заявки (ім'я, телефон, повідомлення), сповіщення вам у Telegram, тестування, запуск і передача доступів. Гарантія на код."
+msgstr "A dialogue with a menu and buttons, lead collection (name, phone number, message), a notification to you in Telegram, testing, launch and handover of access. Code warranty."
+
+msgid "Які боти ви робите?"
+msgstr "What bots do you build?"
+
+msgid "Будь-які під задачу бізнесу: для заявок, запису, продажів, підтримки, внутрішні боти, боти з ШІ, боти з Mini App та інтеграціями з CRM і оплатою."
+msgstr "Any bot for a business task: for leads, bookings, sales, support, internal bots, AI bots, bots with a Mini App and integrations with a CRM and payments."
+
+msgid "Чи можете ви зробити Telegram-бота зі штучним інтелектом?"
+msgstr "Can you build a Telegram bot with artificial intelligence?"
+
+msgid "Так. Підключаємо мовну модель, налаштовуємо базу знань, межі відповідей і передачу людині. Платні токени ШІ оплачуються окремо за використання."
+msgstr "Yes. We connect a language model and set up the knowledge base, answer limits and handover to a person. Paid AI tokens are billed separately by usage."
+
+msgid "Бот не вигадуватиме відповіді?"
+msgstr "Won't the bot make up answers?"
+
+msgid "Ми обмежуємо бота вашою базою знань і правилами. Якщо відповіді в базі немає, він каже про це й передає питання менеджеру. Повністю виключити помилки ШІ неможливо, тому перед запуском ми тестуємо складні й провокаційні питання."
+msgstr "We limit the bot to your knowledge base and rules. If the answer is not in the base, it says so and passes the question to a manager. AI errors cannot be ruled out completely, so before launch we test difficult and provocative questions."
+
+msgid "Скільки триває розробка?"
+msgstr "How long does development take?"
+
+msgid "Простий бот — від 7 днів. Для складніших сценаріїв, інтеграцій і ШІ строк називаємо після брифу й фіксуємо в договорі."
+msgstr "A simple bot takes from 7 days. For more complex scenarios, integrations and AI we name the deadline after the brief and fix it in the contract."
+
+msgid "Чи можна підключити CRM, таблиці та оплату?"
+msgstr "Can you connect a CRM, spreadsheets and payments?"
+
+msgid "Так. Підключаємо бота до будь-якої CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive тощо), а також до Google Таблиць, платежів, сайту та інших сервісів. Обсяг нестандартного API оцінюємо окремо."
+msgstr "Yes. We connect the bot to any CRM (KeyCRM, Bitrix24, HubSpot, Pipedrive, etc.), as well as to Google Sheets, payments, your website and other services. We estimate custom API work separately."
+
+msgid "Хто володіє ботом і кодом?"
+msgstr "Who owns the bot and the code?"
+
+msgid "Ви. Після повної оплати передаємо токен, код і доступи, як в оферті."
+msgstr "You do. After full payment we hand over the token, the code and access, as set out in the offer."
+
+msgid "Скільки коштує хостинг бота?"
+msgstr "How much does bot hosting cost?"
+
+msgid "Зазвичай приблизно 7–8 $ на місяць. Бота можна розмістити й на вашому сервері."
+msgstr "Usually about $7–8 per month. The bot can also be hosted on your server."
+
+msgid "Що буде після запуску?"
+msgstr "What happens after launch?"
+
+msgid "Як оплатити?"
+msgstr "How do I pay?"
+
+msgid "Етапами за договором. Також можна купити частинами через monobank."
+msgstr "In stages under the contract. You can also pay in parts via monobank."
+
+msgid "Простий Telegram-бот для заявок, ціна від; вартість залежить від функціоналу"
+msgstr "A simple Telegram bot for leads, price from; the cost depends on the functionality"
+
+# homepage SEO TZ1 PR5 (2026-12-11). Studio paragraph. Existing msgids were not duplicated.
+
+msgid "PrometeyLabs — веб-студія з Києва. Працюємо з клієнтами по Україні та за кордоном. Детальніше про"
+msgstr "PrometeyLabs is a web studio based in Kyiv. We work with clients across Ukraine and abroad. Learn more about"
+
+msgid "розробку сайтів під ключ"
+msgstr "turnkey website development"
+

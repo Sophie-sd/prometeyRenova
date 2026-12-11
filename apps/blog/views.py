@@ -74,12 +74,14 @@ class BlogDetailView(DetailView):
         post = self.get_object()
         
         context['blog_posting_json_ld'] = blog_posting_ld(post)
+        context['breadcrumb_json_ld'] = blog_breadcrumb_ld(post)
+        context['faq_json_ld'] = blog_faq_ld(post)
 
-        # SEO мета-дані
-        context['page_title'] = post.meta_title or post.get_localized_title()
-        context['meta_description'] = post.meta_description or post.get_localized_excerpt()
-        context['og_title'] = post.og_title or post.get_localized_title()
-        context['og_description'] = post.og_description or post.get_localized_excerpt()
+        # SEO мета-дані (ru/en meta fall back to the uk field, then title/excerpt)
+        context['page_title'] = post.get_localized_meta_title()
+        context['meta_description'] = post.get_localized_meta_description()
+        context['og_title'] = post.get_localized_meta_title()
+        context['og_description'] = post.get_localized_meta_description()
         context['keywords'] = post.get_localized_keywords()
         
         # Пов'язані статті
@@ -156,3 +158,42 @@ def blog_posting_ld(post):
         'inLanguage': current_lang(),
     }
     return mark_safe(json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
+
+
+def _json_ld(data):
+    import json
+
+    from django.utils.safestring import mark_safe
+
+    return mark_safe(json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
+
+
+def blog_breadcrumb_ld(post):
+    """Home → Blog → article. Names are the existing «Головна» / «Блог» msgids."""
+    from django.utils.html import strip_tags
+    from django.utils.translation import gettext as _
+
+    from apps.core.ads_schema import breadcrumb_ld
+    from apps.core.seo import BLOG_DETAIL, BLOG_LIST, SITE, current_lang, localized_path
+
+    lang = current_lang()
+    home = localized_path('home', lang) or '/'
+    blog = localized_path(BLOG_LIST, lang) or '/blog/'
+    article = localized_path(BLOG_DETAIL, lang, {'slug': post.slug}) or post.get_absolute_url()
+    return _json_ld(breadcrumb_ld([
+        {'name': _('Головна'), 'url': SITE + home},
+        {'name': _('Блог'), 'url': SITE + blog},
+        {'name': strip_tags(post.get_localized_title() or ''), 'url': SITE + article},
+    ]))
+
+
+def blog_faq_ld(post):
+    """FAQPage from the visible article HTML. Omitted unless there are at least two questions."""
+    from apps.core.ads_schema import faq_ld
+
+    from .faq import extract_faq_pairs
+
+    pairs = extract_faq_pairs(post.get_safe_content())
+    if len(pairs) < 2:
+        return ''
+    return _json_ld(faq_ld(pairs))

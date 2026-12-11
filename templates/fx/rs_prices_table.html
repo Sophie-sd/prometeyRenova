@@ -1,0 +1,81 @@
+{% load i18n fx_tags static %}
+{% trans "Ціна і строк" as col_price %}
+{% trans "Що входить" context "rs-prices" as col_incl %}
+{% trans "Читати більше" as more_label %}
+{% trans "Згорнути" as less_label %}
+<table id="fx-rs-prices" class="pl-rs-pt"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>
+    <caption class="pl-rs-pt__caption">{% trans "Середні діапазони цін:" %}</caption>
+    <thead>
+        <tr>
+            <th scope="col">{% trans "Тип сайту" %}</th>
+            <th scope="col">{{ col_price }}</th>
+            <th scope="col">{{ col_incl }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="pl-rs-pt__row">
+            <th class="pl-rs-pt__name-cell" scope="row"><span class="pl-rs-pt__name">{% trans "Лендінг" %}</span></th>
+            <td class="pl-rs-pt__offer">
+                <span class="pl-rs-pt__price">{% fx_range 150 300 %}</span>
+                <span class="pl-rs-pt__term">{% trans "3–7 днів" %}</span>
+            </td>
+            <td class="pl-rs-pt__desc">
+                <p class="pl-rs-pt__clamp">{% trans "Розробка структури сайту під ваші цілі, індивідуальний дизайн, форма заявки, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія на код." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--more" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-orange.svg' %}" width="18" height="18" alt="">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--less" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-white.svg' %}" width="18" height="18" alt="">
+                </button>
+            </td>
+        </tr>
+        <tr class="pl-rs-pt__row">
+            <th class="pl-rs-pt__name-cell" scope="row"><a class="pl-rs-pt__name" href="{% url 'corporate_website_v2' %}">{% trans "Корпоративний сайт" %}</a></th>
+            <td class="pl-rs-pt__offer">
+                <span class="pl-rs-pt__price">{% fx_range 350 500 %}</span>
+                <span class="pl-rs-pt__term">{% trans "7–14 днів" %}</span>
+            </td>
+            <td class="pl-rs-pt__desc">
+                <p class="pl-rs-pt__clamp">{% trans "Продумана карта сайту з погодженням структури, індивідуальний дизайн, форми заявок, адміністративна панель для керування сайтом, адаптивна версія для всіх пристроїв, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія на код." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--more" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-orange.svg' %}" width="18" height="18" alt="">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--less" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-white.svg' %}" width="18" height="18" alt="">
+                </button>
+            </td>
+        </tr>
+        <tr class="pl-rs-pt__row">
+            <th class="pl-rs-pt__name-cell" scope="row"><a class="pl-rs-pt__name" href="{% url 'internet_shop_v2' %}">{% trans "Інтернет-магазин" context "rs-prices" %}</a></th>
+            <td class="pl-rs-pt__offer">
+                <span class="pl-rs-pt__price">{% fx_from 650 %}</span>
+                <span class="pl-rs-pt__term">{% trans "14–21 день" %}</span>
+            </td>
+            <td class="pl-rs-pt__desc">
+                <p class="pl-rs-pt__clamp">{% trans "Продумана карта сайту, каталог з категоріями та розумною фільтрацією, картки товарів, кошик і оформлення замовлення, адміністративна панель з міні-CRM для обробки замовлень, юридичні сторінки, індивідуальний дизайн, адаптивна версія, базова SEO-підготовка, підключення аналітики, підключення домену та SSL-сертифіката, розгортання на сервері, навчання роботі з адмінкою, гарантія на код. Можемо реалізувати онлайн-оплату на сайті, інтеграцію зі службами доставки, масовий імпорт товарів і допомогу з наповненням каталогу." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--more" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-orange.svg' %}" width="18" height="18" alt="">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--less" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-white.svg' %}" width="18" height="18" alt="">
+                </button>
+            </td>
+        </tr>
+        <tr class="pl-rs-pt__row">
+            <th class="pl-rs-pt__name-cell" scope="row"><span class="pl-rs-pt__name">{% trans "Веб-додаток / SaaS" %}</span></th>
+            <td class="pl-rs-pt__offer">
+                <span class="pl-rs-pt__price">{% fx_range 1500 5000 %}</span>
+                <span class="pl-rs-pt__term">{% trans "14–30 днів" %}</span>
+            </td>
+            <td class="pl-rs-pt__desc">
+                <p class="pl-rs-pt__clamp">{% trans "Аналіз задачі й технічне завдання, проєктування логіки та структури, індивідуальний дизайн інтерфейсу, розробка функціоналу за ТЗ, адміністративна панель, підключення аналітики, розгортання на сервері, навчання роботі з системою, гарантія на код. За потреби можемо реалізувати особистий кабінет, ролі користувачів та інтеграції з потрібними сервісами." %}</p>
+                <button type="button" class="pl-rs-pt__more" aria-expanded="false">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--more">{{ more_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--more" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-orange.svg' %}" width="18" height="18" alt="">
+                    <span class="pl-rs-pt__more-label pl-rs-pt__more-label--less">{{ less_label }}</span>
+                    <img class="pl-rs-pt__chevron pl-rs-pt__chevron--less" src="{% static 'img/rozrobka-figma/why-kyiv/why-chevron-down-white.svg' %}" width="18" height="18" alt="">
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>

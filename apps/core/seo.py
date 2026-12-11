@@ -59,17 +59,17 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
     ('home', 'uk'): (
         'Розробка сайтів під ключ і Telegram-ботів | PrometeyLabs',
         'Сайти під ключ: лендінги, корпоративні сайти, магазини та Telegram-боти. '
-        'Ціна і строк у договорі, пожиттєва гарантія на код і 1 рік безкоштовної підтримки.',
+        'Ціна і строк у договорі, гарантія на код. 50+ запущених проєктів. Без плагінів.',
     ),
     ('home', 'ru'): (
         'Разработка сайтов под ключ и Telegram-ботов | PrometeyLabs',
         'Сайты под ключ: лендинги, корпоративные сайты, магазины и Telegram-боты. '
-        'Цена и срок в договоре, пожизненная гарантия на код и 1 год бесплатной поддержки.',
+        'Цена и срок в договоре, гарантия на код. 50+ запущенных проектов. Без плагинов.',
     ),
     ('home', 'en'): (
         'Turnkey Website Development & Telegram Bots | PrometeyLabs',
         'Turnkey websites: landing pages, corporate sites, online stores and Telegram bots. '
-        'Fixed price and deadline, lifetime code warranty and 1 year of free support.',
+        'Fixed price and deadline, code warranty. The admin panel stays yours.',
     ),
     ('internet_shop_v2', 'uk'): ('Інтернет-магазин під ключ від 650 € — запуск за 3 тижні', None),
     ('internet_shop_v2', 'ru'): ('Интернет-магазин под ключ от 650 € — запуск за 3 недели', None),
@@ -81,35 +81,45 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
     ('corporate_website_v2', 'uk'): (
         'Корпоративний сайт під ключ від 350 €, лендінг від 150 €',
         'Корпоративні сайти та лендінги під ключ: лендінг 150–300 € за 3–7 днів, сайт 350–500 € '
-        'за 7–14 днів. Пожиттєва гарантія на код і 1 рік безкоштовної підтримки.',
+        'за 7–14 днів. Технічне SEO, швидке завантаження, гарантія на код.',
     ),
     ('corporate_website_v2', 'ru'): (
         'Корпоративный сайт под ключ от 350 €, лендинг от 150 €',
         'Корпоративные сайты и лендинги под ключ: лендинг 150–300 € за 3–7 дней, сайт 350–500 € '
-        'за 7–14 дней. Пожизненная гарантия на код и 1 год бесплатной поддержки.',
+        'за 7–14 дней. Техническое SEO, быстрая загрузка, гарантия на код.',
     ),
     ('corporate_website_v2', 'en'): (
         'Turnkey Corporate Website & Landing Pages | PrometeyLabs',
         'Turnkey corporate websites and landing pages: landing €150–€300 in 3–7 days, website '
-        '€350–€500 in 7–14 days. Lifetime code warranty and 1 year of free support.',
+        '€350–€500 in 7–14 days. Technical SEO, fast loading and a code warranty.',
     ),
     ('telegram_bot', 'uk'): (
-        'Розробка Telegram-бота під ключ для бізнесу | PrometeyLabs',
-        'Розробка Telegram-бота під ключ: заявки, онлайн-запис, CRM та оплата в чаті. '
-        'Індивідуальний кошторис після брифу, запуск від 7 днів, підтримка після релізу.',
+        'Розробка Telegram-бота під ключ від 100 € | PrometeyLabs',
+        'Розробка чат-бота в Telegram під ключ від 100 €: заявки, онлайн-запис, CRM і оплата в чаті. '
+        'Ціна й строк у договорі, код і токен ваші, гарантія на код.',
     ),
     ('telegram_bot', 'ru'): (
-        'Разработка Telegram-бота под ключ для бизнеса | PrometeyLabs',
-        'Разработка Telegram-бота под ключ: заявки, онлайн-запись, CRM и оплата в чате. '
-        'Индивидуальная смета после брифа, запуск от 7 дней, поддержка после релиза.',
+        'Разработка Telegram-бота под ключ от 100 € | PrometeyLabs',
+        'Разработка чат-бота в Telegram под ключ от 100 €: заявки, онлайн-запись, CRM и оплата в чате. '
+        'Цена и срок в договоре, код и токен ваши, гарантия на код.',
     ),
     ('telegram_bot', 'en'): (
-        'Telegram Bot Development for Business | PrometeyLabs',
-        'Turnkey Telegram bot development: lead capture, online booking, CRM integration and '
-        'in-chat payments. Individual quote after a brief, support after launch.',
+        'Turnkey Telegram Bot Development from €100 | PrometeyLabs',
+        'Turnkey Telegram bot development from €100: lead capture, bookings, CRM and in-chat payments. '
+        'Fixed price and deadline, your code and token, code warranty.',
     ),
-    ('rozrobka_sajtiv', 'uk'): ('Розробка сайтів під ключ від 150 € — створення сайту', None),
-    ('rozrobka_sajtiv', 'ru'): ('Разработка сайтов под ключ от 150 € — создание сайта', None),
+    ('rozrobka_sajtiv', 'uk'): (
+        'Розробка сайтів під ключ у Києві від 150 € | PrometeyLabs',
+        'Розробка сайтів під ключ у Києві та по всій Україні: лендінг 150–300 €, корпоративний сайт 350–500 €, магазин від 650 €. Ціну й строк фіксуємо в договорі.',
+    ),
+    ('rozrobka_sajtiv', 'ru'): (
+        'Разработка сайтов под ключ в Киеве от 150 € | PrometeyLabs',
+        'Разработка сайтов под ключ в Киеве и по всей Украине: лендинг 150–300 €, корпоративный сайт 350–500 €, магазин от 650 €. Цену и срок фиксируем в договоре.',
+    ),
+    ('rozrobka_sajtiv', 'en'): (
+        'Website Development in Kyiv from €150 | PrometeyLabs',
+        'Turnkey website development in Kyiv and across Ukraine: landing page €150–300, corporate site €350–500, online store from €650. Price and deadline in contract.',
+    ),
     ('kontekstna_reklama', 'uk'): (
         'Налаштування реклами Google Ads від 200 € | PrometeyLabs',
         'Налаштування Google Ads від 200 € і ведення від 150 €/міс. Аналіз ніші та конкурентів, '
@@ -195,10 +205,12 @@ def localized_path(name: str, lang: str, kwargs: dict | None = None) -> str | No
 
 
 def blog_post_languages(post) -> tuple[str, ...]:
-    """uk always; ru only when the post has its own RU title and body. No EN copy exists."""
+    """uk always; ru/en only when that language has its own title and body."""
     langs = ['uk']
     if (getattr(post, 'title_ru', '') or '').strip() and (getattr(post, 'content_ru', '') or '').strip():
         langs.append('ru')
+    if (getattr(post, 'title_en', '') or '').strip() and (getattr(post, 'content_en', '') or '').strip():
+        langs.append('en')
     return tuple(langs)
 
 

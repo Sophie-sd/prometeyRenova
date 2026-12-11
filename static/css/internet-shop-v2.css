@@ -2228,7 +2228,6 @@ body.pl-shop-body .main-footer .container,
     }
 
     .pl-shop__pkg-grid,
-    .pl-shop__garant-grid,
     .pl-shop__features {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
