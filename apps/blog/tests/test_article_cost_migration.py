@@ -207,3 +207,24 @@ class ArticleCostExecutorTests(TransactionTestCase):
         after = _blog_columns()
         for name in _EN_COLUMNS + _META_COLUMNS:
             self.assertIn(name, after)
+
+    def test_0005_adds_all_eight_columns_on_empty_table(self):
+        self._migrate('0004_latin_blog_slugs')
+        eight = _EN_COLUMNS + _META_COLUMNS
+        with connection.schema_editor() as schema_editor:
+            quoted_table = schema_editor.quote_name('blog_blogpost')
+            existing = _blog_columns()
+            for name in eight:
+                if name not in existing:
+                    continue
+                schema_editor.execute(
+                    'ALTER TABLE %s DROP COLUMN %s'
+                    % (quoted_table, schema_editor.quote_name(name))
+                )
+        cleared = _blog_columns()
+        for name in eight:
+            self.assertNotIn(name, cleared)
+        self._migrate('0005_blogpost_en_and_meta_i18n_fields')
+        present = _blog_columns()
+        for name in eight:
+            self.assertIn(name, present)
