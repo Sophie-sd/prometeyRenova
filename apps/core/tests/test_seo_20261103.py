@@ -12,13 +12,17 @@ from apps.core import seo
 from apps.core.redirects import CanonicalHostMiddleware
 
 SITE = 'https://www.prometeylabs.com'
-UNTRANSLATED_EN = ()
+UNTRANSLATED_EN = (
+    '/ru/reklama-internet-magazynu/',
+    '/en/reklama-internet-magazynu/',
+)
 INDEXABLE = (
     '/', '/ru/', '/en/', '/portfolio/', '/ru/portfolio/', '/en/portfolio/', '/contacts/', '/en/contacts/',
     '/calculator/', '/blog/', '/ru/blog/', '/en/blog/', '/telegram-bot/', '/en/telegram-bot/',
     '/corporate-website-v2/', '/en/corporate-website-v2/',
     '/internet-shop-v2/', '/ru/internet-shop-v2/', '/en/internet-shop-v2/',
     '/kontekstna-reklama/', '/ru/kontekstna-reklama/', '/en/kontekstna-reklama/',
+    '/reklama-internet-magazynu/',
     '/rozrobka-sajtiv/', '/ru/rozrobka-sajtiv/', '/en/rozrobka-sajtiv/',
     '/privacy/', '/ru/privacy/', '/en/privacy/', '/offer/', '/refund/', '/cookies/',
 )

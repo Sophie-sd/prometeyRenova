@@ -1,0 +1,395 @@
+/* /reklama-internet-magazynu/ — page-specific layout.
+   Loaded after kontekstna-reklama.css. Shared pl-kr-* rules stay there.
+   Colors come from .pl-kr / :root variables. No new hex, no !important. */
+
+.pl-rim-hero .pl-kr-hero__copy {
+    width: min(1167px, 100%);
+}
+
+.pl-rim-hero .pl-kr-hero__title,
+.pl-rim .pl-kr-section__title,
+.pl-rim .pl-kr-lead__title,
+.pl-rim .pl-kr-card__title,
+.pl-rim .pl-kr-card__text,
+.pl-rim .pl-kr-note__title,
+.pl-rim .pl-kr-note__text {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.pl-rim-hero .pl-kr-hero__text {
+    max-width: 637px;
+}
+
+.pl-rim-hero__perks {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: min(755px, 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pl-rim-hero__perk {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    color: var(--pl-text);
+    font-size: 14px;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    text-align: left;
+}
+
+.pl-rim-hero__perk img {
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    max-width: none;
+}
+
+.pl-rim-hero__perk span {
+    min-width: 0;
+}
+
+.pl-rim-hero__rule {
+    display: none;
+}
+
+.pl-rim .pl-kr-btn--hero {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* White buttons: text is the darker orange, never the bright accent on white. */
+body.pl-rim-body a.pl-kr-btn--light,
+body.pl-rim-body button.pl-kr-btn--light {
+    color: var(--color-brand-orange-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body.pl-rim-body a.pl-kr-btn--light:hover,
+    body.pl-rim-body button.pl-kr-btn--light:hover,
+    body.pl-rim-body a.pl-kr-btn--light:focus-visible,
+    body.pl-rim-body button.pl-kr-btn--light:focus-visible {
+        color: var(--color-brand-orange-active);
+    }
+}
+
+/* «Чи підходить вам Google Shopping?» */
+.pl-rim-fit__head {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pl-rim-fit__intro {
+    min-width: 0;
+}
+
+.pl-rim-fit__intro .pl-kr-section__title {
+    max-width: 554px;
+}
+
+.pl-rim-fit__intro .pl-kr-section__lead {
+    max-width: 515px;
+}
+
+.pl-rim-fit__quote {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--pl-stroke-strong);
+    border-radius: var(--kr-radius);
+    background: var(--pl-grad);
+    color: var(--pl-gray);
+    font-size: 14px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+}
+
+.pl-rim-fit__quote img {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 33px;
+    max-width: none;
+}
+
+.pl-rim-fit__grid,
+.pl-rim-vs__grid,
+.pl-rim-team__grid,
+.pl-rim-scope__grid {
+    display: grid;
+    gap: 14px;
+    margin-top: var(--pl-head-gap);
+}
+
+.pl-rim-fit__grid > *,
+.pl-rim-vs__grid > *,
+.pl-rim-team__grid > *,
+.pl-rim-scope__grid > * {
+    min-width: 0;
+}
+
+.pl-rim-fit .pl-kr-card__title,
+.pl-rim-scope .pl-kr-card__title,
+.pl-rim-vs .pl-kr-card__title,
+.pl-rim-team .pl-kr-card__title {
+    color: var(--pl-acc);
+}
+
+.pl-rim-fit .pl-kr-card__text,
+.pl-rim-scope .pl-kr-card__text,
+.pl-rim-vs .pl-kr-card__text,
+.pl-rim-team .pl-kr-card__text {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.pl-rim-fit__banner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 14px;
+    padding: 20px;
+    border: 1px solid var(--pl-stroke-strong);
+    border-radius: var(--kr-radius);
+    background: var(--pl-grad);
+}
+
+.pl-rim-fit__banner .pl-kr-card__title {
+    color: var(--pl-text);
+}
+
+.pl-rim-fit__banner .pl-kr-btn {
+    align-self: stretch;
+    width: 100%;
+}
+
+/* «Shopping чи Performance Max» */
+.pl-rim-vs__card .pl-rim-vs__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--pl-acc);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.pl-rim-vs__card .pl-rim-vs__title img {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 33px;
+    max-width: none;
+}
+
+.pl-rim-vs__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 100%;
+    margin-top: 14px;
+    color: var(--pl-gray);
+    font-size: 14px;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+}
+
+.pl-rim-vs__dot {
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--pl-acc);
+}
+
+.pl-rim-team .pl-kr-section__lead {
+    max-width: 585px;
+}
+
+.pl-rim-team__title {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    color: var(--pl-acc);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.pl-rim-team__title img {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 33px;
+    max-width: none;
+}
+
+.pl-rim-price .pl-kr-price__name {
+    line-height: 1.15;
+    text-box-trim: none;
+}
+
+.pl-rim-price .pl-kr-price__cost {
+    white-space: normal;
+}
+
+.pl-rim-steps .pl-kr-steps__title,
+.pl-rim-steps .pl-kr-steps__text {
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 389px) {
+    .pl-rim-hero .pl-kr-hero__title {
+        font-size: 28px;
+    }
+
+    .pl-rim-steps .pl-kr-steps__list {
+        grid-template-columns: 1fr;
+    }
+
+    .pl-rim-steps .pl-kr-steps__item:last-child {
+        grid-column: auto;
+    }
+}
+
+@media (min-width: 700px) {
+    .pl-rim-fit__grid,
+    .pl-rim-scope__grid,
+    .pl-rim-team__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pl-rim-vs__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .pl-rim .pl-kr-btn--hero {
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .pl-rim-hero__perks {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+    }
+
+    .pl-rim-hero__perk {
+        flex: 1 1 0;
+        align-items: center;
+        padding: 0 16px;
+        font-size: 16px;
+    }
+
+    .pl-rim-hero__rule {
+        display: block;
+        flex: 0 0 1px;
+        align-self: stretch;
+        width: 1px;
+        background: var(--kr-divider);
+    }
+
+    .pl-rim-fit__head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+    }
+
+    .pl-rim-fit__quote {
+        flex: 0 1 530px;
+        margin-top: 40px;
+        font-size: 16px;
+    }
+
+    .pl-rim-fit__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .pl-rim-fit .pl-kr-card__text,
+    .pl-rim-scope .pl-kr-card__text,
+    .pl-rim-vs .pl-kr-card__text,
+    .pl-rim-team .pl-kr-card__text {
+        font-size: 16px;
+    }
+
+    .pl-rim-fit__banner {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 20px;
+        padding: 20px;
+    }
+
+    .pl-rim-fit__banner .pl-kr-btn {
+        align-self: flex-end;
+        width: auto;
+        min-width: 218px;
+    }
+
+    .pl-rim-scope__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .pl-rim-vs__grid,
+    .pl-rim-team__grid {
+        gap: 20px;
+    }
+
+    .pl-rim-team__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pl-rim-vs__note {
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .pl-rim-price .pl-kr-factors__item,
+    .pl-rim-price .pl-kr-factors__item:nth-child(1),
+    .pl-rim-price .pl-kr-factors__item:nth-child(2),
+    .pl-rim-price .pl-kr-factors__item:nth-child(3),
+    .pl-rim-price .pl-kr-factors__item:nth-child(4) {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .pl-rim-price .pl-kr-factors__label {
+        font-size: 16px;
+        overflow-wrap: break-word;
+    }
+
+    .pl-rim-steps .pl-kr-steps__list {
+        min-height: 560px;
+    }
+
+    .pl-rim-steps .pl-kr-steps__item {
+        height: auto;
+    }
+}
+
+@media (min-width: 1280px) {
+    .pl-rim-scope__grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}

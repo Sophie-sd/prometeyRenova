@@ -261,7 +261,7 @@
                         </div>
                     </li>
                 </ul>
-                <span class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next"><span>{% trans "Детальніше про рекламу інтернет-магазину" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></span>
+                <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="{% url 'reklama_internet_magazynu' %}"><span>{% trans "Детальніше про рекламу інтернет-магазину" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
             </div>
         </section>
 
@@ -607,7 +607,7 @@
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Реклама інтернет-магазину" %}</h3>
                         <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Merchant Center, товарний фід, Shopping і Performance Max." %}</span></p>
-                        <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'reklama_internet_magazynu' %}">{% trans "Детальніше" %}</a>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "SEO-просування" %}</h3>
@@ -745,6 +745,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/kontekstna-quiz.js' %}?v=5" nonce="{{ csp_nonce }}" defer></script>
+<script src="{% static 'js/kontekstna-quiz.js' %}?v=6" nonce="{{ csp_nonce }}" defer></script>
 <script src="{% static 'js/components/reviews-collapse.js' %}?v=1" nonce="{{ csp_nonce }}" defer></script>
 {% endblock %}

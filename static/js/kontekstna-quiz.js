@@ -26,7 +26,8 @@
             if (band) band.classList.add('pl-kr-quiz-band--open');
             quiz.removeAttribute('hidden');
             if (startBtn) startBtn.setAttribute('hidden', '');
-            var first = quiz.querySelector('[data-step="1"] .pl-kr-quiz__option input');
+            var first = quiz.querySelector('[data-step="1"] .pl-kr-quiz__option input:checked')
+                || quiz.querySelector('[data-step="1"] .pl-kr-quiz__option input');
             if (first && first.focus) first.focus({ preventScroll: true });
             if (skipScroll) return;
             var anchor = document.getElementById('kr-quiz');
@@ -126,7 +127,7 @@
 
         function compileDetails() {
             if (!details) return;
-            var lines = ['Google Ads (контекстна реклама)'];
+            var lines = [form.getAttribute('data-kr-prefix') || 'Google Ads (контекстна реклама)'];
             steps.forEach(function (step) {
                 var n = step.getAttribute('data-step');
                 if (n !== '1' && n !== '2' && n !== '3' && n !== '4' && n !== '5') return;
