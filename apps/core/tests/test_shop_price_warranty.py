@@ -1,4 +1,4 @@
-"""Ціна старту магазину 650 €, дропшиппінг від 1 500 €. Публічні сторінки: гарантія на код без строку. Оферта (п. 8) лишається зі старою формулою, доки її не оновлять окремо."""
+"""Ціна старту магазину 650 €, дропшиппінг від 1 500 €. Публічні сторінки й оферта (п. 8.1): гарантія на код без строку."""
 from decimal import Decimal
 
 from django.test import TestCase
@@ -136,11 +136,19 @@ class WarrantyLifetimeTests(TestCase):
         self.assertIn('На всі наші сайти й продукти діє гарантія на код.', html)
         self.assertNotIn('пожиттєва', html.lower())
         self.assertNotIn('1 рік безкоштовної підтримки', html)
-        for url, life, sup in (('/offer/', 'пожиттєву гарантію на код', '1 (один) рік безкоштовної підтримки'),
-                               ('/ru/offer/', 'пожизненную гарантию на код', '1 (один) год бесплатной поддержки')):
+        for url, phrase, banned in (
+            ('/offer/', 'гарантію на код', (
+                'пожиттєв', '1 (один) рік безкоштовної підтримки', 'без обмеження строку',
+            )),
+            ('/ru/offer/', 'гарантию на код', (
+                'пожизнен', '1 (один) год бесплатной поддержки', 'без ограничения срока',
+            )),
+        ):
             html = self.client.get(url).content.decode()
-            self.assertIn(life, html, url)
-            self.assertIn(sup, html, url)
+            self.assertIn(phrase, html, url)
+            lowered = html.lower()
+            for bad in banned:
+                self.assertNotIn(bad, lowered, url)
 
 
 class OldInternetShopRedirectTests(TestCase):
