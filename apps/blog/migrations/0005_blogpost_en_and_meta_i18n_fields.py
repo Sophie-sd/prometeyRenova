@@ -48,6 +48,23 @@ def _column_names(schema_editor, table):
     return {column.name for column in description}
 
 
+def _add_column_sqlite(schema_editor, table, name, field):
+    """ADD COLUMN without rebuilding the table.
+
+    SQLite's schema_editor.add_field remakes blog_blogpost from the model
+    state before this migration, so each call drops the column added by the
+    previous call. Raw ALTER keeps every column.
+    """
+    schema_editor.execute(
+        "ALTER TABLE %s ADD COLUMN %s %s NOT NULL DEFAULT ''"
+        % (
+            schema_editor.quote_name(table),
+            schema_editor.quote_name(name),
+            field.db_type(schema_editor.connection),
+        )
+    )
+
+
 def add_missing_columns(apps, schema_editor):
     BlogPost = apps.get_model('blog', 'BlogPost')
     table = BlogPost._meta.db_table
@@ -56,7 +73,10 @@ def add_missing_columns(apps, schema_editor):
         if name in existing:
             continue
         field.set_attributes_from_name(name)
-        schema_editor.add_field(BlogPost, field)
+        if schema_editor.connection.vendor == 'postgresql':
+            schema_editor.add_field(BlogPost, field)
+        else:
+            _add_column_sqlite(schema_editor, table, name, field)
     if schema_editor.connection.vendor != 'postgresql':
         return
     quoted_table = schema_editor.quote_name(table)
