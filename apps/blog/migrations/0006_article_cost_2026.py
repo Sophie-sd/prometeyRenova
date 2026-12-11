@@ -1,18 +1,15 @@
-"""Replace the website-price article (uk/ru/en) when the old 2024 text is still there.
+"""Update the website-price article (uk/ru/en) when the old 2024 text is still there.
 
 Idempotent: a second run does not write and does not touch updated_at.
-Historical models have no custom save(), so every column is set explicitly
-and writes go through QuerySet.update().
+Does not INSERT. Production shares *_cs columns that are NOT NULL without a
+default the ORM knows about; a new row would fail. A missing article is printed
+and skipped. Historical models have no custom save(), so writes go through
+QuerySet.update().
 """
-from datetime import datetime
-from zoneinfo import ZoneInfo
-
 from django.db import migrations, transaction
 
 SLUG = 'skilky-koshtuye-zrobyty-sajt-v-ukrayini-realni-tsiny'
 OLD_MARKER = 'Реальні ціни станом на кінець 2024'
-# datePublished for a row this migration creates. Existing rows keep created_at.
-PUBLISHED_AT = datetime(2025, 11, 5, 0, 0, tzinfo=ZoneInfo('Europe/Kyiv'))
 READING_TIME = 4
 
 UK_H1 = 'Скільки коштує зробити сайт в Україні у 2026: реальні ціни'
@@ -600,20 +597,8 @@ def _apply(apps):
     BlogPost = apps.get_model('blog', 'BlogPost')
     post = BlogPost.objects.filter(slug=SLUG).first()
     if post is None:
-        created = {
-            'slug': SLUG,
-            'is_published': True,
-            'category': 'web-development',
-            'reading_time': READING_TIME,
-        }
-        created.update(_take(UK_FIELDS))
-        created.update(_take(RU_FIELDS))
-        created.update(_take(EN_FIELDS))
-        created.update(_take(META_FIELDS))
-        post = BlogPost.objects.create(**created)
-        # auto_now_add stamps "now"; the brief wants 2025-11-05 00:00 Europe/Kyiv.
-        BlogPost.objects.filter(pk=post.pk).update(created_at=PUBLISHED_AT)
-        post = BlogPost.objects.get(pk=post.pk)
+        print(f'blog.0006: article {SLUG} is missing; skipped (no insert)')
+        return
 
     fields = {}
     content = post.content or ''
