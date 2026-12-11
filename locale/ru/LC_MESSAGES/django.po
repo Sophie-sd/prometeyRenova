@@ -2519,9 +2519,9 @@ msgstr "Поддержку работоспособности кода"
 msgid "Реакцію на критичні технічні збої"
 msgstr "Реакцию на критические технические сбои"
 
-#: templates/components/home/redesign_why.html:66
-msgid "Відповідність функціоналу ТЗ"
-msgstr "Соответствие функционала ТЗ"
+#: templates/components/home_figma/_guarantee_card.html:9
+msgid "Допомога з веденням"
+msgstr "Помощь с ведением"
 
 #: templates/components/home/redesign_why.html:69
 msgid ""

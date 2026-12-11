@@ -1,0 +1,12 @@
+{% load i18n %}
+<article class="hf-card hf-card--why hf-card--guarantee{% if guarantee_class %} {{ guarantee_class }}{% endif %}">
+    {% trans "Гарантія включає" as guarantee_tag %}{% include 'components/home_figma/_tag.html' with label=guarantee_tag %}
+    <h3 class="hf-card__title">{% trans "Гарантія на код" %}</h3>
+    <ul class="hf-rows">
+        <li class="hf-row"><span class="hf-row__key">{% trans "Виправлення технічних помилок" %}</span></li>
+        <li class="hf-row"><span class="hf-row__key">{% trans "Підтримку працездатності коду" %}</span></li>
+        <li class="hf-row"><span class="hf-row__key">{% trans "Реакцію на критичні технічні збої" %}</span></li>
+        <li class="hf-row"><span class="hf-row__key">{% trans "Допомога з веденням" %}</span></li>
+    </ul>
+    {% trans "Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами" as guarantee_note %}{% include 'components/home_figma/_note.html' with text=guarantee_note %}
+</article>

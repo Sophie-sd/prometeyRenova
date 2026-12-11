@@ -2327,8 +2327,8 @@ msgstr ""
 msgid "Реакцію на критичні технічні збої"
 msgstr ""
 
-#: templates/components/home/redesign_why.html:66
-msgid "Відповідність функціоналу ТЗ"
+#: templates/components/home_figma/_guarantee_card.html:9
+msgid "Допомога з веденням"
 msgstr ""
 
 #: templates/components/home/redesign_why.html:69

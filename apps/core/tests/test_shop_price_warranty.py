@@ -122,9 +122,33 @@ class WarrantyLifetimeTests(TestCase):
             '/internet-shop-v2/': ('Гарантія на код', 'Безкоштовно виправляємо помилки коду після запуску.'),
             '/ru/internet-shop-v2/': ('Гарантия на код', 'Бесплатно исправляем ошибки кода после запуска.'),
             '/en/internet-shop-v2/': ('Code warranty', 'We fix code errors free of charge after launch.'),
-            '/': ('Гарантія на код', 'Безкоштовно виправляємо помилки коду після запуску', 'Нові функції та зміни дизайну обговорюємо окремо'),
-            '/ru/': ('Гарантия на код', 'Бесплатно исправляем ошибки кода после запуска', 'Новые функции и изменения дизайна обсуждаем отдельно'),
-            '/en/': ('Code warranty', 'We fix code errors free of charge after launch', 'New features and design changes are discussed separately'),
+            '/': (
+                'Гарантія на код',
+                'Гарантія включає',
+                'Виправлення технічних помилок',
+                'Підтримку працездатності коду',
+                'Реакцію на критичні технічні збої',
+                'Допомога з веденням',
+                'Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами',
+            ),
+            '/ru/': (
+                'Гарантия на код',
+                'Гарантия включает',
+                'Исправление технических ошибок',
+                'Поддержку работоспособности кода',
+                'Реакцию на критические технические сбои',
+                'Помощь с ведением',
+                'Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами',
+            ),
+            '/en/': (
+                'Code warranty',
+                'The warranty includes',
+                'Technical bug fixes',
+                'Code functionality support',
+                'Response to critical technical failures',
+                'Help with site management',
+                'Not included: new features, design updates, integrations with new services',
+            ),
         }
         for url, texts in checks.items():
             html = self.client.get(url).content.decode()
