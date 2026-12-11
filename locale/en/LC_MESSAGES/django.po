@@ -2664,9 +2664,9 @@ msgstr "Code functionality support"
 msgid "Реакцію на критичні технічні збої"
 msgstr "Response to critical technical failures"
 
-#: templates/components/home/redesign_why.html:66
-msgid "Відповідність функціоналу ТЗ"
-msgstr "Compliance with technical specifications"
+#: templates/components/home_figma/_guarantee_card.html:9
+msgid "Допомога з веденням"
+msgstr "Help with site management"
 
 #: templates/components/home/redesign_why.html:69
 msgid ""

@@ -2450,15 +2450,6 @@
     gap: 14px;
 }
 
-.hf-why--rs .pl-rs-why__guarantee .hf-row { height: 44px; }
-
-.hf-why--rs .pl-rs-why__guarantee .hf-row__key {
-    color: var(--hf-orange);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -0.48px;
-}
-
 .hf-why--rs .pl-rs-why__guarantee .hf-note {
     max-width: 306px;
     margin-top: 20px;
@@ -2744,14 +2735,6 @@ a.pl-rs-pt__name:focus-visible { color: var(--hf-white); }
     }
 
     .hf-why--rs .hf-card--ai .hf-card__title { max-width: 171px; }
-
-    .hf-why--rs .pl-rs-why__guarantee .hf-row { height: 41px; }
-
-    .hf-why--rs .pl-rs-why__guarantee .hf-row__key {
-        color: var(--hf-gray);
-        font-size: 14px;
-        letter-spacing: -0.42px;
-    }
 
     .hf-why--rs .pl-rs-why__guarantee .hf-note,
     .hf-why--rs .hf-card--ai .hf-note {
