@@ -82,6 +82,12 @@
     grid-template-columns: 1fr;
 }
 
+/* Mobile (Figma 20:783): «Google Ads» / «SEO» are large accent titles. */
+.pl-seo-mix .pl-kr-card__title {
+    font-size: 30px;
+    line-height: 1;
+}
+
 .pl-seo-mix .pl-kr-card__title {
     color: var(--pl-acc);
 }
@@ -92,11 +98,24 @@
     margin-top: var(--pl-head-gap);
 }
 
+/* ---------- Mobile order: messenger → «Вартість» → «Звіти й гарантії» ----------
+   One markup for both layouts. Desktop keeps the source order (звіти → вартість). */
+
+.pl-seo-swap {
+    display: flex;
+    flex-direction: column;
+}
+
+.pl-seo-swap > .pl-seo-clear {
+    order: 2;
+}
+
 /* ---------- Price ---------- */
 
 .pl-seo-price__note {
     color: var(--pl-acc);
-    font-size: 14px;
+    font-size: 12px;
+    text-align: center;
 }
 
 .pl-seo-factors__list {
@@ -163,6 +182,20 @@
 }
 
 @media (min-width: 1024px) {
+    .pl-seo-swap {
+        display: block;
+    }
+
+    .pl-seo-mix .pl-kr-card__title {
+        font-size: 22px;
+        line-height: normal;
+    }
+
+    .pl-seo-price__note {
+        font-size: 14px;
+        text-align: left;
+    }
+
     .pl-seo-hero .pl-kr-hero__title {
         max-width: 620px;
     }

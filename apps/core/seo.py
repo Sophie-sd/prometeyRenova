@@ -45,8 +45,7 @@ PAGE_LANGUAGES: dict[str, tuple[str, ...]] = {
     'internet_shop_v2': ALL_LANGS,
     'rozrobka_sajtiv': ('uk', 'ru', 'en'),
     'kontekstna_reklama': ALL_LANGS,
-    # SEO landing is Ukrainian-only. /ru/ and /en/ render noindex and stay out of the sitemap.
-    'seo_prosuvannia': ('uk',),
+    'seo_prosuvannia': ALL_LANGS,
 }
 
 BLOG_DETAIL = 'blog:blog_detail'
@@ -141,6 +140,16 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
         'SEO-просування сайту в Україні: аудит і звіти | PrometeyLabs',
         'Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. '
         'Щомісяця показуємо звіт зі Search Console і GA4. Без обіцянок «топ-1».',
+    ),
+    ('seo_prosuvannia', 'ru'): (
+        'SEO-продвижение сайта в Украине: аудит | PrometeyLabs',
+        'Технический аудит, семантика, контент и ссылки для сайтов услуг и интернет-магазинов. '
+        'Каждый месяц — отчёт из Search Console и GA4. Без обещаний «топ-1».',
+    ),
+    ('seo_prosuvannia', 'en'): (
+        'SEO Promotion in Ukraine: Audit and Reports | PrometeyLabs',
+        'Technical audit, keyword research, content and links for service websites and online '
+        'stores. A monthly Search Console and GA4 report. No “top-1” promises.',
     ),
     ('portfolio', 'uk'): (
         'Портфоліо PrometeyLabs: сайти під ключ для бізнесу',

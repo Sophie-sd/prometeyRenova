@@ -37,12 +37,9 @@
                     <a href="{% url 'kontekstna_reklama' %}"
                         class="nav-dropdown__link mobile-touch-target mobile-focus-visible"
                         role="menuitem">{% trans "Контекстна реклама" %}</a>
-                    {% get_current_language as LANGUAGE_CODE %}
-                    {% if LANGUAGE_CODE == 'uk' %}
                     <a href="{% url 'seo_prosuvannia' %}"
                         class="nav-dropdown__link mobile-touch-target mobile-focus-visible{% if request.resolver_match.url_name == 'seo_prosuvannia' %} is-active{% endif %}"
                         role="menuitem">{% trans "SEO-просування" %}</a>
-                    {% endif %}
                 </div>
             </div>
             <a href="{% url 'calculator' %}" class="nav-link mobile-touch-target mobile-focus-visible">{% trans "розрахувати вартість сайту" %}</a>
