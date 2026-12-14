@@ -119,21 +119,27 @@ class ContactsView(BasePageView):
 
 
 class TelegramBotView(BasePageView):
-    """Lean money-сторінка Telegram-бота під ключ."""
+    """Money-сторінка Telegram-бота: одна ціна «від 100 €», без пакетів."""
 
     template_name = 'pages/telegram-bot.html'
-    page_title = _(
-        'Розробка Telegram-бота під ключ — пакети, строки, інтеграції | PrometeyLabs'
-    )
+    page_title = _('Розробка Telegram-бота під ключ від 100 € | PrometeyLabs')
     meta_description = _(
-        'Замовити Telegram-бота під ключ: заявки, запис, CRM і оплата в чаті. '
-        'Індивідуальний кошторис після брифу.'
+        'Розробка чат-бота в Telegram під ключ від 100 €: заявки, онлайн-запис, CRM і оплата в чаті. '
+        'Ціна й строк у договорі, код і токен ваші, гарантія на код.'
     )
-    og_title = _('Telegram-бот під ключ для бізнесу | PrometeyLabs')
+    og_title = _('Розробка Telegram-бота під ключ від 100 € | PrometeyLabs')
     keywords = _(
         'розробка telegram бота під ключ, замовити telegram бота, telegram бот ціна, '
         'чат-бот telegram для бізнесу'
     )
+
+    def get_context_data(self, **kwargs):
+        from .telegram_bot_copy import faq_pairs, json_ld_blocks
+
+        context = super().get_context_data(**kwargs)
+        context['faq_items'] = faq_pairs()
+        context['ads_json_ld'] = json_ld_blocks()
+        return context
 
 def rozrobka_proof_context():
     """rs_showcase and rs_review_bodies for the homepage, /rozrobka-sajtiv/ and /corporate-website-v2/."""
@@ -153,7 +159,7 @@ class RozrobkaSajtivView(BasePageView):
     meta_description = _(
         'Розробка сайтів будь-якої складності під ключ: лендінги від 150 €, '
         'корпоративні від 350 €, магазини від 650 €. Бюджет і строки у договорі, '
-        'пожиттєва гарантія на код і рік підтримки безкоштовно. Отримати консультацію.'
+        'гарантія на код. Отримати консультацію.'
     )
     og_title = _('Розробка сайтів під ключ | PrometeyLabs')
     keywords = _(
@@ -235,7 +241,7 @@ class InternetShopV2View(BasePageView):
     page_title = _('Створення інтернет-магазину під ключ від 650€ | PrometeyLabs')
     meta_description = _(
         'Створення інтернет-магазину під ключ від 650 €: дизайн, код і інтеграції без плагінів і абонплати. '
-        'Запуск за 3 тижні, пожиттєва гарантія на код і 1 рік підтримки безкоштовно.'
+        'Запуск за 3 тижні, гарантія на код. Магазин лишається вашим.'
     )
     og_title = _('Створення інтернет-магазину під ключ від 650€ | PrometeyLabs')
 
@@ -273,8 +279,7 @@ class CorporateWebsiteV2View(BasePageView):
     """Сторінка корпоративних сайтів та лендінгів. Старий /corporate-website/ редіректить сюди."""
     page_title = _('Корпоративні сайти та лендінги під ключ — ціна і строки | PrometeyLabs')
     meta_description = _(
-        'Розробка корпоративних сайтів та лендінгів з нативною архітектурою. '
-        '100/100 Core Web Vitals, технічне SEO, пожиттєва гарантія на код.'
+        'Корпоративні сайти та лендінги під ключ: лендінг 150–300 € за 3–7 днів, сайт 350–500 € за 7–14 днів. Технічне SEO, швидке завантаження, гарантія на код.'
     )
     og_title = _('Корпоративні сайти, що домінують у пошуку — PrometeyLabs')
     template_name = 'pages/corporate-website-v2.html'

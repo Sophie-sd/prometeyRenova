@@ -189,3 +189,34 @@
     html body .hf-hero .hf-hero__content { margin-top: 24px; }
     .hf:not(.pl-rs-hf) .hf-why__lead { font-size: 15px; line-height: 1.45; }
 }
+
+/* SEO-абзац після відгуків, у колонці hf-wrap, вужча міра рядка. */
+.hf-seo {
+    max-width: min(65ch, 1330px);
+    margin-top: 48px;
+    margin-right: var(--hf-pad);
+    margin-bottom: 0;
+    margin-left: max(var(--hf-pad), calc((100% - 1330px) / 2));
+    font-family: var(--hf-font);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.32px;
+    color: var(--hf-white);
+}
+.hf-seo a {
+    color: var(--hf-orange);
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+}
+.hf-seo a:hover,
+.hf-seo a:focus-visible {
+    color: var(--hf-white);
+}
+.hf-seo a:focus-visible {
+    outline: 2px solid var(--hf-orange);
+    outline-offset: 3px;
+}
+@media (max-width: 767px) {
+    .hf-seo { margin-top: 32px; }
+}

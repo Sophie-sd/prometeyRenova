@@ -102,12 +102,12 @@ class RozrobkaHeroPricesOnceTests(TestCase):
         self.assertIn('function _loadGTM()', html)
 
     def test_price_ranges_once_in_why_card(self):
-        """ТЗ 27.10.2026: ranges sit once in «Чому варто обрати» (#fx-home-prices), not in the hero."""
+        """ТЗ 27.10.2026 / SEO TZ1: ranges sit once in the why price table (#fx-rs-prices), not in the hero."""
         html = self.client.get('/rozrobka-sajtiv/').content.decode()
         start = html.index('class="pl-rs__hero"')
         hero = html[start:html.index('</section>', start)]
         self.assertNotIn('150–300 €', hero)
-        card = html[html.index('id="fx-home-prices"'):]
-        card = card[:card.index('</ul>')]
+        card = html[html.index('id="fx-rs-prices"'):]
+        card = card[:card.index('</table>')]
         for text in ('150–300 €', '350–500 €', 'від 650 €', '1\u00a0500–5\u00a0000 €'):
             self.assertEqual(card.count(text), 1, text)

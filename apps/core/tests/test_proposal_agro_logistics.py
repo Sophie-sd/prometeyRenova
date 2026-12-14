@@ -21,8 +21,8 @@ class AgroLogisticsProposalTests(TestCase):
         self.assertEqual(package.duration, '21–30 днів')
         self.assertFalse(package.is_recommended)
         self.assertIn('150 €', proposal.specs.filter(kind='payment').last().title)
-        self.assertIn('пожиттєву гарантію на код', proposal.guarantee_html)
-        self.assertIn('1 рік безкоштовної підтримки', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
+        self.assertIn('безкоштовно її виправимо', proposal.guarantee_html)
         self.assertNotIn('гарантійної підтримки', proposal.guarantee_html)
 
     def test_page_noindex_with_single_corp_demo(self):

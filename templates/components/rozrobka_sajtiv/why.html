@@ -3,6 +3,6 @@
    H2 id = pl-rs-products-title (Ads sitelinks «Ціни від 150 €» / «Що входить у ціну»); section id stays "why".
    Its € / ₴ switcher is region "soft" (slot "why") so it stays in sync with the hero switcher. {% endcomment %}
 <div class="hf pl-rs-hf">
-    {% include 'components/home_figma/why.html' with why_title_id='pl-rs-products-title' why_fx_slot='why' %}
+    {% include 'components/home_figma/why.html' with why_title_id='pl-rs-products-title' why_fx_slot='why' why_prices_table=True %}
     <div class="pl-rs__inner">{% calc_cta 'rozrobka' 'wide' 'why' %}</div>
 </div>

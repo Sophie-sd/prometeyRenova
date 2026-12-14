@@ -37,8 +37,8 @@ class CorporateTurnkeyProposalTests(TestCase):
         self.assertIn('50% (Передоплата)', payments[0].title)
         self.assertIn('50% (Фінальний платіж)', payments[1].title)
         self.assertTrue(proposal.specs.filter(title='Швидкість PageSpeed 90+').exists())
-        self.assertIn('пожиттєву гарантію на код', proposal.guarantee_html)
-        self.assertIn('1 рік безкоштовної підтримки', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
+        self.assertIn('безкоштовно її виправимо', proposal.guarantee_html)
         self.assertNotIn('1 рік гарантії', proposal.guarantee_html)
         self.assertIn('office@prometeylabs.com', proposal.intro_html)
 

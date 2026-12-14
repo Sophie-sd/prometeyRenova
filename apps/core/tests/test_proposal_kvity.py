@@ -22,8 +22,8 @@ class KvityProposalPairTests(TestCase):
         self.assertEqual([p.price for p in landing.packages.all()], [Decimal('250.00')])
         self.assertEqual([p.price for p in shop.packages.all()], [Decimal('1200.00')])
         for p in (landing, shop):
-            self.assertIn('пожиттєву гарантію на код', p.guarantee_html)
-            self.assertIn('1 рік безкоштовної підтримки', p.guarantee_html)
+            self.assertIn('гарантія на код', p.guarantee_html)
+            self.assertIn('безкоштовно її виправимо', p.guarantee_html)
 
     def test_admin_only_in_shop(self):
         landing = Proposal.objects.get(slug=LANDING)

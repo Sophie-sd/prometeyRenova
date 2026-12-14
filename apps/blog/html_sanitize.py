@@ -5,12 +5,24 @@ from bleach.css_sanitizer import CSSSanitizer
 ALLOWED_TAGS = [
     'p', 'h1', 'h2', 'h3', 'strong', 'em', 'u', 'span', 'ul', 'ol', 'li',
     'a', 'br', 'blockquote',
+    'table', 'thead', 'tbody', 'tr', 'th', 'td', 'caption',
 ]
 
 TITLE_ALLOWED_TAGS = ['strong', 'em', 'u', 'span', 'br']
 
+_LINK_ATTRIBUTES = frozenset({'href', 'title', 'rel', 'target'})
+
+
+def _anchor_attribute(tag, name, value):
+    """`class` on links is allowed only for the article CTA button."""
+    if name == 'class':
+        return value == 'article-cta'
+    return name in _LINK_ATTRIBUTES
+
+
 ALLOWED_ATTRIBUTES = {
-    'a': ['href', 'title', 'rel', 'target'],
+    'a': _anchor_attribute,
+    'th': ['scope'],
     'span': ['style'],
     'p': ['style'],
     'h1': ['style'],

@@ -169,12 +169,12 @@ PACKAGES = [
         'scope': (
             'Katalog s poptávkou ceny; nový design z Figmy; pohodlná administrace; '
             'import všech produktů, fotografií a textů; přesměrování starých adres (301); '
-            'základy SEO; nastavení hostingu s HTTPS; 1 rok záruka na kód.'
+            'základy SEO; nastavení hostingu s HTTPS; záruka na kód.'
         ),
         'scope_ru': (
             'Каталог із запитом ціни; новий дизайн з Figma; зручна адміністрація; '
             'імпорт усіх продуктів, фотографій та текстів; перенаправлення старих адрес (301); '
-            'основи SEO; налаштування хостингу з HTTPS; пожиттєва гарантія на код і 1 рік безкоштовної підтримки.'
+            'основи SEO; налаштування хостингу з HTTPS; гарантія на код.'
         ),
         'duration': '20–22 pracovních dnů',
         'duration_ru': '20–22 робочих дні',
@@ -361,12 +361,12 @@ INTRO_HTML_RU = """
 
 GUARANTEE_HTML = """
 <p>Jsme si jisti kvalitou našeho inženýrského základu. Protože web je vytvořen na čistém kódu bez nestabilních externích pluginů, nevyžaduje neustálé rizikové aktualizace, které ničí layout.</p>
-<p>Poskytujeme <strong>1 rok záruky na kód</strong> od okamžiku úplné platby a předání přístupů: technické chyby způsobené naší vinou opravíme zdarma (veřejná nabídka, bod 8.1).</p>
+<p>Na všechny naše weby a produkty se vztahuje <strong>záruka na kód</strong>. Objeví-li se po spuštění chyba v kódu nebo funkce ze zadání nefunguje podle dohody, opravíme ji zdarma. Nové funkce a změny designu řešíme zvlášť.</p>
 """.strip()
 
 GUARANTEE_HTML_RU = """
 <p>Ми впевнені в якості нашої інженерної бази. Оскільки сайт створюється на чистому коді без нестабільних сторонніх плагінів, він не потребує постійних ризикованих оновлень, які ламають верстку.</p>
-<p>Ми надаємо <strong>пожиттєву гарантію на код</strong>: технічні баги, допущені з нашої вини, виправляємо безкоштовно без обмеження строку, а також <strong>1 рік безкоштовної підтримки</strong> з моменту запуску.</p>
+<p>На всі наші сайти й продукти діє <strong>гарантія на код</strong>. Якщо після запуску виявиться помилка в коді або функція з ТЗ працює не так, як погоджено, ми безкоштовно її виправимо. Нові функції та зміни дизайну обговорюємо окремо.</p>
 """.strip()
 
 

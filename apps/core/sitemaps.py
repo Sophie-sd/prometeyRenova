@@ -82,7 +82,7 @@ class BlogPostSitemap(AbsoluteSitemap):
     def items(self):
         out = []
         posts = BlogPost.objects.filter(is_published=True).only(
-            'slug', 'updated_at', 'title_ru', 'content_ru',
+            'slug', 'updated_at', 'title_ru', 'content_ru', 'title_en', 'content_en',
         )
         for post in posts:
             for lang in seo.blog_post_languages(post):

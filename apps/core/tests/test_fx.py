@@ -124,8 +124,8 @@ class FxConvertTests(TestCase):
         self.assertEqual(response.cookies['pl_currency'].value, 'UAH')
         self.assertIn('6 000–12 000 ₴', body)
         self.assertNotIn('id="fx-switch-soft"', body)
-        # ТЗ 27.10.2026: soft = «Чому варто обрати» price card (home_prices) + its switcher
-        self.assertIn('id="fx-home-prices"', body)
+        # SEO TZ1: soft region swaps the rozrobka price table, not the home card.
+        self.assertIn('id="fx-rs-prices"', body)
         self.assertIn('id="fx-switch-soft-why"', body)
         self.assertIn('hx-swap-oob="outerHTML"', body)
 

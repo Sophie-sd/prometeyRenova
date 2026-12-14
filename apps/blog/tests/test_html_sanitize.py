@@ -31,6 +31,25 @@ class BlogHtmlSanitizeTests(SimpleTestCase):
         self.assertNotIn('<p>', clean)
         self.assertNotIn('script', clean)
 
+    def test_sanitize_keeps_table_and_article_cta(self):
+        html = (
+            '<table><caption>Ціни</caption><thead><tr>'
+            '<th scope="col">Тип</th></tr></thead><tbody><tr>'
+            '<td><a href="/corporate-website-v2/">Лендінг</a></td>'
+            '</tr></tbody></table>'
+            '<p><a class="article-cta" href="/rozrobka-sajtiv/#pl-rs-calc">Розрахувати</a></p>'
+            '<p><a class="evil article-cta" href="javascript:alert(1)">ні</a></p>'
+        )
+        clean = sanitize_blog_html(html)
+        self.assertIn('<table>', clean)
+        self.assertIn('<caption>Ціни</caption>', clean)
+        self.assertIn('scope="col"', clean)
+        self.assertIn('href="/corporate-website-v2/"', clean)
+        self.assertIn('class="article-cta"', clean)
+        self.assertIn('href="/rozrobka-sajtiv/#pl-rs-calc"', clean)
+        self.assertNotIn('evil', clean)
+        self.assertNotIn('javascript:', clean)
+
     def test_content_looks_like_html(self):
         self.assertFalse(content_looks_like_html('Plain text **bold**'))
         self.assertTrue(content_looks_like_html('<p>HTML</p>'))

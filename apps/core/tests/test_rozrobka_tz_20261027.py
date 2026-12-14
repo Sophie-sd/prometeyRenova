@@ -8,7 +8,7 @@ from django.test import TestCase
 from apps.core.fx_models import ExchangeRateSettings
 
 PAGES = {'uk': '/rozrobka-sajtiv/', 'ru': '/ru/rozrobka-sajtiv/', 'en': '/en/rozrobka-sajtiv/'}
-_ORDER = ['why', 'rs-compare', 'process', 'rs-form-1', 'economy', 'rs-calc-strip', 'portfolio', 'rs-form-2', 'rs-reviews', 'faq', 'pl-rs-calc']
+_ORDER = ['why', 'rs-compare', 'process', 'rs-form-1', 'economy', 'rs-calc-strip', 'portfolio', 'rs-form-2', 'rs-kyiv', 'rs-reviews', 'faq', 'pl-rs-calc']
 BLOCK_ORDER = {'uk': _ORDER, 'ru': list(_ORDER), 'en': list(_ORDER)}
 ADS_ANCHORS = ['pl-rs-products-title', 'pl-rs-calc', 'pl-rs-admin-title', 'pl-rs-work-title']
 H2 = {
@@ -21,6 +21,7 @@ H2 = {
         'Хочете зробити сайт, але не знаєте бюджет?',
         'Широке портфоліо сайтів на різну тематику',
         'обговоримо ваш проєкт безкоштовно',
+        'Розробка сайтів у Києві, по Україні та за кордоном',
         'Відгуки клієнтів на Google',
         'Часті питання про розробку сайтів',
         'Калькулятор вартості',
@@ -34,6 +35,7 @@ H2 = {
         'Хотите сделать сайт, но не знаете бюджет?',
         'Широкое портфолио сайтов на разную тематику',
         'обсудим ваш проект бесплатно',
+        'Разработка сайтов в Киеве, по Украине и за рубежом',
         'Отзывы клиентов на Google',
         'Частые вопросы о разработке сайтов',
         'Калькулятор стоимости',
@@ -47,6 +49,7 @@ H2 = {
         "Want a website but don't know the budget?",
         'A wide portfolio of websites across different fields',
         "let's discuss your project for free",
+        'Website development in Kyiv, across Ukraine and abroad',
         'Customer reviews on Google',
         'Common questions about website development',
         'Cost calculator',
@@ -115,10 +118,11 @@ class RozrobkaStructureTests(TestCase):
                 markers = [
                     'pl-rs__section--services', 'id="types"', 'id="guarantee"',
                     'pl-rs__section--admin', 'id="contacts"', 'pl-rs__floats', 'ФОП',
-                    'href="/corporate-website-v2/#', 'href="/internet-shop-v2/#', '/telegram-bot/#pakety',
+                    'href="/corporate-website-v2/#', 'href="/internet-shop-v2/#', '#pakety',
                 ]
                 for marker in markers:
                     self.assertNotIn(marker, main)
+                self.assertIn('/telegram-bot/', main)
 
     def test_calc_ctas_scroll_to_embedded_calc(self):
         for lang, path in PAGES.items():

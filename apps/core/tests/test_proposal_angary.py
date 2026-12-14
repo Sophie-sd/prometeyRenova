@@ -27,8 +27,8 @@ class AngaryProposalTests(TestCase):
         self.assertIn('50%', payments[1].title)
         self.assertIn('150–166 €', payments[2].title)
         self.assertTrue(proposal.specs.filter(title='Google PageSpeed 90+').exists())
-        self.assertIn('пожиттєву гарантію на код', proposal.guarantee_html)
-        self.assertIn('1 рік безкоштовної підтримки', proposal.guarantee_html)
+        self.assertIn('гарантія на код', proposal.guarantee_html)
+        self.assertIn('безкоштовно її виправимо', proposal.guarantee_html)
         self.assertIn('office@prometeylabs.com', proposal.intro_html)
 
     def test_page_noindex_with_single_corp_demo(self):

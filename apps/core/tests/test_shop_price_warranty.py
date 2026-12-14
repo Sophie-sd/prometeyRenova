@@ -1,4 +1,4 @@
-"""Ціна старту магазину 650 €, дропшиппінг від 1 500 €, гарантія: пожиттєва на код + 1 рік безкоштовної підтримки (doc 16.10, завдання 5)."""
+"""Ціна старту магазину 650 €, дропшиппінг від 1 500 €. Публічні сторінки й оферта (п. 8.1): гарантія на код без строку."""
 from decimal import Decimal
 
 from django.test import TestCase
@@ -110,21 +110,45 @@ class WarrantyLifetimeTests(TestCase):
 
     def test_lifetime_and_support_claims_present(self):
         checks = {
-            # ТЗ 27.10.2026: hero lead uses the canon wording; «Чому варто обрати» card comes from home
-            '/rozrobka-sajtiv/': ('Пожиттєва гарантія на код, <span class="pl-rs__acc">1 рік безкоштовної підтримки</span>',
-                                  'Пожиттєва гарантія на код і рік безкоштовної підтримки'),
-            '/ru/rozrobka-sajtiv/': ('Пожизненная гарантия на код, <span class="pl-rs__acc">1 год бесплатной поддержки</span>',
-                                     'Пожизненная гарантия на код и год бесплатной поддержки'),
-            '/en/rozrobka-sajtiv/': ('Lifetime code warranty and 1 year of free support',),
-            '/corporate-website-v2/': ('Пожиттєва гарантія на код · 1 рік підтримки безкоштовно',
-                                       'Безкоштовна підтримка після запуску'),
-            '/ru/corporate-website-v2/': ('Пожизненная гарантия на код · 1 год поддержки бесплатно',
-                                          'Бесплатная поддержка после запуска'),
-            '/internet-shop-v2/': ('Пожиттєва гарантія на код', '1 рік безкоштовної підтримки'),
-            '/ru/internet-shop-v2/': ('Пожизненная гарантия на код', '1 год поддержки'),
-            '/': ('Пожиттєва гарантія на код і рік безкоштовної підтримки',),
-            '/ru/': ('Пожизненная гарантия на код и год бесплатной поддержки',),
-            '/en/': ('Lifetime',),
+            '/rozrobka-sajtiv/': ('Гарантія <span class="pl-rs__acc">на код</span>',
+                                  'Гарантія на код'),
+            '/ru/rozrobka-sajtiv/': ('Гарантия <span class="pl-rs__acc">на код</span>',
+                                     'Гарантия на код'),
+            '/en/rozrobka-sajtiv/': ('<span class="pl-rs__acc">Code</span> warranty.',
+                                     'Code warranty'),
+            '/corporate-website-v2/': ('Гарантія на код', 'Безкоштовно виправляємо помилки коду після запуску.'),
+            '/ru/corporate-website-v2/': ('Гарантия на код', 'Бесплатно исправляем ошибки кода после запуска.'),
+            '/en/corporate-website-v2/': ('Code warranty', 'We fix code errors free of charge after launch.'),
+            '/internet-shop-v2/': ('Гарантія на код', 'Безкоштовно виправляємо помилки коду після запуску.'),
+            '/ru/internet-shop-v2/': ('Гарантия на код', 'Бесплатно исправляем ошибки кода после запуска.'),
+            '/en/internet-shop-v2/': ('Code warranty', 'We fix code errors free of charge after launch.'),
+            '/': (
+                'Гарантія на код',
+                'Гарантія включає',
+                'Виправлення технічних помилок',
+                'Підтримку працездатності коду',
+                'Реакцію на критичні технічні збої',
+                'Допомога з веденням',
+                'Не включає: нові функції, оновлення дизайну, інтеграції з новими сервісами',
+            ),
+            '/ru/': (
+                'Гарантия на код',
+                'Гарантия включает',
+                'Исправление технических ошибок',
+                'Поддержку работоспособности кода',
+                'Реакцию на критические технические сбои',
+                'Помощь с ведением',
+                'Не включает: новые функции, обновление дизайна, интеграции с новыми сервисами',
+            ),
+            '/en/': (
+                'Code warranty',
+                'The warranty includes',
+                'Technical bug fixes',
+                'Code functionality support',
+                'Response to critical technical failures',
+                'Help with site management',
+                'Not included: new features, design updates, integrations with new services',
+            ),
         }
         for url, texts in checks.items():
             html = self.client.get(url).content.decode()
@@ -133,13 +157,22 @@ class WarrantyLifetimeTests(TestCase):
 
     def test_telegram_bot_and_offer_follow_canon(self):
         html = self.client.get('/telegram-bot/').content.decode()
-        self.assertIn('пожиттєва гарантія на код', html.lower())
-        self.assertIn('1 рік безкоштовної підтримки', html)
-        for url, life, sup in (('/offer/', 'пожиттєву гарантію на код', '1 (один) рік безкоштовної підтримки'),
-                               ('/ru/offer/', 'пожизненную гарантию на код', '1 (один) год бесплатной поддержки')):
+        self.assertIn('На всі наші сайти й продукти діє гарантія на код.', html)
+        self.assertNotIn('пожиттєва', html.lower())
+        self.assertNotIn('1 рік безкоштовної підтримки', html)
+        for url, phrase, banned in (
+            ('/offer/', 'гарантію на код', (
+                'пожиттєв', '1 (один) рік безкоштовної підтримки', 'без обмеження строку',
+            )),
+            ('/ru/offer/', 'гарантию на код', (
+                'пожизнен', '1 (один) год бесплатной поддержки', 'без ограничения срока',
+            )),
+        ):
             html = self.client.get(url).content.decode()
-            self.assertIn(life, html, url)
-            self.assertIn(sup, html, url)
+            self.assertIn(phrase, html, url)
+            lowered = html.lower()
+            for bad in banned:
+                self.assertNotIn(bad, lowered, url)
 
 
 class OldInternetShopRedirectTests(TestCase):

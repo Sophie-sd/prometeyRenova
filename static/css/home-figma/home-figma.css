@@ -261,6 +261,20 @@
 }
 .hf-row__key { font-size: 16px; letter-spacing: -0.48px; color: var(--hf-gray); }
 .hf-row__val { font-size: 20px; letter-spacing: -0.6px; color: var(--hf-orange); }
+/* Guarantee rows, home and /rozrobka-sajtiv/. One line stays 44px; a longer line wraps. */
+.hf-card--guarantee .hf-row {
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+}
+.hf-card--guarantee .hf-row__key {
+    min-width: 0;
+    color: var(--hf-orange);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.48px;
+    overflow-wrap: break-word;
+}
 .hf-note {
     display: flex;
     align-items: flex-start;
@@ -563,6 +577,15 @@
     .hf-cta__actions { flex-direction: column; gap: 14px; width: 100%; margin-top: 40px; }
     .hf-cta__actions .hf-btn { width: 100%; }
     .hf-cta__hint { font-size: 12px; }
+}
+
+@media (max-width: 640px) {
+    .hf-card--guarantee .hf-row { min-height: 41px; }
+    .hf-card--guarantee .hf-row__key {
+        color: var(--hf-gray);
+        font-size: 14px;
+        letter-spacing: -0.42px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

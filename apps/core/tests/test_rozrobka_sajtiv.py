@@ -57,7 +57,7 @@ class RozrobkaSajtivPageTests(TestCase):
         # ТЗ Софії 28.10.2026 п. 4.1: форми в херо немає
         self.assertNotIn('id="pl-rs-hero-form"', html)
         self.assertNotIn('Розрахуємо вартість вашого сайту', root)
-        self.assertIn('5,0 ★ на Google\u00a0· 51 відгук\u00a0· 50+ запущених проєктів', root)
+        self.assertIn('5,0 ★ на Google\u00a0· 60+ відгуків\u00a0· 50+ запущених проєктів', root)
         self.assertNotIn('pl-rs__trust-admin', root)
         self.assertNotIn('Відповідаємо протягом 15 хвилин', root)
         # price ranges live in «Чому варто обрати» (home component), not in hero floats
@@ -71,8 +71,8 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertIn('14–30 днів', root)
         self.assertNotIn('pl-rs__floats', html)
         self.assertNotIn('fx-soft-float-', html)
-        # canon warranty wording (wins over the ТЗ «рік підтримки безкоштовно»)
-        self.assertIn('Пожиттєва гарантія на код, <span class="pl-rs__acc">1 рік безкоштовної підтримки</span>.', root)
+        # canon warranty wording
+        self.assertIn('Гарантія <span class="pl-rs__acc">на код</span>.', root)
         self.assertNotIn('1 рік гарантії', html)
         self.assertNotIn('5 років', root)
         self.assertNotIn('індивідуально', root)
@@ -91,8 +91,11 @@ class RozrobkaSajtivPageTests(TestCase):
         for gone in ('Ціни на розробку сайтів під ключ', 'який тип обрати', 'Гарантія і підтримка',
                      'Контакти PrometeyLabs', 'ФОП', 'pl-rs__products', 'pl-rs__section--admin',
                      'id="types"', 'id="guarantee"', 'id="contacts"',
-                     '#scale"', '#tech"', '/internet-shop-v2/#pakety', '/telegram-bot/#pakety'):
+                     '#scale"', '#tech"', '/internet-shop-v2/#pakety'):
             self.assertNotIn(gone, root, gone)
+        # Kyiv block links to the bot page itself; the old #pakety hash is gone.
+        self.assertIn('href="/telegram-bot/"', root)
+        self.assertNotIn('#pakety', root)
         self.assertEqual(html.count('<h1'), 1)
         self.assertEqual(html.count('</h1>'), 1)
 
@@ -125,7 +128,7 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertNotIn('id="fx-switch-soft"', body)
         self.assertIn('id="fx-switch-soft-why"', body)
         self.assertIn('hx-swap-oob="outerHTML"', body)
-        self.assertIn('id="fx-home-prices"', body)
+        self.assertIn('id="fx-rs-prices"', body)
 
     def test_ru_mirror_has_euro_and_no_dollar_switcher(self):
         html = self.client.get('/ru/rozrobka-sajtiv/').content.decode()
@@ -136,8 +139,8 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertIn('Лендинг <span class="pl-rs__acc">от 150 €', root)
         self.assertNotIn('id="pl-rs-hero-form"', html)
         self.assertNotIn('Рассчитаем стоимость вашего сайта', root)
-        self.assertIn('Пожизненная гарантия на код, <span class="pl-rs__acc">1 год бесплатной поддержки</span>.', root)
-        self.assertIn('5,0 ★ в Google\u00a0· 51 отзыв\u00a0· 50+ запущенных проектов', root)
+        self.assertIn('Гарантия <span class="pl-rs__acc">на код</span>.', root)
+        self.assertIn('5,0 ★ в Google\u00a0· 60+ отзывов\u00a0· 50+ запущенных проектов', root)
         self.assertNotIn('data-always="true"', html)
         self.assertNotIn('pl-rs__trust-admin', root)
         self.assertNotIn('Отвечаем в течение 15 минут', root)
@@ -151,7 +154,7 @@ class RozrobkaSajtivPageTests(TestCase):
 
     def test_seo_head(self):
         html = self.client.get('/rozrobka-sajtiv/').content.decode()
-        self.assertIn('Створити сайт під ключ — розробка сайтів від 150 € | PrometeyLabs', html)
+        self.assertIn('Розробка сайтів під ключ у Києві від 150 € | PrometeyLabs', html)
         self.assertIn('150–300 €', html)
         self.assertIn('350–500 €', html)
         self.assertIn('rel="canonical" href="https://www.prometeylabs.com/rozrobka-sajtiv/"', html)
@@ -162,7 +165,7 @@ class RozrobkaSajtivPageTests(TestCase):
         self.assertIn('https://www.prometeylabs.com/static/images/og-image.jpg', html)
         self.assertIn('twitter:card', html)
         self.assertIn('property="og:image"', html)
-        self.assertIn('Ціна і строк у договорі, рік підтримки безкоштовно.', html)
+        self.assertIn('Ціну й строк фіксуємо в договорі.', html)
 
     def test_ru_canonical(self):
         html = self.client.get('/ru/rozrobka-sajtiv/').content.decode()
