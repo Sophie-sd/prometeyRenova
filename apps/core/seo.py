@@ -45,6 +45,8 @@ PAGE_LANGUAGES: dict[str, tuple[str, ...]] = {
     'internet_shop_v2': ALL_LANGS,
     'rozrobka_sajtiv': ('uk', 'ru', 'en'),
     'kontekstna_reklama': ALL_LANGS,
+    # SEO landing is Ukrainian-only. /ru/ and /en/ render noindex and stay out of the sitemap.
+    'seo_prosuvannia': ('uk',),
 }
 
 BLOG_DETAIL = 'blog:blog_detail'
@@ -134,6 +136,11 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
         'Google Ads Setup in Ukraine from €200 | PrometeyLabs',
         'Google Ads setup from €200 and management from €150 a month. Niche and competitor '
         'research, campaign launch and clear reports for businesses in Ukraine.',
+    ),
+    ('seo_prosuvannia', 'uk'): (
+        'SEO-просування сайту в Україні: аудит і звіти | PrometeyLabs',
+        'Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. '
+        'Щомісяця показуємо звіт зі Search Console і GA4. Без обіцянок «топ-1».',
     ),
     ('portfolio', 'uk'): (
         'Портфоліо PrometeyLabs: сайти під ключ для бізнесу',

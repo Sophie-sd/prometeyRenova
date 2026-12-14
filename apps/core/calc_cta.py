@@ -94,6 +94,29 @@ CALC_CTA = {
             'micro': '',
         },
     },
+    # /seo-prosuvannia/: той самий sticky, що в ads. Hero-кнопка на сторінці
+    # українська (Figma); label у словнику потрібен контракту calc_cta.
+    'seo': {
+        'target': '#kr-quiz',
+        'sticky_desktop': True,
+        'sticky_arrow': False,
+        'sticky_event': 'sticky_cta_click',
+        'uk': {
+            'label': 'Отримати розрахунок SEO для вашого сайту',
+            'sticky': 'Розрахуйте вартість онлайн',
+            'micro': '',
+        },
+        'ru': {
+            'label': 'Получить расчёт SEO для вашего сайта',
+            'sticky': 'Рассчитайте стоимость онлайн',
+            'micro': '',
+        },
+        'en': {
+            'label': 'Get an SEO estimate for your website',
+            'sticky': 'Calculate the cost online',
+            'micro': '',
+        },
+    },
     # /kontekstna-reklama/: sticky як на shop — і на десктопі, без стрілки,
     # sticky_cta_click. Ціль — квіз на цій сторінці. Label повторює hero-кнопку.
     'ads': {

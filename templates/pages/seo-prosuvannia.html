@@ -1,0 +1,686 @@
+{% extends 'base.html' %}
+{% load static i18n calc_cta_tags %}
+{# /seo-prosuvannia/ — Figma «СЕО просуваня» (desktop 20:1235, mobile 20:783). Українська версія. #}
+{# [HOLD]: ціни, 8 відповідей FAQ, блок «Кейси» (немає скрінів — не рендеримо). #}
+
+{% block body_attrs %} class="pl-kr-body pl-seo-body" data-modal-source-page="seo-prosuvannia-modal"{% endblock %}
+
+{% block title %}{% trans "SEO-просування сайту в Україні" %}{% endblock %}
+{% block og_title %}{% trans "SEO-просування сайту в Україні" %}{% endblock %}
+
+{% block extra_head %}
+{% include 'components/ads/json_ld.html' %}
+{# FAQPage — лише питання з погодженою відповіддю. Питання з [HOLD] сюди не додаємо. #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Через скільки місяців буде результат від SEO?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті" %}{% endfilter %}"
+      }
+    }
+  ]
+}
+</script>
+<link rel="preload" href="{% static 'fonts/v2/inter-cyrillic.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/v2/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<style nonce="{{ csp_nonce }}">
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url("{% static 'fonts/v2/inter-cyrillic-ext.woff2' %}") format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url("{% static 'fonts/v2/inter-cyrillic.woff2' %}") format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url("{% static 'fonts/v2/inter-latin.woff2' %}") format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+</style>
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=9">
+<link rel="stylesheet" href="{% static 'css/seo-prosuvannia.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
+{% endblock %}
+
+{% block content %}
+<div class="pl-kr pl-seo">
+<section class="pl-kr-section pl-kr-hero pl-seo-hero" aria-labelledby="seo-hero-title">
+            <picture class="pl-kr-bg pl-kr-bg--hero">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-hero@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-hero@2x.webp' %} 2x" width="390" height="998">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-hero@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-hero@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-hero@2x.webp' %} 2x" alt="" width="1440" height="992" loading="eager" fetchpriority="high" aria-hidden="true">
+            </picture>
+            <div class="pl-kr__inner">
+                <div class="pl-kr-hero__copy">
+                    <h1 class="pl-kr-hero__title" id="seo-hero-title">{% trans "SEO-просування сайту в Україні" %}</h1>
+                    <p class="pl-kr-hero__text">{% trans "Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. Щомісяця показуємо звіт зі Search Console і GA4: що зроблено і що змінилось у пошуку. Без обіцянок «топ-1»: результат залежить від ніші, сайту та конкуренції" %}</p>
+                    <ul class="pl-seo-hero__chips">
+                        <li class="pl-seo-hero__chip">
+                            <img src="{% static 'images/seo/seo-icon-tick.svg' %}" alt="" width="24" height="24">
+                            <span>{% trans "Без гарантій «топ-1» — лише чесні прогнози" %}</span>
+                        </li>
+                        <li class="pl-seo-hero__chip">
+                            <img src="{% static 'images/seo/seo-icon-wallet.svg' %}" alt="" width="24" height="24">
+                            <span>{% trans "Безкоштовна консультація перед стартом" %}</span>
+                        </li>
+                        <li class="pl-seo-hero__chip">
+                            <img src="{% static 'images/seo/seo-icon-edit.svg' %}" alt="" width="24" height="24">
+                            <span>{% trans "Звіт зі Search Console і GA4" %}</span>
+                        </li>
+                    </ul>
+                    <p class="pl-kr-hero__trust">
+                        <img src="{% static 'images/kontekstna/google-g.svg' %}" alt="" width="43" height="43">
+                        <span class="pl-kr-hero__trust-copy">
+                            <span class="pl-kr-hero__trust-score">{% trans "5,0 ★ на Google" %}</span>
+                            <span class="pl-kr-hero__trust-count">{% trans "60+ відгуків" %}</span>
+                        </span>
+                    </p>
+                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--hero" href="#kr-quiz" data-calc-cta-hero data-calc-cta="hero" data-calc-page="seo" data-calc-scroll="#kr-quiz"><span>{% trans "Отримати розрахунок SEO для вашого сайту" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
+                    {% calc_cta_sticky 'seo' %}
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-fit pl-seo-fit" aria-labelledby="seo-fit-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-fit-title">{% trans "Кому підходить SEO-просування?" %}</h2>
+                <ul class="pl-kr-grid pl-kr-fit__grid">
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Сайти послуг" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Щоб клієнти знаходили вас у Google за запитами про ваші послуги" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Інтернет-магазини" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Щоб категорії й товари з'являлися в пошуку" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Корпоративні сайти" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Щоб компанію знаходили за назвою та профільними запитами" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Бізнес, якому потрібен довгостроковий потік заявок" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "SEO накопичує трафік, за який не потрібно платити за кожен клік" %}</p>
+                    </li>
+                </ul>
+                <div class="pl-kr-note">
+                    <img class="pl-kr-note__icon" src="{% static 'images/kontekstna/icon-info.svg' %}" alt="" width="46" height="46">
+                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
+                    <h3 class="pl-kr-note__title">{% trans "Коли SEO не підійде?" %}</h3>
+                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
+                    <p class="pl-kr-note__text">{% trans "Якщо заявки потрібні вже цього тижня, SEO не допоможе: результат з'являється за місяці. У такому разі радимо почати з контекстної реклами, а SEO запустити паралельно" %}</p>
+                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--note" href="{% url 'kontekstna_reklama' %}"><span>{% trans "Контекстна реклама" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--call" aria-labelledby="seo-lead-call-title">
+            <picture class="pl-kr-bg pl-kr-bg--call-right">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-call@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-call@2x.webp' %} 2x" width="390" height="650">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-call-right@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-call-right@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-call-right@2x.webp' %} 2x" alt="" width="583" height="607" loading="lazy" aria-hidden="true">
+            </picture>
+            <picture class="pl-kr-bg pl-kr-bg--call-left">
+                <source media="(min-width: 1024px)" srcset="{% static 'images/kontekstna/figma/kr-bg-call-left@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-call-left@2x.webp' %} 2x" width="612" height="607">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-call-left@1x.webp' %}" alt="" width="612" height="607" loading="lazy" aria-hidden="true">
+            </picture>
+            <div class="pl-kr__inner">
+                <div class="pl-kr-lead__box">
+                    <h2 class="pl-kr-lead__title" id="seo-lead-call-title">{% trans "Залиште номер — безкоштовно проконсультуємо" %}</h2>
+                    <p class="pl-kr-lead__text">{% trans "Розкажемо, з чого почати SEO на вашому сайті і чого очікувати за місяці роботи" %}</p>
+                    <button class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead pl-kr-btn--call" type="button" data-modal="call-request-modal" aria-haspopup="dialog"><span>{% trans "Передзвоніть мені" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--call" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-call.svg' %}" alt="" width="19" height="19"></span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-scope" id="seo-scope" aria-labelledby="seo-scope-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-scope-title">{% trans "Що входить у SEO-просування?" %}</h2>
+                <div class="pl-kr-scope__rows">
+                    <ul class="pl-kr-scope__row pl-kr-scope__row--a">
+                        <li class="pl-kr-card pl-kr-scope__card">
+                            <p class="pl-kr-scope__num">01/</p>
+                            <div>
+                                <h3 class="pl-kr-card__title">{% trans "Технічний аудит" %}</h3>
+                                <p class="pl-kr-card__text">{% trans "Перевіряємо швидкість, індексацію та помилки на сайті" %}</p>
+                            </div>
+                        </li>
+                        <li class="pl-kr-card pl-kr-scope__card">
+                            <p class="pl-kr-scope__num">02/</p>
+                            <div>
+                                <h3 class="pl-kr-card__title">{% trans "Семантика" %}</h3>
+                                <p class="pl-kr-card__text">{% trans "Збираємо запити, за якими вас шукають клієнти" %}</p>
+                            </div>
+                        </li>
+                        <li class="pl-kr-card pl-kr-scope__card">
+                            <p class="pl-kr-scope__num">03/</p>
+                            <div>
+                                <h3 class="pl-kr-card__title">{% trans "Структура сторінок і перелінковка" %}</h3>
+                                <p class="pl-kr-card__text">{% trans "Розподіляємо запити по сторінках і з'єднуємо їх посиланнями" %}</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="pl-kr-scope__row pl-kr-scope__row--b">
+                        <li class="pl-kr-card pl-kr-scope__card">
+                            <p class="pl-kr-scope__num">04/</p>
+                            <div>
+                                <h3 class="pl-kr-card__title">{% trans "Контент" %}</h3>
+                                <p class="pl-kr-card__text">{% trans "Оптимізуємо наявні тексти та готуємо нові" %}</p>
+                            </div>
+                        </li>
+                        <li class="pl-kr-card pl-kr-scope__card">
+                            <p class="pl-kr-scope__num">05/</p>
+                            <div>
+                                <h3 class="pl-kr-card__title">{% trans "Посилання" %}</h3>
+                                <p class="pl-kr-card__text">{% trans "Нарощуємо посилальний профіль" %}</p>
+                            </div>
+                        </li>
+                        <li class="pl-kr-card pl-kr-scope__card pl-kr-scope__card--glow">
+                            <img class="pl-kr-scope__glow" src="{% static 'images/kontekstna/figma/kr-glow-scope06@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-glow-scope06@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-glow-scope06@2x.webp' %} 2x" alt="" width="530" height="207" loading="lazy" aria-hidden="true">
+                            <p class="pl-kr-scope__num">06/</p>
+                            <div>
+                                <h3 class="pl-kr-card__title">{% trans "Щомісячний звіт" %}</h3>
+                                <p class="pl-kr-card__text">{% trans "Показуємо дані зі Search Console і GA4" %}</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-together pl-seo-together" aria-labelledby="seo-site-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-site-title">{% trans "Сайт і SEO — від однієї команди" %}</h2>
+                <p class="pl-kr-section__lead">{% trans "Сайти PrometeyLabs створюємо з технічним SEO, тому після запуску їх не потрібно «лікувати». Якщо сайт уже є — навіть якщо його робили не ми — внесемо правки в поточний сайт самостійно" %}</p>
+                <ul class="pl-kr-grid pl-kr-together__grid">
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Сайти від PrometeyLabs" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Технічне SEO закладене в розробку" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Сайти інших студій" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Проводимо аудит і самостійно вносимо правки в поточний сайт" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Інтернет-магазини" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Категорії, фільтри, картки товарів і розмітка Product" %}</p>
+                    </li>
+                </ul>
+                <div class="pl-seo-ctas">
+                    <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="{% url 'rozrobka_sajtiv' %}"><span>{% trans "Розробка сайтів" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
+                    <a class="pl-kr-btn pl-kr-btn--light pl-kr-btn--next" href="{% url 'internet_shop_v2' %}"><span>{% trans "Створення інтернет-магазину" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/seo/seo-icon-arrow-orange.svg' %}" alt="" width="18" height="12"></span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--audit" aria-labelledby="seo-lead-audit-title">
+            <picture class="pl-kr-bg pl-kr-bg--audit">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-audit@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-audit@2x.webp' %} 2x" width="390" height="396">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-audit@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-audit@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-audit@2x.webp' %} 2x" alt="" width="1358" height="786" loading="lazy" aria-hidden="true">
+            </picture>
+            <div class="pl-kr__inner">
+                <div class="pl-kr-lead__box">
+                    <h2 class="pl-kr-lead__title" id="seo-lead-audit-title">{% trans "Безкоштовний аналіз ніші та конкурентів" %}</h2>
+                    <p class="pl-kr-lead__text">{% trans "Покажемо, за якими запитами вас шукають клієнти та хто з конкурентів уже в топі пошуку" %}</p>
+                    <button class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" type="button" data-modal="call-request-modal" aria-haspopup="dialog">{% trans "Отримати аналіз" %}</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-seo-mix" aria-labelledby="seo-mix-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-mix-title">{% trans "SEO і реклама разом" %}</h2>
+                <ul class="pl-kr-grid pl-seo-mix__grid">
+                    <li class="pl-kr-card pl-kr-more__card">
+                        <h3 class="pl-kr-card__title">{% trans "Google Ads" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Швидкий трафік. Ви платите за кліки" %}</span></p>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'kontekstna_reklama' %}">{% trans "Детальніше" %}</a>
+                    </li>
+                    <li class="pl-kr-card pl-kr-more__card">
+                        <h3 class="pl-kr-card__title">{% trans "SEO" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Довгий результат. Трафік без оплати за клік" %}</span></p>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="#seo-scope">{% trans "Детальніше" %}</a>
+                    </li>
+                </ul>
+                <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="{% url 'kontekstna_reklama' %}"><span>{% trans "Контекстна реклама" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-steps" aria-labelledby="seo-steps-title">
+            <picture class="pl-kr-bg pl-kr-bg--steps">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-steps@2x.webp' %} 2x" width="390" height="1017">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-steps@2x.webp' %} 2x" alt="" width="1440" height="734" loading="lazy" aria-hidden="true">
+            </picture>
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-steps-title">{% trans "Як ми працюємо" %}</h2>
+                <ol class="pl-kr-steps__list">
+                    <li class="pl-kr-steps__item">
+                        <h3 class="pl-kr-steps__title">{% trans "Заявка" %}</h3>
+                        <p class="pl-kr-steps__text">{% trans "Проходите короткий тест або залишаєте номер" %}</p>
+                    </li>
+                    <li class="pl-kr-steps__item">
+                        <h3 class="pl-kr-steps__title">{% trans "Консультація" %}</h3>
+                        <p class="pl-kr-steps__text">{% trans "Безкоштовно обговорюємо ваш сайт, нішу й цілі" %}</p>
+                    </li>
+                    <li class="pl-kr-steps__item">
+                        <h3 class="pl-kr-steps__title">{% trans "Аудит і план" %}</h3>
+                        <p class="pl-kr-steps__text">{% trans "Проводимо аудит сайту й складаємо план робіт" %}</p>
+                    </li>
+                    <li class="pl-kr-steps__item">
+                        <h3 class="pl-kr-steps__title">{% trans "Роботи щомісяця" %}</h3>
+                        <p class="pl-kr-steps__text">{% trans "Технічні правки, контент, посилання" %}</p>
+                    </li>
+                    <li class="pl-kr-steps__item">
+                        <h3 class="pl-kr-steps__title">{% trans "Звіт" %}</h3>
+                        <p class="pl-kr-steps__text">{% trans "Показуємо, що зроблено та як змінилися позиції, кліки й заявки" %}</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--mess" aria-labelledby="seo-messenger-title">
+            <div class="pl-kr__inner">
+                <div class="pl-kr-lead__box">
+                    <h2 class="pl-kr-lead__title" id="seo-messenger-title">{% trans "Зручніше в месенджері?" %}</h2>
+                    <p class="pl-kr-lead__text">{% trans "Напишіть нам — відповімо й безкоштовно проконсультуємо щодо вашого сайту" %}</p>
+                    <a class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" href="https://t.me/prometeylabs" target="_blank" rel="noopener">{% trans "Написати в Telegram" %}</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-clear pl-seo-clear" aria-labelledby="seo-clear-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-clear-title">{% trans "Звіти й гарантії" %}</h2>
+                <ul class="pl-kr-grid pl-kr-clear__grid">
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Доступ — у вас" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Search Console і GA4 залишаються у вашій власності" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Щомісячний звіт" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Покази, кліки, позиції, заявки, що зроблено й план на наступний місяць" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Чесна динаміка" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Показуємо зміни по місяцях без вигаданих термінів" %}</p>
+                    </li>
+                </ul>
+                <div class="pl-kr-note">
+                    <span class="pl-kr-note__iconbox"><img class="pl-kr-note__icon" src="{% static 'images/kontekstna/figma/kr-icon-question.svg' %}" alt="" width="41" height="41" aria-hidden="true"></span>
+                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
+                    <h3 class="pl-kr-note__title">{% trans "Чого ми не обіцяємо?" %}</h3>
+                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
+                    <p class="pl-kr-note__text">{% trans "Не обіцяємо «топ-1» і конкретні строки: ніхто не може гарантувати перше місце в Google. Результат залежить від ніші, стану сайту й конкуренції" %}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-price pl-seo-price" aria-labelledby="seo-price-title">
+            <div class="pl-kr__inner">
+                <div class="pl-kr-price__head">
+                    <h2 class="pl-kr-section__title" id="seo-price-title">{% trans "Вартість" %}</h2>
+                </div>
+                <div class="pl-kr-price__cards">
+                    <article class="pl-kr-card pl-kr-price__card">
+                        <div class="pl-kr-price__top">
+                            <h3 class="pl-kr-price__name">{% trans "Аудит і стратегія" %}</h3>
+                            {# [HOLD] ціна аудиту — чекаємо від Софії #}
+                            <p class="pl-kr-price__cost"><span class="pl-kr-price__sum">від [HOLD] €</span></p>
+                        </div>
+                        <p class="pl-kr-price__text">{% trans "Разова робота: аудит сайту, семантика, план" %}</p>
+                    </article>
+                    <article class="pl-kr-card pl-kr-price__card">
+                        <div class="pl-kr-price__top">
+                            <h3 class="pl-kr-price__name">{% trans "Ведення SEO" %}</h3>
+                            {# [HOLD] ціна ведення — чекаємо від Софії #}
+                            <p class="pl-kr-price__cost"><span class="pl-kr-price__sum">від [HOLD] €</span><span class="pl-kr-price__per">{% trans "/міс" %}</span></p>
+                        </div>
+                        <p class="pl-kr-price__text">{% trans "Щомісячні роботи та звіт" %}</p>
+                    </article>
+                </div>
+                <p class="pl-kr-price__note pl-seo-price__note">{% trans "*Точну суму надішлемо після короткого тесту" %}</p>
+                <div class="pl-kr-note pl-seo-factors">
+                    <img class="pl-kr-note__icon" src="{% static 'images/kontekstna/icon-info.svg' %}" alt="" width="46" height="46">
+                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
+                    <h3 class="pl-kr-note__title">{% trans "Від чого залежить вартість?" %}</h3>
+                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
+                    <ul class="pl-seo-factors__list">
+                        <li class="pl-seo-factors__item">{% trans "Тип сайту" %}</li>
+                        <li class="pl-seo-factors__item">{% trans "Кількість сторінок і мов" %}</li>
+                        <li class="pl-seo-factors__item">{% trans "Обсяг контенту" %}</li>
+                        <li class="pl-seo-factors__item">{% trans "Технічний стан сайту" %}</li>
+                        <li class="pl-seo-factors__item">{% trans "Конкуренція у вашій ніші" %}</li>
+                    </ul>
+                </div>
+                <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="#kr-quiz" data-calc-cta="price" data-calc-page="seo" data-calc-scroll="#kr-quiz"><span>{% trans "Отримати розрахунок вартості" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--calc" id="kr-lead-calc" aria-labelledby="seo-lead-calc-title">
+            <picture class="pl-kr-bg pl-kr-bg--calc">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-calc@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-calc@2x.webp' %} 2x" width="390" height="324">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-calc@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-calc@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-calc@2x.webp' %} 2x" alt="" width="1440" height="947" loading="lazy" aria-hidden="true">
+            </picture>
+            <div class="pl-kr__inner">
+                <div class="pl-kr-lead__box">
+                    <h2 class="pl-kr-lead__title" id="seo-lead-calc-title">{% trans "Отримайте розрахунок вартості" %}</h2>
+                    <p class="pl-kr-lead__text">{% trans "Відповісте на 5 питань за хвилину — надішлемо розрахунок і безкоштовно проконсультуємо" %}</p>
+                    <div class="pl-kr-lead__cta">
+                        <a class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" href="#kr-quiz" data-calc-cta="calc" data-calc-page="seo" data-calc-scroll="#kr-quiz">{% trans "Отримати розрахунок вартості" %}</a>
+                        <p class="pl-kr-micro">{% trans "5 питань · близько 1 хвилини" %}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {# «Кейси» (Figma 20:1678) не рендеримо: у макеті заглушки «Скрін кабінету». [HOLD] #}
+
+        {% trans "Читати повністю" as review_more %}
+        {% trans "Згорнути" as review_less %}
+        <section class="pl-rs-blocks" id="rs-reviews" aria-labelledby="pl-rs-reviews-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-rs-blocks__h2 pl-rs-reviews__title" id="pl-rs-reviews-title">
+                    <span>{% trans "Відгуки клієнтів на Google" %}</span>
+                    <img src="{% static 'img/rozrobka-figma/rs-google-g.svg' %}" alt="" width="50" height="51">
+                </h2>
+                <div class="pl-rs-reviews__rating pl-kr-rating">
+                    <span class="pl-rs-reviews__score">{% trans "5,0" %}</span>
+                    <img src="{% static 'img/rozrobka-figma/rs-stars-5-large.svg' %}" alt="{% trans '5 зірок' %}" width="143" height="27">
+                    <span class="pl-rs-reviews__meta">{% trans "60+ відгуків на Google, станом на грудень 2026" %}</span>
+                    <ul class="pl-kr-rating__avatars" aria-hidden="true">
+                        <li class="pl-kr-rating__avatar"><img src="{% static 'images/kontekstna/figma/kr-avatar-01-rabbit@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-avatar-01-rabbit@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-avatar-01-rabbit@2x.webp' %} 2x" width="50" height="50" alt="" loading="lazy"></li>
+                        <li class="pl-kr-rating__avatar"><span aria-hidden="true">{% trans "Р" context "kr" %}</span></li>
+                        <li class="pl-kr-rating__avatar"><img src="{% static 'images/kontekstna/figma/kr-avatar-05-bs@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-avatar-05-bs@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-avatar-05-bs@2x.webp' %} 2x" width="50" height="50" alt="" loading="lazy"></li>
+                        <li class="pl-kr-rating__avatar"><span aria-hidden="true">{% trans "Т" context "kr" %}</span></li>
+                        <li class="pl-kr-rating__avatar"><img src="{% static 'images/kontekstna/figma/kr-avatar-07-speak-up@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-avatar-07-speak-up@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-avatar-07-speak-up@2x.webp' %} 2x" width="50" height="50" alt="" loading="lazy"></li>
+                        <li class="pl-kr-rating__avatar pl-kr-rating__avatar--count"><span aria-hidden="true">49+</span></li>
+                    </ul>
+                </div>
+                <div class="pl-rs-reviews__track">
+                    <article class="pl-rs-review">
+                        <header class="pl-rs-review__head">
+                            <p class="pl-rs-review__name">{% trans "Аня Малишевська" context "kr" %}</p>
+                            <img src="{% static 'img/rozrobka-figma/rs-stars-5-small.svg' %}" alt="" width="74" height="14">
+                            <img class="pl-rs-review__g" src="{% static 'img/rozrobka-figma/rs-google-g.svg' %}" alt="{% trans 'Google' %}" width="16" height="16">
+                        </header>
+                        <p class="pl-rs-review__text" id="pl-rs-review-text-1">{{ rs_review_bodies.0 }}</p>
+                        <button type="button" class="pl-rs-review__more" hidden aria-expanded="false" aria-controls="pl-rs-review-text-1" data-pl-rs-review-more>
+                            <span class="pl-rs-review__more-full">{{ review_more }}</span>
+                            <span class="pl-rs-review__more-short">{{ review_less }}</span>
+                        </button>
+                    </article>
+                    <article class="pl-rs-review">
+                        <header class="pl-rs-review__head">
+                            <p class="pl-rs-review__name">{% trans "Роман Чмир" context "kr" %}</p>
+                            <img src="{% static 'img/rozrobka-figma/rs-stars-5-small.svg' %}" alt="" width="74" height="14">
+                            <img class="pl-rs-review__g" src="{% static 'img/rozrobka-figma/rs-google-g.svg' %}" alt="{% trans 'Google' %}" width="16" height="16">
+                        </header>
+                        <p class="pl-rs-review__text" id="pl-rs-review-text-2">{{ rs_review_bodies.1 }}</p>
+                        <button type="button" class="pl-rs-review__more" hidden aria-expanded="false" aria-controls="pl-rs-review-text-2" data-pl-rs-review-more>
+                            <span class="pl-rs-review__more-full">{{ review_more }}</span>
+                            <span class="pl-rs-review__more-short">{{ review_less }}</span>
+                        </button>
+                    </article>
+                    <article class="pl-rs-review">
+                        <header class="pl-rs-review__head">
+                            <p class="pl-rs-review__name">{% trans "Одінцова Саша" context "kr" %}</p>
+                            <img src="{% static 'img/rozrobka-figma/rs-stars-5-small.svg' %}" alt="" width="74" height="14">
+                            <img class="pl-rs-review__g" src="{% static 'img/rozrobka-figma/rs-google-g.svg' %}" alt="{% trans 'Google' %}" width="16" height="16">
+                        </header>
+                        <p class="pl-rs-review__text" id="pl-rs-review-text-3">{{ rs_review_bodies.2 }}</p>
+                        <button type="button" class="pl-rs-review__more" hidden aria-expanded="false" aria-controls="pl-rs-review-text-3" data-pl-rs-review-more>
+                            <span class="pl-rs-review__more-full">{{ review_more }}</span>
+                            <span class="pl-rs-review__more-short">{{ review_less }}</span>
+                        </button>
+                    </article>
+                    <article class="pl-rs-review">
+                        <header class="pl-rs-review__head">
+                            <p class="pl-rs-review__name">{% trans "Tania Tanysha" context "kr" %}</p>
+                            <img src="{% static 'img/rozrobka-figma/rs-stars-5-small.svg' %}" alt="" width="74" height="14">
+                            <img class="pl-rs-review__g" src="{% static 'img/rozrobka-figma/rs-google-g.svg' %}" alt="{% trans 'Google' %}" width="16" height="16">
+                        </header>
+                        <p class="pl-rs-review__text" id="pl-rs-review-text-4">{{ rs_review_bodies.3 }}</p>
+                        <button type="button" class="pl-rs-review__more" hidden aria-expanded="false" aria-controls="pl-rs-review-text-4" data-pl-rs-review-more>
+                            <span class="pl-rs-review__more-full">{{ review_more }}</span>
+                            <span class="pl-rs-review__more-short">{{ review_less }}</span>
+                        </button>
+                    </article>
+                    <article class="pl-rs-review">
+                        <header class="pl-rs-review__head">
+                            <p class="pl-rs-review__name">{% trans "Денис Черкашин" context "kr" %}</p>
+                            <img src="{% static 'img/rozrobka-figma/rs-stars-5-small.svg' %}" alt="" width="74" height="14">
+                            <img class="pl-rs-review__g" src="{% static 'img/rozrobka-figma/rs-google-g.svg' %}" alt="{% trans 'Google' %}" width="16" height="16">
+                        </header>
+                        <p class="pl-rs-review__text" id="pl-rs-review-text-5">{{ rs_review_bodies.4 }}</p>
+                        <button type="button" class="pl-rs-review__more" hidden aria-expanded="false" aria-controls="pl-rs-review-text-5" data-pl-rs-review-more>
+                            <span class="pl-rs-review__more-full">{{ review_more }}</span>
+                            <span class="pl-rs-review__more-short">{{ review_less }}</span>
+                        </button>
+                    </article>
+                    <article class="pl-rs-review">
+                        <header class="pl-rs-review__head">
+                            <p class="pl-rs-review__name">{% trans "Аня" context "kr" %}</p>
+                            <img src="{% static 'img/rozrobka-figma/rs-stars-5-small.svg' %}" alt="" width="74" height="14">
+                            <img class="pl-rs-review__g" src="{% static 'img/rozrobka-figma/rs-google-g.svg' %}" alt="{% trans 'Google' %}" width="16" height="16">
+                        </header>
+                        <p class="pl-rs-review__text" id="pl-rs-review-text-6">{{ rs_review_bodies.5 }}</p>
+                        <button type="button" class="pl-rs-review__more" hidden aria-expanded="false" aria-controls="pl-rs-review-text-6" data-pl-rs-review-more>
+                            <span class="pl-rs-review__more-full">{{ review_more }}</span>
+                            <span class="pl-rs-review__more-short">{{ review_less }}</span>
+                        </button>
+                    </article>
+                </div>
+                <a class="pl-rs-blocks__cta" href="https://maps.google.com/?cid=14470082583700063662" target="_blank" rel="noopener noreferrer">
+                    <span>{% trans "Усі відгуки на Google" %}</span>
+                    <img src="{% static 'img/rozrobka-figma/rs-arrow-right.svg' %}" alt="" width="18" height="12">
+                </a>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-lead pl-kr-lead--format" aria-labelledby="seo-lead-callback-title">
+            <picture class="pl-kr-bg pl-kr-bg--format">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-format@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-format@2x.webp' %} 2x" width="390" height="485">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-format@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-format@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-format@2x.webp' %} 2x" alt="" width="1436" height="810" loading="lazy" aria-hidden="true">
+            </picture>
+            <div class="pl-kr__inner">
+                <div class="pl-kr-lead__box">
+                    <h2 class="pl-kr-lead__title" id="seo-lead-callback-title">{% trans "Замовте зворотний дзвінок" %}</h2>
+                    <p class="pl-kr-lead__text">{% trans "Залиште номер — передзвонимо й відповімо на ваші питання" %}</p>
+                    <button class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--lead" type="button" data-modal="call-request-modal" aria-haspopup="dialog">{% trans "Замовити дзвінок" %}</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-faq" aria-labelledby="seo-faq-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-faq-title">{% trans "Часті питання про SEO-просування" %}</h2>
+                <div class="pl-kr-faq__list">
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Скільки коштує SEO-просування сайту?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Через скільки місяців буде результат від SEO?" %}</summary>
+                        <p class="pl-kr-faq__a">{% trans "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті" %}</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Чи гарантуєте топ-1 у Google?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Що входить у SEO-просування?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Чим SEO відрізняється від Google Ads?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Чи можна просувати сайт, зроблений не у вас?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Чим відрізняється SEO для інтернет-магазину?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Які звіти я отримуватиму?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                    <details class="pl-kr-faq__item">
+                        <summary class="pl-kr-faq__q">{% trans "Чи допоможе SEO потрапити у відповіді ШІ?" %}</summary>
+                        <p class="pl-kr-faq__a">[HOLD]</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="pl-kr-section" aria-labelledby="seo-more-title">
+            <div class="pl-kr__inner">
+                <h2 class="pl-kr-section__title" id="seo-more-title">{% trans "Інші послуги" %}</h2>
+                <ul class="pl-kr-grid pl-kr-more__grid">
+                    <li class="pl-kr-card pl-kr-more__card">
+                        <h3 class="pl-kr-card__title">{% trans "Контекстна реклама Google Ads" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Налаштування й ведення реклами в пошуку Google" %}</span></p>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'kontekstna_reklama' %}">{% trans "Детальніше" %}</a>
+                    </li>
+                    <li class="pl-kr-card pl-kr-more__card">
+                        <h3 class="pl-kr-card__title">{% trans "Реклама інтернет-магазину" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Merchant Center, товарний фід, Shopping і Performance Max" %}</span></p>
+                        {# Сторінки ще немає в main (PR #34) — поки без посилання. #}
+                        <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
+                    </li>
+                    <li class="pl-kr-card pl-kr-more__card">
+                        <h3 class="pl-kr-card__title">{% trans "Маркетингова агенція" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Реклама й сайт в одній команді" %}</span></p>
+                        {# Сторінки маркетингової агенції на сайті немає — поки без посилання. #}
+                        <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
+                    </li>
+                    <li class="pl-kr-card pl-kr-more__card">
+                        <h3 class="pl-kr-card__title">{% trans "Розробка сайтів" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Сайти й інтернет-магазини під ключ" %}</span></p>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'rozrobka_sajtiv' %}">{% trans "Детальніше" %}</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="pl-kr-section pl-kr-lead pl-kr-quiz-band" id="kr-quiz" aria-labelledby="seo-quiz-title">
+            <picture class="pl-kr-bg pl-kr-bg--quiz">
+                <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-quiz@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-quiz@2x.webp' %} 2x" width="390" height="358">
+                <img src="{% static 'images/kontekstna/figma/kr-bg-quiz@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-quiz@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-quiz@2x.webp' %} 2x" alt="" width="1439" height="973" loading="lazy" aria-hidden="true">
+            </picture>
+            <div class="pl-kr__inner">
+                <div class="pl-kr-lead__box">
+                    <h2 class="pl-kr-lead__title" id="seo-quiz-title">{% trans "Отримайте розрахунок вартості" %}</h2>
+                    <p class="pl-kr-lead__text">{% trans "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок" %}</p>
+                    <div class="pl-kr-lead__cta">
+                        <a class="pl-kr-btn pl-kr-btn--light pl-kr-btn--lead" href="#kr-quiz" data-kr-start data-calc-cta="quiz" data-calc-page="seo">{% trans "Почати тест" %}</a>
+                        <p class="pl-kr-micro">{% trans "5 питань · близько 1 хвилини" %}</p>
+                    </div>
+                </div>
+                <div class="pl-kr-quiz" data-kr-quiz>
+                    <div class="pl-kr-quiz__card">
+                    <form id="kr-quiz-form" method="post" action="{% url 'form_submit' %}" data-form-type="site_request" data-kr-prefix="SEO-просування">
+                        {% csrf_token %}
+                        <input type="hidden" name="form_type" value="site_request">
+                        <input type="hidden" name="source_page" value="seo-prosuvannia">
+                        <input type="hidden" name="details" id="kr-quiz-details" value="">
+                        <div class="pl-kr-quiz__progress" data-kr-progress>
+                            <div class="pl-kr-quiz__track" aria-hidden="true">
+                                <span class="pl-kr-quiz__bar" data-kr-bar data-progress="1"></span>
+                            </div>
+                            <p class="pl-kr-quiz__step-label" data-kr-step-label>{% trans "Крок" %} <span data-kr-step>1</span>/5</p>
+                        </div>
+
+                        <div class="pl-kr-quiz__stage">
+                        <div class="pl-kr-quiz__step" data-step="1">
+                            <p class="pl-kr-quiz__question">{% trans "Що потрібно рекламувати?" %}</p>
+                            <div class="pl-kr-quiz__options">
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="services"><span>{% trans "Послуги" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="shop"><span>{% trans "Інтернет-магазин" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="b2b"><span>{% trans "B2B-продукт або послугу для компаній" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="landing"><span>{% trans "Один продукт або лендинг" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="other"><span>{% trans "Інше" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            </div>
+                        </div>
+
+                        <div class="pl-kr-quiz__step" data-step="2" hidden>
+                            <p class="pl-kr-quiz__question">{% trans "Що зараз із рекламою в Google?" %}</p>
+                            <div class="pl-kr-quiz__options">
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="first"><span>{% trans "Запускаємо вперше" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="weak"><span>{% trans "Реклама йде, але заявок мало або вони дорогі" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="paused"><span>{% trans "Акаунт є, але реклама на паузі" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="manage"><span>{% trans "Потрібне лише ведення наявних кампаній" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            </div>
+                        </div>
+
+                        <div class="pl-kr-quiz__step" data-step="3" hidden>
+                            <p class="pl-kr-quiz__question">{% trans "Чи є сайт, куди вести рекламу?" %}</p>
+                            <div class="pl-kr-quiz__options">
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="ok"><span>{% trans "Так, і він приводить заявки" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="old"><span>{% trans "Є, але застарілий або повільний" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="none"><span>{% trans "Сайту немає" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            </div>
+                        </div>
+
+                        <div class="pl-kr-quiz__step" data-step="4" hidden>
+                            <p class="pl-kr-quiz__question">{% trans "Де ваші клієнти?" %}</p>
+                            <div class="pl-kr-quiz__options">
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="city"><span>{% trans "В одному місті" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="cities"><span>{% trans "У кількох містах" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="ua"><span>{% trans "По всій Україні" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="world"><span>{% trans "В інших країнах" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            </div>
+                        </div>
+
+                        <div class="pl-kr-quiz__step" data-step="5" hidden>
+                            <p class="pl-kr-quiz__question">{% trans "Який місячний бюджет на рекламу в Google ви розглядаєте, без вартості наших послуг?" %}</p>
+                            <div class="pl-kr-quiz__options">
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="10"><span>{% trans "До 10 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="30"><span>{% trans "10 000–30 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="50"><span>{% trans "30 000–50 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="more"><span>{% trans "Понад 50 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="ask"><span>{% trans "Не знаю, порадьте" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            </div>
+                        </div>
+                        </div>
+
+                        <div class="pl-kr-quiz__step" data-step="contact" hidden>
+                            <p class="pl-kr-quiz__question">{% trans "Майже готово!" %}</p>
+                            <p class="pl-kr-quiz__note" data-kr-site-note hidden>{% trans "Можемо також створити або оновити сторінку під вашу рекламу." %}</p>
+                            <div class="pl-kr-quiz__fields">
+                                <div class="pl-kr-quiz__field">
+                                    <label class="pl-kr-quiz__label" for="kr-quiz-name">{% trans "Ваше імʼя" %}</label>
+                                    <div class="pl-kr-quiz__control">
+                                        <svg class="pl-kr-quiz__icon" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="9" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 15.5c.8-2.6 2.8-4 5.5-4s4.7 1.4 5.5 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                        <input class="pl-kr-quiz__input" id="kr-quiz-name" name="name" type="text" autocomplete="given-name" inputmode="text" placeholder="{% trans 'Імʼя' %}">
+                                    </div>
+                                </div>
+                                <div class="pl-kr-quiz__field">
+                                    <label class="pl-kr-quiz__label" for="kr-quiz-phone">{% trans "Телефон" %} <span class="pl-kr-quiz__req" aria-hidden="true">*</span></label>
+                                    <div class="pl-kr-quiz__control">
+                                        <svg class="pl-kr-quiz__icon" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M6.2 2.8h2l.6 2.2-1.2.8a8 8 0 0 0 3.6 3.6l.8-1.2 2.2.6v2a1.4 1.4 0 0 1-1.5 1.4A11 11 0 0 1 4.8 4.3 1.4 1.4 0 0 1 6.2 2.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                                        <input class="pl-kr-quiz__input" id="kr-quiz-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" placeholder="{% trans 'Номер телефону' %}">
+                                    </div>
+                                </div>
+                                <button class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--block" type="submit">{% trans "Отримати розрахунок" %}</button>
+                            </div>
+                        </div>
+
+                        <div class="pl-kr-quiz__nav" data-kr-nav>
+                            <button class="pl-kr-btn pl-kr-btn--outline pl-kr-quiz__prev pl-kr-quiz__prev--slot" type="button" data-kr-prev aria-label="{% trans 'Назад' %}" aria-hidden="true" tabindex="-1">←</button>
+                            <button class="pl-kr-btn pl-kr-btn--outline" type="button" data-kr-skip>{% trans "Пропустити" %}</button>
+                            <button class="pl-kr-btn pl-kr-btn--accent pl-kr-quiz__next" type="button" data-kr-next disabled><span>{% trans "Далі" %}</span><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12" aria-hidden="true"></button>
+                        </div>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/kontekstna-quiz.js' %}?v=6" nonce="{{ csp_nonce }}" defer></script>
+<script src="{% static 'js/components/reviews-collapse.js' %}?v=1" nonce="{{ csp_nonce }}" defer></script>
+{% endblock %}

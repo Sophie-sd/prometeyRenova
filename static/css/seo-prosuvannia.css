@@ -1,0 +1,214 @@
+/* /seo-prosuvannia/ — page-specific layout (Figma «СЕО просуваня»: desktop 20:1235, mobile 20:783).
+   Loaded after kontekstna-reklama.css. Shared pl-kr-* rules stay there.
+   Colors come from .pl-kr variables. No new hex colours, no important-flags. */
+
+.pl-seo .pl-kr-hero__title,
+.pl-seo .pl-kr-section__title,
+.pl-seo .pl-kr-lead__title,
+.pl-seo .pl-kr-card__title,
+.pl-seo .pl-kr-card__text,
+.pl-seo .pl-kr-note__title,
+.pl-seo .pl-kr-note__text,
+.pl-seo .pl-kr-faq__q {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* ---------- Hero: three benefit chips ---------- */
+
+.pl-seo-hero .pl-kr-hero__copy {
+    width: min(1167px, 100%);
+}
+
+.pl-seo-hero .pl-kr-hero__text {
+    max-width: 637px;
+}
+
+.pl-seo-hero__chips {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pl-seo-hero__chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--pl-stroke-strong);
+    border-radius: var(--kr-radius);
+    background: var(--pl-grad);
+    color: var(--pl-text);
+    font-size: 16px;
+    line-height: normal;
+    letter-spacing: -0.03em;
+    text-align: left;
+}
+
+.pl-seo-hero__chip img {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    max-width: none;
+}
+
+.pl-seo-hero__chip span {
+    min-width: 0;
+}
+
+/* ---------- «Сайт і SEO»: two buttons in a row ---------- */
+
+.pl-seo-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: var(--pl-head-gap);
+}
+
+.pl-kr-together .pl-seo-ctas .pl-kr-btn {
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0;
+}
+
+/* ---------- «SEO і реклама разом» ---------- */
+
+.pl-seo-mix__grid {
+    grid-template-columns: 1fr;
+}
+
+.pl-seo-mix .pl-kr-card__title {
+    color: var(--pl-acc);
+}
+
+.pl-seo-mix > .pl-kr__inner > .pl-kr-btn--next {
+    justify-content: space-between;
+    width: 100%;
+    margin-top: var(--pl-head-gap);
+}
+
+/* ---------- Price ---------- */
+
+.pl-seo-price__note {
+    color: var(--pl-acc);
+    font-size: 14px;
+}
+
+.pl-seo-factors__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pl-seo-factors__item {
+    position: relative;
+    min-width: 0;
+    padding-left: 24px;
+    color: var(--pl-text);
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+/* Tick drawn with borders: no image, colour from the accent variable. */
+.pl-seo-factors__item::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    width: 6px;
+    height: 11px;
+    border-right: 2px solid var(--pl-acc);
+    border-bottom: 2px solid var(--pl-acc);
+    transform: rotate(45deg);
+}
+
+/* Narrow phones (320–389): tighter chips and titles stay inside the frame. */
+@media (max-width: 389px) {
+    .pl-seo-hero__chip {
+        font-size: 14px;
+    }
+
+    .pl-seo .pl-kr-section__title,
+    .pl-seo .pl-kr-lead__title {
+        font-size: 30px;
+    }
+
+    .pl-seo .pl-kr-hero__title {
+        font-size: 30px;
+    }
+}
+
+@media (min-width: 768px) {
+    .pl-seo-ctas {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .pl-kr-together .pl-seo-ctas .pl-kr-btn {
+        width: auto;
+    }
+
+    .pl-seo-mix > .pl-kr__inner > .pl-kr-btn--next {
+        width: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .pl-seo-hero .pl-kr-hero__title {
+        max-width: 620px;
+    }
+
+    .pl-seo-hero__chips {
+        flex-direction: row;
+        justify-content: center;
+        width: auto;
+    }
+
+    .pl-seo-hero__chip {
+        flex: 0 1 246px;
+        align-items: flex-start;
+        font-size: 14px;
+    }
+
+    .pl-seo-fit .pl-kr-section__title { max-width: 620px; }
+
+    .pl-seo-together .pl-kr-section__title { max-width: 815px; }
+
+    .pl-seo-together .pl-kr-section__lead { max-width: 545px; }
+
+    .pl-seo-mix__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .pl-seo-clear .pl-kr-section__title { max-width: none; }
+
+    .pl-seo-clear .pl-kr-clear__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pl-seo-factors .pl-kr-note__title {
+        flex: 0 0 auto;
+    }
+
+    .pl-seo-factors__list {
+        flex: 1 1 auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 24px;
+    }
+
+    .pl-seo-factors__item {
+        font-size: 14px;
+    }
+}
