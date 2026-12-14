@@ -45,8 +45,8 @@ PAGE_LANGUAGES: dict[str, tuple[str, ...]] = {
     'internet_shop_v2': ALL_LANGS,
     'rozrobka_sajtiv': ('uk', 'ru', 'en'),
     'kontekstna_reklama': ALL_LANGS,
-    # Shopping landing is Ukrainian-only. /ru/ and /en/ render noindex and stay out of the sitemap.
-    'reklama_internet_magazynu': ('uk',),
+    # Shopping landing: ru/en are translated (2026-12-14), all three are indexable.
+    'reklama_internet_magazynu': ALL_LANGS,
 }
 
 BLOG_DETAIL = 'blog:blog_detail'
@@ -140,6 +140,14 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
     ('reklama_internet_magazynu', 'uk'): (
         'Реклама інтернет-магазину в Google Shopping | PrometeyLabs',
         'Налаштовуємо Google Shopping і Performance Max для інтернет-магазину: від 200 €, супровід від 150 €/міс. Merchant Center, товарний фід і запуск за 3 робочі дні.',
+    ),
+    ('reklama_internet_magazynu', 'ru'): (
+        'Реклама интернет-магазина в Google Shopping | PrometeyLabs',
+        'Настраиваем Google Shopping и Performance Max для интернет-магазина: от 200 €, ведение от 150 €/мес. Merchant Center, товарный фид и запуск за 3 рабочих дня.',
+    ),
+    ('reklama_internet_magazynu', 'en'): (
+        'Google Shopping Ads for Online Stores | PrometeyLabs',
+        'Google Shopping and Performance Max setup for online stores from €200, management from €150/mo. Merchant Center, product feed and launch in 3 business days.',
     ),
     ('portfolio', 'uk'): (
         'Портфоліо PrometeyLabs: сайти під ключ для бізнесу',

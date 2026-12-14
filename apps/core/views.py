@@ -312,7 +312,7 @@ class KontekstnaReklamaView(BasePageView):
 
 
 class ReklamaInternetMagazynuView(BasePageView):
-    """Посадкова Google Shopping і Performance Max. Індексується лише українська версія."""
+    """Посадкова Google Shopping і Performance Max: uk, ru, en."""
 
     template_name = 'pages/reklama-internet-magazynu.html'
 

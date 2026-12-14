@@ -33,7 +33,7 @@
                     <a href="{% url 'corporate_website_v2' %}" class="plm__sublink mobile-nav-link{% if rn == 'corporate_website_v2' %} is-active{% endif %}">{% trans "Корпоративні сайти та лендінги" %}</a>
                     <a href="{% url 'telegram_bot' %}" class="plm__sublink mobile-nav-link{% if rn == 'telegram_bot' %} is-active{% endif %}">{% trans "Telegram-боти" %}</a>
                     <a href="{% url 'kontekstna_reklama' %}" class="plm__sublink mobile-nav-link{% if rn == 'kontekstna_reklama' %} is-active{% endif %}">{% trans "Контекстна реклама" %}</a>
-                    {% if LANGUAGE_CODE == 'uk' %}<a href="{% url 'reklama_internet_magazynu' %}" class="plm__sublink mobile-nav-link{% if rn == 'reklama_internet_magazynu' %} is-active{% endif %}">{% trans "Реклама інтернет-магазину" %}</a>{% endif %}
+                    <a href="{% url 'reklama_internet_magazynu' %}" class="plm__sublink mobile-nav-link{% if rn == 'reklama_internet_magazynu' %} is-active{% endif %}">{% trans "Реклама інтернет-магазину" %}</a>
                 </div>
             </div>
             <a href="{% url 'calculator' %}" class="plm__link mobile-nav-link{% if rn == 'calculator' %} is-active{% endif %}">{% trans "Розрахувати вартість сайту" %}<span class="plm__dot" aria-hidden="true"></span></a>

@@ -263,6 +263,16 @@ body.pl-rim-body button.pl-kr-btn--light {
     .pl-rim-steps .pl-kr-steps__item:last-child {
         grid-column: auto;
     }
+
+    /* One column: the staircase heights of the 2-column grid only leave
+       empty space, so cards follow their text with one even gap. */
+    .pl-rim-steps .pl-kr-steps__item,
+    .pl-rim-steps .pl-kr-steps__item:nth-child(3),
+    .pl-rim-steps .pl-kr-steps__item:nth-child(4),
+    .pl-rim-steps .pl-kr-steps__item:last-child {
+        min-height: 0;
+        gap: 10px;
+    }
 }
 
 @media (min-width: 700px) {
