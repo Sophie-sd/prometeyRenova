@@ -214,6 +214,21 @@ body.pl-rim-body button.pl-kr-btn--light {
     background: var(--pl-acc);
 }
 
+.pl-rim-team__cta {
+    margin-top: var(--pl-head-gap);
+}
+
+.pl-rim-team__cta .pl-kr-btn {
+    justify-content: space-between;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .pl-rim-team__cta .pl-kr-btn {
+        width: auto;
+    }
+}
+
 .pl-rim-team .pl-kr-section__lead {
     max-width: 585px;
 }

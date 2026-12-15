@@ -6199,9 +6199,6 @@ msgstr ""
 #~ msgid "До 50к"
 #~ msgstr "До 50к"
 
-#~ msgid "Не знаю"
-#~ msgstr "Не знаю"
-
 #~ msgid "Референси, обмеження, інтеграції…"
 #~ msgstr "Референсы, ограничения, интеграции…"
 
@@ -8665,3 +8662,119 @@ msgstr "Интернет-магазин под ключ"
 
 msgid "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок"
 msgstr "Ответьте на 5 вопросов — после этого бесплатно проконсультируем и пришлём расчёт"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Подивимось, як рекламуються конкуренти у вашій категорії та які запити приводять покупців"
+msgstr "Посмотрим, как рекламируются конкуренты в вашей категории и какие запросы приводят покупателей"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Замовте зворотний дзвінок"
+msgstr "Закажите обратный звонок"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Залиште номер — передзвонимо й відповімо на ваші питання"
+msgstr "Оставьте номер — перезвоним и ответим на ваши вопросы"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Напишіть нам — відповімо й безкоштовно проконсультуємо щодо реклами вашого магазину"
+msgstr "Напишите нам — ответим и бесплатно проконсультируем по рекламе вашего магазина"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Відповісте на 5 питань за хвилину — надішлемо розрахунок і безкоштовно проконсультуємо"
+msgstr "Ответьте на 5 вопросов за минуту — пришлём расчёт и бесплатно проконсультируем"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "На чому створено ваш магазин?"
+msgstr "На чём создан ваш магазин?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Horoshop"
+msgstr "Horoshop"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Shopify"
+msgstr "Shopify"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "OpenCart"
+msgstr "OpenCart"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Створений у PrometeyLabs"
+msgstr "Создан в PrometeyLabs"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Інша платформа або самописний"
+msgstr "Другая платформа или самописный"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Магазину ще немає"
+msgstr "Магазина ещё нет"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Скільки товарів у каталозі?"
+msgstr "Сколько товаров в каталоге?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "До 100"
+msgstr "До 100"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "100–1 000"
+msgstr "100–1 000"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "1 000–10 000"
+msgstr "1 000–10 000"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Понад 10 000"
+msgstr "Свыше 10 000"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Що з Merchant Center?"
+msgstr "Что с Merchant Center?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Акаунта немає"
+msgstr "Аккаунта нет"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Акаунт є, але товари відхилено або акаунт заблоковано"
+msgstr "Аккаунт есть, но товары отклонены или аккаунт заблокирован"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Акаунт є й працює"
+msgstr "Аккаунт есть и работает"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Не знаю"
+msgstr "Не знаю"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Яку рекламу в Google ви вже запускали?"
+msgstr "Какую рекламу в Google вы уже запускали?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Жодної"
+msgstr "Никакой"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Пошукову рекламу"
+msgstr "Поисковую рекламу"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Shopping або Performance Max, але вона не окупається"
+msgstr "Shopping или Performance Max, но она не окупается"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Лише рекламу в соцмережах"
+msgstr "Только рекламу в соцсетях"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Можемо також створити інтернет-магазин, готовий до Google Shopping."
+msgstr "Можем также создать интернет-магазин, готовый к Google Shopping."

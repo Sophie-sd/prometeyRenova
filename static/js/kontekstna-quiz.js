@@ -1,4 +1,11 @@
-/* Step switcher for /kontekstna-reklama/. base.js posts the form. */
+/* Step switcher for the quiz landings (/kontekstna-reklama/ and the pages built on it).
+   base.js posts the form. Optional markup, absent on /kontekstna-reklama/:
+   - <input type="checkbox"> options: several answers in one step; the next button
+     is enabled once something is ticked. data-kr-exclusive on an option clears the
+     other options of the step (and is cleared by them), e.g. «none of these».
+   - data-kr-note-name / data-kr-note-values on the contact-step note: the note is
+     shown when one of the listed values of that question is ticked; with
+     data-kr-note-unless it is shown when none of them is ticked. */
 (function () {
     'use strict';
 
@@ -102,6 +109,17 @@
 
         function syncNote() {
             if (!note) return;
+            var name = note.getAttribute('data-kr-note-name');
+            if (name) {
+                var values = (note.getAttribute('data-kr-note-values') || '').split(',');
+                var ticked = form.querySelectorAll('input[name="' + name + '"]:checked');
+                var hit = false;
+                for (var i = 0; i < ticked.length; i++) {
+                    if (values.indexOf(ticked[i].value) !== -1) hit = true;
+                }
+                note.hidden = note.hasAttribute('data-kr-note-unless') ? hit : !hit;
+                return;
+            }
             var picked = form.querySelector('input[name="q3"]:checked');
             var weak = picked && (picked.value === 'old' || picked.value === 'none');
             note.hidden = !weak;
@@ -131,11 +149,12 @@
             steps.forEach(function (step) {
                 var n = step.getAttribute('data-step');
                 if (n !== '1' && n !== '2' && n !== '3' && n !== '4' && n !== '5') return;
-                var picked = step.querySelector('input:checked');
-                if (!picked) return;
+                var picked = step.querySelectorAll('input:checked');
+                if (!picked.length) return;
                 var q = step.querySelector('.pl-kr-quiz__question');
                 var question = q ? q.textContent.replace(/\s+/g, ' ').trim() : '';
-                lines.push(question + ': ' + optionAnswer(picked));
+                var answers = Array.prototype.map.call(picked, optionAnswer);
+                lines.push(question + ': ' + answers.join(', '));
             });
             details.value = lines.join('\n');
         }
@@ -153,10 +172,16 @@
 
         form.addEventListener('change', function (e) {
             var input = e.target;
-            if (!input || input.type !== 'radio') return;
+            if (!input || (input.type !== 'radio' && input.type !== 'checkbox')) return;
             var step = input.closest('.pl-kr-quiz__step');
             if (step !== steps[current] || !isQuestion(step)) return;
-            if (nextBtn) nextBtn.disabled = false;
+            if (input.type === 'checkbox' && input.checked) {
+                var exclusive = input.hasAttribute('data-kr-exclusive');
+                Array.prototype.forEach.call(step.querySelectorAll('input[type="checkbox"]'), function (other) {
+                    if (other !== input && (exclusive || other.hasAttribute('data-kr-exclusive'))) other.checked = false;
+                });
+            }
+            if (nextBtn) nextBtn.disabled = !answered(step);
         });
 
         form.addEventListener('submit', function () {
