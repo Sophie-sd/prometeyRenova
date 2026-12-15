@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
-{% load static i18n calc_cta_tags %}
+{% load static i18n calc_cta_tags fx_tags %}
 {# /seo-prosuvannia/ — Figma «СЕО просуваня» (desktop 20:1235, mobile 20:783). uk, ru, en. #}
-{# [HOLD]: ціни, 8 відповідей FAQ, блок «Кейси» (немає скрінів — не рендеримо). #}
+{# [HOLD]: дві ціни (apps/core/page_prices.py), блок «Кейси» (немає скрінів — не рендеримо). Решта — за ТЗ «маркетингові сторінки». #}
 
-{% block body_attrs %} class="pl-kr-body pl-seo-body" data-modal-source-page="seo-prosuvannia-modal"{% endblock %}
+{% block body_attrs %} class="pl-kr-body" data-modal-source-page="seo-prosuvannia-modal"{% endblock %}
 
 {% block title %}{% trans "SEO-просування сайту в Україні" %}{% endblock %}
 {% block og_title %}{% trans "SEO-просування сайту в Україні" %}{% endblock %}
 
 {% block extra_head %}
 {% include 'components/ads/json_ld.html' %}
-{# FAQPage — лише питання з погодженою відповіддю. Питання з [HOLD] сюди не додаємо. #}
+{# FAQPage: питання з ціною потрапляє в schema лише коли ціна задана в apps/core/page_prices.py (без [HOLD]). #}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -21,9 +21,73 @@
       "name": "{% filter escapejs %}{% trans "Через скільки місяців буде результат від SEO?" %}{% endfilter %}",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "{% filter escapejs %}{% trans "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті" %}{% endfilter %}"
+        "text": "{% filter escapejs %}{% trans "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті." %}{% endfilter %}"
       }
-    }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чи гарантуєте топ-1 у Google?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Ні. Ніхто не може гарантувати перше місце в Google, і сам Google про це попереджає. Ми гарантуємо чесну роботу над сайтом і прозорий звіт: що зроблено та як змінилися покази, кліки й позиції." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Що входить у SEO-просування?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Технічний аудит сайту, збір семантики, оптимізація сторінок, контент, внутрішня перелінковка та посилання. Склад робіт залежить від стану вашого сайту." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чим SEO відрізняється від Google Ads?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "SEO працює довго й накопичує трафік без оплати за клік. Google Ads дає трафік одразу, але ви платите за кожен клік. Багато бізнесів поєднують обидва канали. Детальніше — на сторінці «Контекстна реклама»." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чи можна просувати сайт, зроблений не у вас?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Так. Проводимо аудит і готуємо список правок. Якщо сайт створено не нами, передаємо завдання вашому розробнику або вносимо зміни за домовленістю." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чим відрізняється SEO для інтернет-магазину?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Для магазину важливі категорії, фільтри, картки товарів, товарний фід і розмітка Product. Якщо магазин створено у нас, технічні правки вносимо самі." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Які звіти я отримуватиму?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Щомісяця показуємо дані зі Search Console і GA4: покази, кліки, позиції, заявки, а також що зроблено та що плануємо на наступний місяць." %}{% endfilter %}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Чи допоможе SEO потрапити у відповіді ШІ?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% filter escapejs %}{% trans "Зрозумілий, корисний контент і чітка структура сторінок допомагають і в звичайному пошуку, і у відповідях на основі ШІ. Гарантій потрапляння у відповіді ШІ немає. Спеціальної розмітки для цього Google не вимагає." %}{% endfilter %}"
+      }
+    }{% page_price_set 'SEO_MANAGE_EUR' as has_price %}{% if has_price %},
+    {
+      "@type": "Question",
+      "name": "{% filter escapejs %}{% trans "Скільки коштує SEO-просування сайту?" %}{% endfilter %}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{% trans "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту." as faq_a %}{% filter escapejs %}{% fx_page_text faq_a 'SEO_MANAGE_EUR' %}{% endfilter %}"
+      }
+    }{% endif %}
   ]
 }
 </script>
@@ -57,16 +121,16 @@
                     <p class="pl-kr-hero__text">{% trans "Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. Щомісяця показуємо звіт зі Search Console і GA4: що зроблено і що змінилось у пошуку. Без обіцянок «топ-1»: результат залежить від ніші, сайту та конкуренції" %}</p>
                     <ul class="pl-seo-hero__chips">
                         <li class="pl-seo-hero__chip">
+                            <img src="{% static 'images/seo/seo-icon-edit.svg' %}" alt="" width="24" height="24">
+                            <span>{% trans "Звіт зі Search Console і GA4" %}</span>
+                        </li>
+                        <li class="pl-seo-hero__chip">
                             <img src="{% static 'images/seo/seo-icon-tick.svg' %}" alt="" width="24" height="24">
                             <span>{% trans "Без гарантій «топ-1» — лише чесні прогнози" %}</span>
                         </li>
                         <li class="pl-seo-hero__chip">
                             <img src="{% static 'images/seo/seo-icon-wallet.svg' %}" alt="" width="24" height="24">
                             <span>{% trans "Безкоштовна консультація перед стартом" %}</span>
-                        </li>
-                        <li class="pl-seo-hero__chip">
-                            <img src="{% static 'images/seo/seo-icon-edit.svg' %}" alt="" width="24" height="24">
-                            <span>{% trans "Звіт зі Search Console і GA4" %}</span>
                         </li>
                     </ul>
                     <p class="pl-kr-hero__trust">
@@ -229,16 +293,15 @@
         <section class="pl-kr-section pl-seo-mix" aria-labelledby="seo-mix-title">
             <div class="pl-kr__inner">
                 <h2 class="pl-kr-section__title" id="seo-mix-title">{% trans "SEO і реклама разом" %}</h2>
+                <p class="pl-kr-section__lead">{% trans "Контекстна реклама приводить заявки зараз, SEO накопичує трафік надовго. Поєднуємо обидва канали й показуємо заявки в одному звіті" %}</p>
                 <ul class="pl-kr-grid pl-seo-mix__grid">
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Google Ads" %}</h3>
                         <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Швидкий трафік. Ви платите за кліки" %}</span></p>
-                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'kontekstna_reklama' %}">{% trans "Детальніше" %}</a>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "SEO" %}</h3>
                         <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Довгий результат. Трафік без оплати за клік" %}</span></p>
-                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="#seo-scope">{% trans "Детальніше" %}</a>
                     </li>
                 </ul>
                 <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="{% url 'kontekstna_reklama' %}"><span>{% trans "Контекстна реклама" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
@@ -316,25 +379,24 @@
                 </div>
             </section>
 
-            <section class="pl-kr-section pl-kr-price pl-seo-price" aria-labelledby="seo-price-title">
+            <section class="pl-kr-section pl-kr-price" aria-labelledby="seo-price-title">
                 <div class="pl-kr__inner">
                     <div class="pl-kr-price__head">
                         <h2 class="pl-kr-section__title" id="seo-price-title">{% trans "Вартість" %}</h2>
+                        <div class="pl-kr-price__fx">{% currency_switcher "dark" "seo" %}</div>
                     </div>
                     <div class="pl-kr-price__cards">
                         <article class="pl-kr-card pl-kr-price__card">
                             <div class="pl-kr-price__top">
                                 <h3 class="pl-kr-price__name">{% trans "Аудит і стратегія" %}</h3>
-                                {# [HOLD] ціна аудиту — чекаємо від Софії #}
-                                <p class="pl-kr-price__cost"><span class="pl-kr-price__sum">{% trans "від" %} [HOLD] €</span></p>
+                                {% include 'fx/seo_prices.html' with what='audit' %}
                             </div>
                             <p class="pl-kr-price__text">{% trans "Разова робота: аудит сайту, семантика, план" %}</p>
                         </article>
                         <article class="pl-kr-card pl-kr-price__card">
                             <div class="pl-kr-price__top">
                                 <h3 class="pl-kr-price__name">{% trans "Ведення SEO" %}</h3>
-                                {# [HOLD] ціна ведення — чекаємо від Софії #}
-                                <p class="pl-kr-price__cost"><span class="pl-kr-price__sum">{% trans "від" %} [HOLD] €</span><span class="pl-kr-price__per">{% trans "/міс" %}</span></p>
+                                {% include 'fx/seo_prices.html' with what='manage' %}
                             </div>
                             <p class="pl-kr-price__text">{% trans "Щомісячні роботи та звіт" %}</p>
                         </article>
@@ -499,39 +561,39 @@
                 <div class="pl-kr-faq__list">
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Скільки коштує SEO-просування сайту?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        {% include 'fx/seo_prices.html' with what='faq' %}
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Через скільки місяців буде результат від SEO?" %}</summary>
-                        <p class="pl-kr-faq__a">{% trans "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті" %}</p>
+                        <p class="pl-kr-faq__a">{% trans "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чи гарантуєте топ-1 у Google?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        <p class="pl-kr-faq__a">{% trans "Ні. Ніхто не може гарантувати перше місце в Google, і сам Google про це попереджає. Ми гарантуємо чесну роботу над сайтом і прозорий звіт: що зроблено та як змінилися покази, кліки й позиції." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Що входить у SEO-просування?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        <p class="pl-kr-faq__a">{% trans "Технічний аудит сайту, збір семантики, оптимізація сторінок, контент, внутрішня перелінковка та посилання. Склад робіт залежить від стану вашого сайту." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чим SEO відрізняється від Google Ads?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        <p class="pl-kr-faq__a">{% trans "SEO працює довго й накопичує трафік без оплати за клік. Google Ads дає трафік одразу, але ви платите за кожен клік. Багато бізнесів поєднують обидва канали. Детальніше — на сторінці «Контекстна реклама»." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чи можна просувати сайт, зроблений не у вас?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        <p class="pl-kr-faq__a">{% trans "Так. Проводимо аудит і готуємо список правок. Якщо сайт створено не нами, передаємо завдання вашому розробнику або вносимо зміни за домовленістю." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чим відрізняється SEO для інтернет-магазину?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        <p class="pl-kr-faq__a">{% trans "Для магазину важливі категорії, фільтри, картки товарів, товарний фід і розмітка Product. Якщо магазин створено у нас, технічні правки вносимо самі." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Які звіти я отримуватиму?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        <p class="pl-kr-faq__a">{% trans "Щомісяця показуємо дані зі Search Console і GA4: покази, кліки, позиції, заявки, а також що зроблено та що плануємо на наступний місяць." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чи допоможе SEO потрапити у відповіді ШІ?" %}</summary>
-                        <p class="pl-kr-faq__a">[HOLD]</p>
+                        <p class="pl-kr-faq__a">{% trans "Зрозумілий, корисний контент і чітка структура сторінок допомагають і в звичайному пошуку, і у відповідях на основі ШІ. Гарантій потрапляння у відповіді ШІ немає. Спеціальної розмітки для цього Google не вимагає." %}</p>
                     </details>
                 </div>
             </div>
@@ -597,60 +659,58 @@
 
                         <div class="pl-kr-quiz__stage">
                         <div class="pl-kr-quiz__step" data-step="1">
-                            <p class="pl-kr-quiz__question">{% trans "Що потрібно рекламувати?" %}</p>
+                            <p class="pl-kr-quiz__question">{% trans "Який у вас сайт?" %}</p>
                             <div class="pl-kr-quiz__options">
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="services"><span>{% trans "Послуги" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="shop"><span>{% trans "Інтернет-магазин" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="b2b"><span>{% trans "B2B-продукт або послугу для компаній" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="landing"><span>{% trans "Один продукт або лендинг" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="other"><span>{% trans "Інше" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="services"><span>{% trans "Сайт послуг" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="shop"><span>{% trans "Інтернет-магазин" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="corp"><span>{% trans "Корпоративний сайт" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="none"><span>{% trans "Сайту ще немає" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             </div>
                         </div>
 
                         <div class="pl-kr-quiz__step" data-step="2" hidden>
-                            <p class="pl-kr-quiz__question">{% trans "Що зараз із рекламою в Google?" %}</p>
+                            <p class="pl-kr-quiz__question">{% trans "Де ваші клієнти?" %}</p>
                             <div class="pl-kr-quiz__options">
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="first"><span>{% trans "Запускаємо вперше" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="weak"><span>{% trans "Реклама йде, але заявок мало або вони дорогі" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="paused"><span>{% trans "Акаунт є, але реклама на паузі" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="manage"><span>{% trans "Потрібне лише ведення наявних кампаній" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="city"><span>{% trans "В одному місті" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="cities"><span>{% trans "У кількох містах" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="ua"><span>{% trans "По всій Україні" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q2" value="world"><span>{% trans "В інших країнах" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             </div>
                         </div>
 
                         <div class="pl-kr-quiz__step" data-step="3" hidden>
-                            <p class="pl-kr-quiz__question">{% trans "Чи є сайт, куди вести рекламу?" %}</p>
+                            <p class="pl-kr-quiz__question">{% trans "Що вже робили з SEO?" %}</p>
                             <div class="pl-kr-quiz__options">
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="ok"><span>{% trans "Так, і він приводить заявки" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="old"><span>{% trans "Є, але застарілий або повільний" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="none"><span>{% trans "Сайту немає" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="nothing"><span>{% trans "Нічого" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="dropped"><span>{% trans "Займалися, але позиції впали" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="vendor"><span>{% trans "Є підрядник, але результат не влаштовує" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q3" value="consult"><span>{% trans "Потрібна лише консультація щодо сайту" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             </div>
                         </div>
 
                         <div class="pl-kr-quiz__step" data-step="4" hidden>
-                            <p class="pl-kr-quiz__question">{% trans "Де ваші клієнти?" %}</p>
+                            <p class="pl-kr-quiz__question">{% trans "Що для вас найважливіше?" %}</p>
                             <div class="pl-kr-quiz__options">
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="city"><span>{% trans "В одному місті" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="cities"><span>{% trans "У кількох містах" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="ua"><span>{% trans "По всій Україні" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="world"><span>{% trans "В інших країнах" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="leads"><span>{% trans "Заявки з пошуку Google" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="maps"><span>{% trans "Видимість на Google Картах" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="ai"><span>{% trans "Відповіді ШІ, ChatGPT, AI Overviews" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q4" value="all"><span>{% trans "Усе разом" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             </div>
                         </div>
 
                         <div class="pl-kr-quiz__step" data-step="5" hidden>
-                            <p class="pl-kr-quiz__question">{% trans "Який місячний бюджет на рекламу в Google ви розглядаєте, без вартості наших послуг?" %}</p>
+                            <p class="pl-kr-quiz__question">{% trans "Хто готуватиме тексти для сайту?" %}</p>
                             <div class="pl-kr-quiz__options">
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="10"><span>{% trans "До 10 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="30"><span>{% trans "10 000–30 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="50"><span>{% trans "30 000–50 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="more"><span>{% trans "Понад 50 000 грн" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                                <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="ask"><span>{% trans "Не знаю, порадьте" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="own"><span>{% trans "Ми самі" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="you"><span>{% trans "Потрібно, щоб тексти писали ви" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="ask"><span>{% trans "Не знаю, порадьте" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             </div>
                         </div>
                         </div>
 
                         <div class="pl-kr-quiz__step" data-step="contact" hidden>
                             <p class="pl-kr-quiz__question">{% trans "Майже готово!" %}</p>
-                            <p class="pl-kr-quiz__note" data-kr-site-note hidden>{% trans "Можемо також створити або оновити сторінку під вашу рекламу." %}</p>
+                            <p class="pl-kr-quiz__note" data-kr-site-note data-kr-note-name="q1" data-kr-note-values="none" hidden>{% trans "Можемо створити сайт одразу з урахуванням SEO." %}</p>
                             <div class="pl-kr-quiz__fields">
                                 <div class="pl-kr-quiz__field">
                                     <label class="pl-kr-quiz__label" for="kr-quiz-name">{% trans "Ваше імʼя" %}</label>
@@ -684,6 +744,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/kontekstna-quiz.js' %}?v=6" nonce="{{ csp_nonce }}" defer></script>
+<script src="{% static 'js/kontekstna-quiz.js' %}?v=7" nonce="{{ csp_nonce }}" defer></script>
 <script src="{% static 'js/components/reviews-collapse.js' %}?v=1" nonce="{{ csp_nonce }}" defer></script>
 {% endblock %}

@@ -1,0 +1,5 @@
+{% load fx_tags %}
+{% include 'fx/mkt_prices.html' with what='channel' oob=True %}
+{% include 'fx/mkt_prices.html' with what='bundle' oob=True %}
+{% include 'fx/mkt_prices.html' with what='faq' oob=True %}
+{% currency_switcher "dark" "marketing" True %}

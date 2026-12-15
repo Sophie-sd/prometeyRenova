@@ -11746,7 +11746,7 @@ msgstr "Google Ads search advertising"
 
 #: templates/pages/seo-prosuvannia.html
 msgid "Налаштування й ведення реклами в пошуку Google"
-msgstr "Setup and management of Google search ads"
+msgstr "Setup and management of Google Search ads"
 
 #: templates/pages/seo-prosuvannia.html
 msgid "Merchant Center, товарний фід, Shopping і Performance Max"
@@ -11767,3 +11767,111 @@ msgstr "Turnkey websites and online stores"
 #: templates/pages/seo-prosuvannia.html
 msgid "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок"
 msgstr "Answer 5 questions — then we'll advise you free of charge and send an estimate"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті."
+msgstr "SEO is a long-term channel: noticeable changes usually appear after months, not days. We don't promise exact timelines: they depend on your niche, the state of the site and the competition. We show the dynamics in a monthly report."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Ні. Ніхто не може гарантувати перше місце в Google, і сам Google про це попереджає. Ми гарантуємо чесну роботу над сайтом і прозорий звіт: що зроблено та як змінилися покази, кліки й позиції."
+msgstr "No. Nobody can guarantee the first place in Google, and Google itself warns about it. We guarantee honest work on your site and a transparent report: what was done and how impressions, clicks and positions changed."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Технічний аудит сайту, збір семантики, оптимізація сторінок, контент, внутрішня перелінковка та посилання. Склад робіт залежить від стану вашого сайту."
+msgstr "A technical site audit, keyword research, page optimisation, content, internal linking and backlinks. The scope of work depends on the state of your site."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO працює довго й накопичує трафік без оплати за клік. Google Ads дає трафік одразу, але ви платите за кожен клік. Багато бізнесів поєднують обидва канали. Детальніше — на сторінці «Контекстна реклама»."
+msgstr "SEO works over the long term and builds traffic without paying per click. Google Ads brings traffic right away, but you pay for every click. Many businesses combine both channels. Learn more on the “Google Ads” page."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Так. Проводимо аудит і готуємо список правок. Якщо сайт створено не нами, передаємо завдання вашому розробнику або вносимо зміни за домовленістю."
+msgstr "Yes. We run an audit and prepare a list of fixes. If the site was not built by us, we pass the tasks to your developer or make the changes by agreement."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Для магазину важливі категорії, фільтри, картки товарів, товарний фід і розмітка Product. Якщо магазин створено у нас, технічні правки вносимо самі."
+msgstr "For a store, categories, filters, product pages, the product feed and Product markup matter. If the store was built by us, we make the technical fixes ourselves."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Щомісяця показуємо дані зі Search Console і GA4: покази, кліки, позиції, заявки, а також що зроблено та що плануємо на наступний місяць."
+msgstr "Every month we show data from Search Console and GA4: impressions, clicks, positions, leads, plus what was done and what we plan for next month."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Зрозумілий, корисний контент і чітка структура сторінок допомагають і в звичайному пошуку, і у відповідях на основі ШІ. Гарантій потрапляння у відповіді ШІ немає. Спеціальної розмітки для цього Google не вимагає."
+msgstr "Clear, useful content and a well-structured page help both in regular search and in AI-based answers. There is no guarantee of appearing in AI answers. Google does not require any special markup for this."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту."
+msgstr "The cost depends on the type of site, the number of pages and languages, competition and the volume of content. SEO management costs from {price} per month. We will send the exact amount after a short quiz."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Контекстна реклама приводить заявки зараз, SEO накопичує трафік надовго. Поєднуємо обидва канали й показуємо заявки в одному звіті"
+msgstr "Google Ads brings leads now, SEO builds traffic for the long run. We combine both channels and show the leads in one report"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Який у вас сайт?"
+msgstr "What kind of site do you have?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайт послуг"
+msgstr "Services website"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайту ще немає"
+msgstr "No site yet"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Що вже робили з SEO?"
+msgstr "What have you already done for SEO?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Нічого"
+msgstr "Nothing"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Займалися, але позиції впали"
+msgstr "We worked on it, but rankings dropped"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Є підрядник, але результат не влаштовує"
+msgstr "We have a contractor, but the result is not good enough"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Потрібна лише консультація щодо сайту"
+msgstr "We only need advice about the site"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Що для вас найважливіше?"
+msgstr "What matters most to you?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Заявки з пошуку Google"
+msgstr "Leads from Google Search"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Видимість на Google Картах"
+msgstr "Visibility on Google Maps"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Відповіді ШІ, ChatGPT, AI Overviews"
+msgstr "AI answers, ChatGPT, AI Overviews"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Усе разом"
+msgstr "All of the above"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Хто готуватиме тексти для сайту?"
+msgstr "Who will prepare the site copy?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Ми самі"
+msgstr "We will"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Потрібно, щоб тексти писали ви"
+msgstr "We need you to write the copy"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Можемо створити сайт одразу з урахуванням SEO."
+msgstr "We can also build the site with SEO in mind from the start."

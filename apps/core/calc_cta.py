@@ -95,7 +95,7 @@ CALC_CTA = {
         },
     },
     # /seo-prosuvannia/: той самий sticky, що в ads. Hero-кнопка на сторінці
-    # українська (Figma); label у словнику потрібен контракту calc_cta.
+    # береться з label за мовою (uk, ru, en).
     'seo': {
         'target': '#kr-quiz',
         'sticky_desktop': True,

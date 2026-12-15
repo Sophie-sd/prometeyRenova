@@ -312,7 +312,7 @@ class KontekstnaReklamaView(BasePageView):
 
 
 class SeoProsuvanniaView(BasePageView):
-    """Посадкова SEO-просування. Індексується лише українська версія."""
+    """Посадкова SEO-просування: uk, ru і en індексуються. Ціни — apps/core/page_prices.py."""
 
     template_name = 'pages/seo-prosuvannia.html'
 

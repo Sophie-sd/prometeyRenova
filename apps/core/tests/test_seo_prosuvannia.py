@@ -1,8 +1,11 @@
 """/seo-prosuvannia/ — посадкова SEO-просування (uk, ru, en)."""
 import json
 import re
+from unittest import mock
 
 from django.test import TestCase
+
+from apps.core import page_prices
 
 HOST = 'www.prometeylabs.com'
 SITE = 'https://www.prometeylabs.com'
@@ -67,9 +70,85 @@ class SeoProsuvanniaPageTests(TestCase):
     def test_mobile_order_wrapper(self):
         html = self._html(self.url)
         swap = html[html.index('class="pl-seo-swap"'):]
-        self.assertLess(swap.index('pl-seo-clear'), swap.index('pl-seo-price'))
+        self.assertLess(swap.index('pl-seo-clear'), swap.index('seo-price-title'))
 
     def test_in_sitemap_all_languages(self):
         xml = self._html('/sitemap.xml')
         for path in ('/seo-prosuvannia/', '/ru/seo-prosuvannia/', '/en/seo-prosuvannia/'):
             self.assertIn(SITE + path, xml)
+
+
+class SeoProsuvanniaTzTests(TestCase):
+    """Правки за ТЗ: квіз, FAQ, ціни в одному місці, перемикач валюти."""
+
+    url = '/seo-prosuvannia/'
+
+    def _html(self, url):
+        resp = self.client.get(url, secure=True, HTTP_HOST=HOST)
+        self.assertEqual(resp.status_code, 200, url)
+        return resp.content.decode()
+
+    def test_quiz_has_tz_questions_and_site_note(self):
+        html = self._html(self.url)
+        for text in ('Який у вас сайт?', 'Де ваші клієнти?', 'Що вже робили з SEO?',
+                     'Що для вас найважливіше?', 'Хто готуватиме тексти для сайту?',
+                     'Займалися, але позиції впали', 'Не знаю, порадьте'):
+            self.assertIn(text, html)
+        self.assertNotIn('Що потрібно рекламувати?', html)
+        self.assertEqual(html.count('data-step="'), 6)
+        self.assertIn('data-kr-prefix="SEO-просування"', html)
+        self.assertRegex(html, r'data-kr-site-note data-kr-note-name="q1" data-kr-note-values="none" hidden>Можемо створити сайт одразу з урахуванням SEO\.')
+
+    def test_faq_answers_from_tz(self):
+        html = self._html(self.url)
+        self.assertEqual(html.count('[HOLD]'), 3)  # лише ціна: аудит, ведення, відповідь FAQ 1
+        self.assertIn('Ні. Ніхто не може гарантувати перше місце в Google', html)
+        self.assertIn('Гарантій потрапляння у відповіді ШІ немає', html)
+        self.assertIn('Ведення SEO коштує від [HOLD] € на місяць', html)
+
+    def test_faq_schema_excludes_hold_question_until_price_set(self):
+        def schema(html):
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            return json.loads([b for b in blocks if '"FAQPage"' in b][0])['mainEntity']
+
+        self.assertEqual(len(schema(self._html(self.url))), 8)
+        with mock.patch.object(page_prices, 'SEO_MANAGE_EUR', 250), mock.patch.object(page_prices, 'SEO_AUDIT_EUR', 300):
+            html = self._html(self.url)
+            self.assertEqual(len(schema(html)), 9)
+            self.assertIn('Ведення SEO коштує від 250 € на місяць', html)
+            self.assertNotIn('[HOLD]', html[html.index('<main'):html.index('</main>')])
+
+    def test_prices_live_in_one_place_and_switch_currency(self):
+        html = self._html(self.url)
+        self.assertIn('id="fx-seo-audit"', html)
+        self.assertIn('id="fx-seo-manage"', html)
+        self.assertIn('id="fx-switch-seo"', html)
+        with mock.patch.object(page_prices, 'SEO_AUDIT_EUR', 300):
+            self.assertIn('від 300 €', self._html(self.url))
+        resp = self.client.post('/i18n/set_currency/', {'currency': 'EUR', 'region': 'seo', 'next': self.url},
+                                HTTP_HX_REQUEST='true', secure=True, HTTP_HOST=HOST)
+        self.assertEqual(resp.status_code, 200)
+        body = resp.content.decode()
+        for token in ('id="fx-seo-audit"', 'id="fx-seo-manage"', 'id="fx-seo-faq-q1"', 'id="fx-switch-seo"'):
+            self.assertIn(token, body)
+
+    def test_mix_block_matches_tz(self):
+        html = self._html(self.url)
+        mix = html[html.index('id="seo-mix-title"'):]
+        mix = mix[:mix.index('</section>')]
+        self.assertIn('Поєднуємо обидва канали й показуємо заявки в одному звіті', mix)
+        self.assertNotIn('Детальніше', mix)
+        self.assertIn('Контекстна реклама', mix)
+
+    def test_hero_theses_in_tz_order(self):
+        html = self._html(self.url)
+        hero = html[html.index('id="seo-hero-title"'):]
+        order = [hero.index(s) for s in ('Звіт зі Search Console і GA4', 'Без гарантій «топ-1»', 'Безкоштовна консультація перед стартом')]
+        self.assertEqual(order, sorted(order))
+
+    def test_no_dead_classes_and_balanced_scripts(self):
+        for url in ('/seo-prosuvannia/', '/ru/seo-prosuvannia/', '/en/seo-prosuvannia/'):
+            html = self._html(url)
+            for dead in ('pl-seo-body', 'pl-seo-price"', 'pl-kr-price__sum'):
+                self.assertNotIn(dead, html)
+            self.assertEqual(len(re.findall(r'<script\b', html)), html.count('</script>'), url)
