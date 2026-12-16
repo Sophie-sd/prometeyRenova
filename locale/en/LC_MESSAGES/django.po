@@ -10818,8 +10818,8 @@ msgid "В інших країнах"
 msgstr "In other countries"
 
 #: templates/pages/kontekstna-reklama.html
-msgid "Який місячний бюджет на рекламу в Google ви розглядаєте, без вартості наших послуг?"
-msgstr "What monthly Google Ads budget do you have in mind, not counting our fee?"
+msgid "Який місячний бюджет на рекламу в Google ви розглядаєте?"
+msgstr "What monthly Google Ads budget do you have in mind?"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "До 10 000 грн"
@@ -11649,14 +11649,6 @@ msgid "Показуємо зміни по місяцях без вигадани
 msgstr "We show month-by-month changes without made-up timelines"
 
 #: templates/pages/seo-prosuvannia.html
-msgid "Чого ми не обіцяємо?"
-msgstr "What don't we promise?"
-
-#: templates/pages/seo-prosuvannia.html
-msgid "Не обіцяємо «топ-1» і конкретні строки: ніхто не може гарантувати перше місце в Google. Результат залежить від ніші, стану сайту й конкуренції"
-msgstr "We don't promise “top-1” or specific timelines: no one can guarantee first place on Google. Results depend on the niche, the state of the website and the competition"
-
-#: templates/pages/seo-prosuvannia.html
 msgid "Аудит і стратегія"
 msgstr "Audit and strategy"
 
@@ -11751,14 +11743,6 @@ msgstr "Setup and management of Google Search ads"
 #: templates/pages/seo-prosuvannia.html
 msgid "Merchant Center, товарний фід, Shopping і Performance Max"
 msgstr "Merchant Center, product feed, Shopping and Performance Max"
-
-#: templates/pages/seo-prosuvannia.html
-msgid "Маркетингова агенція"
-msgstr "Marketing agency"
-
-#: templates/pages/seo-prosuvannia.html
-msgid "Реклама й сайт в одній команді"
-msgstr "Ads and website in one team"
 
 #: templates/pages/seo-prosuvannia.html
 msgid "Сайти й інтернет-магазини під ключ"

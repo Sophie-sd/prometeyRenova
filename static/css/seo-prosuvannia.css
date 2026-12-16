@@ -245,3 +245,33 @@
         font-size: 14px;
     }
 }
+
+/* ===== Правки Софії 16.12 ===== */
+/* Описи на фото-фоні (фото кроків піднімається вище секції): основний колір тексту замість сірого. */
+.pl-seo-together .pl-kr-section__lead,
+.pl-seo-mix .pl-kr-section__lead {
+    color: var(--pl-text);
+}
+
+/* Картки на фото-фоні — як картки «Як ми створюємо сайт» на головній (.hf-step). */
+.pl-seo-together .pl-kr-card,
+.pl-seo-mix .pl-kr-card {
+    background: rgba(12, 12, 12, .72);
+    border-color: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .pl-seo-together .pl-kr-card,
+    .pl-seo-mix .pl-kr-card {
+        background: rgba(12, 12, 12, .86);
+    }
+}
+
+/* «Вартість»: опис одразу під лінією, без розтягування картки. */
+.pl-seo .pl-kr-price__card {
+    justify-content: flex-start;
+    min-height: 0;
+}

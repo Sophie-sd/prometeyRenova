@@ -102,8 +102,8 @@
 {% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=9">
-<link rel="stylesheet" href="{% static 'css/seo-prosuvannia.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=10">
+<link rel="stylesheet" href="{% static 'css/seo-prosuvannia.css' %}?v=3">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
@@ -308,7 +308,7 @@
             </div>
         </section>
 
-        <section class="pl-kr-section pl-kr-steps" aria-labelledby="seo-steps-title">
+        <section class="pl-kr-section pl-kr-steps pl-kr-steps--glass" aria-labelledby="seo-steps-title">
             <picture class="pl-kr-bg pl-kr-bg--steps">
                 <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-steps@2x.webp' %} 2x" width="390" height="1017">
                 <img src="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-steps@2x.webp' %} 2x" alt="" width="1440" height="734" loading="lazy" aria-hidden="true">
@@ -369,13 +369,6 @@
                             <p class="pl-kr-card__text">{% trans "Показуємо зміни по місяцях без вигаданих термінів" %}</p>
                         </li>
                     </ul>
-                    <div class="pl-kr-note">
-                        <span class="pl-kr-note__iconbox"><img class="pl-kr-note__icon" src="{% static 'images/kontekstna/figma/kr-icon-question.svg' %}" alt="" width="41" height="41" aria-hidden="true"></span>
-                        <span class="pl-kr-note__rule" aria-hidden="true"></span>
-                        <h3 class="pl-kr-note__title">{% trans "Чого ми не обіцяємо?" %}</h3>
-                        <span class="pl-kr-note__rule" aria-hidden="true"></span>
-                        <p class="pl-kr-note__text">{% trans "Не обіцяємо «топ-1» і конкретні строки: ніхто не може гарантувати перше місце в Google. Результат залежить від ніші, стану сайту й конкуренції" %}</p>
-                    </div>
                 </div>
             </section>
 
@@ -615,10 +608,9 @@
                         <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
-                        <h3 class="pl-kr-card__title">{% trans "Маркетингова агенція" %}</h3>
-                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Реклама й сайт в одній команді" %}</span></p>
-                        {# Сторінки маркетингової агенції на сайті немає — поки без посилання. #}
-                        <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
+                        <h3 class="pl-kr-card__title">{% trans "Розробка корпоративних сайтів і лендингів" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Індивідуальний дизайн, адмінка й міні-CRM для заявок." %}</span></p>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'corporate_website_v2' %}">{% trans "Детальніше" %}</a>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Розробка сайтів" %}</h3>
