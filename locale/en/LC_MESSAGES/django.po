@@ -10559,14 +10559,6 @@ msgid "Не платите за кліки по нецільових запит�
 msgstr "You do not pay for clicks on irrelevant queries."
 
 #: templates/pages/kontekstna-reklama.html
-msgid "Чого ми не обіцяємо"
-msgstr "What we don't promise"
-
-#: templates/pages/kontekstna-reklama.html
-msgid "Не обіцяємо фіксовану кількість заявок чи ціну заявки до запуску: результат залежить від ніші, конкуренції, сайту й бюджету. Обіцяємо прозору звітність і доступ до всіх даних."
-msgstr "We do not promise a fixed lead count or lead price before launch: the result depends on the niche, competition, the site and the budget. We promise clear reports and access to every figure."
-
-#: templates/pages/kontekstna-reklama.html
 msgid "Налаштування"
 msgstr "Setup"
 

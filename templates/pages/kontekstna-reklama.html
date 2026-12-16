@@ -99,7 +99,7 @@
 {% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=9">
+<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=10">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
@@ -301,7 +301,7 @@
             </div>
         </section>
 
-        <section class="pl-kr-section pl-kr-steps" aria-labelledby="kr-steps-title">
+        <section class="pl-kr-section pl-kr-steps pl-kr-steps--glass" aria-labelledby="kr-steps-title">
             <picture class="pl-kr-bg pl-kr-bg--steps">
                 <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-steps@2x.webp' %} 2x" width="390" height="1017">
                 <img src="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-steps@2x.webp' %} 2x" alt="" width="1440" height="734" loading="lazy" aria-hidden="true">
@@ -368,13 +368,6 @@
                         <p class="pl-kr-card__text">{% trans "Не платите за кліки по нецільових запитах." %}</p>
                     </li>
                 </ul>
-                <div class="pl-kr-note">
-                    <span class="pl-kr-note__iconbox"><img class="pl-kr-note__icon" src="{% static 'images/kontekstna/figma/kr-icon-question.svg' %}" alt="" width="41" height="41" aria-hidden="true"></span>
-                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
-                    <h3 class="pl-kr-note__title">{% trans "Чого ми не обіцяємо" %}</h3>
-                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
-                    <p class="pl-kr-note__text">{% trans "Не обіцяємо фіксовану кількість заявок чи ціну заявки до запуску: результат залежить від ніші, конкуренції, сайту й бюджету. Обіцяємо прозору звітність і доступ до всіх даних." %}</p>
-                </div>
             </div>
         </section>
 
