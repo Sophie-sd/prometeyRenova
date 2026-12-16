@@ -10807,8 +10807,8 @@ msgid "В інших країнах"
 msgstr "In other countries"
 
 #: templates/pages/kontekstna-reklama.html
-msgid "Який місячний бюджет на рекламу в Google ви розглядаєте, без вартості наших послуг?"
-msgstr "What monthly Google Ads budget do you have in mind, not counting our fee?"
+msgid "Який місячний бюджет на рекламу в Google ви розглядаєте?"
+msgstr "What monthly Google Ads budget do you have in mind?"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "До 10 000 грн"
