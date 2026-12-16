@@ -21,7 +21,7 @@ class SeoProsuvanniaPageTests(TestCase):
 
     def test_page_ok_with_h1(self):
         html = self._html(self.url)
-        self.assertRegex(html, r'<h1[^>]*>\s*SEO-просування сайту в Україні\s*</h1>')
+        self.assertRegex(html, r'<h1[^>]*>\s*SEO-просування сайту\s*</h1>')
         self.assertIn('name="source_page" value="seo-prosuvannia"', html)
         self.assertIn('data-modal="call-request-modal"', html)
         self.assertIn('Часті питання про SEO-просування', html)
@@ -30,8 +30,8 @@ class SeoProsuvanniaPageTests(TestCase):
 
     def test_ru_en_are_translated(self):
         cases = (
-            ('/ru/seo-prosuvannia/', 'SEO-продвижение сайта в Украине', 'от [HOLD] €'),
-            ('/en/seo-prosuvannia/', 'SEO promotion for websites in Ukraine', 'from [HOLD] €'),
+            ('/ru/seo-prosuvannia/', 'SEO-продвижение сайта', 'от [HOLD] €'),
+            ('/en/seo-prosuvannia/', 'Website SEO', 'from [HOLD] €'),
         )
         for url, h1, price in cases:
             with self.subTest(url=url):
@@ -91,8 +91,8 @@ class SeoProsuvanniaTzTests(TestCase):
     def test_quiz_has_tz_questions_and_site_note(self):
         html = self._html(self.url)
         for text in ('Який у вас сайт?', 'Де ваші клієнти?', 'Що вже робили з SEO?',
-                     'Що для вас найважливіше?', 'Хто готуватиме тексти для сайту?',
-                     'Займалися, але позиції впали', 'Не знаю, порадьте'):
+                     'Що для вас найважливіше?', 'Коли вам потрібен результат?', 'Заявки потрібні якнайшвидше', 'Поки що порівнюємо варіанти',
+                     'Займалися, але позиції впали'):
             self.assertIn(text, html)
         self.assertNotIn('Що потрібно рекламувати?', html)
         self.assertEqual(html.count('data-step="'), 6)
@@ -143,7 +143,7 @@ class SeoProsuvanniaTzTests(TestCase):
     def test_hero_theses_in_tz_order(self):
         html = self._html(self.url)
         hero = html[html.index('id="seo-hero-title"'):]
-        order = [hero.index(s) for s in ('Звіт зі Search Console і GA4', 'Без гарантій «топ-1»', 'Безкоштовна консультація перед стартом')]
+        order = [hero.index(s) for s in ('Звіт зі Search Console і GA4', 'Лише чесні прогнози', 'Безкоштовна консультація перед стартом')]
         self.assertEqual(order, sorted(order))
 
     def test_no_dead_classes_and_balanced_scripts(self):

@@ -103,7 +103,7 @@
 
 {% block page_css %}
 <link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=10">
-<link rel="stylesheet" href="{% static 'css/seo-prosuvannia.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/seo-prosuvannia.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
@@ -117,8 +117,8 @@
             </picture>
             <div class="pl-kr__inner">
                 <div class="pl-kr-hero__copy">
-                    <h1 class="pl-kr-hero__title" id="seo-hero-title">{% trans "SEO-просування сайту в Україні" %}</h1>
-                    <p class="pl-kr-hero__text">{% trans "Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. Щомісяця показуємо звіт зі Search Console і GA4: що зроблено і що змінилось у пошуку. Без обіцянок «топ-1»: результат залежить від ніші, сайту та конкуренції" %}</p>
+                    <h1 class="pl-kr-hero__title" id="seo-hero-title">{% trans "SEO-просування сайту" %}</h1>
+                    <p class="pl-kr-hero__text">{% trans "Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. Щомісяця показуємо звіт зі Search Console і GA4: що зроблено і що змінилось у пошуку." %}</p>
                     <ul class="pl-seo-hero__chips">
                         <li class="pl-seo-hero__chip">
                             <img src="{% static 'images/seo/seo-icon-edit.svg' %}" alt="" width="24" height="24">
@@ -126,7 +126,7 @@
                         </li>
                         <li class="pl-seo-hero__chip">
                             <img src="{% static 'images/seo/seo-icon-tick.svg' %}" alt="" width="24" height="24">
-                            <span>{% trans "Без гарантій «топ-1» — лише чесні прогнози" %}</span>
+                            <span>{% trans "Лише чесні прогнози" %}</span>
                         </li>
                         <li class="pl-seo-hero__chip">
                             <img src="{% static 'images/seo/seo-icon-wallet.svg' %}" alt="" width="24" height="24">
@@ -199,55 +199,32 @@
         <section class="pl-kr-section pl-kr-scope" id="seo-scope" aria-labelledby="seo-scope-title">
             <div class="pl-kr__inner">
                 <h2 class="pl-kr-section__title" id="seo-scope-title">{% trans "Що входить у SEO-просування?" %}</h2>
-                <div class="pl-kr-scope__rows">
-                    <ul class="pl-kr-scope__row pl-kr-scope__row--a">
-                        <li class="pl-kr-card pl-kr-scope__card">
-                            <p class="pl-kr-scope__num">01/</p>
-                            <div>
-                                <h3 class="pl-kr-card__title">{% trans "Технічний аудит" %}</h3>
-                                <p class="pl-kr-card__text">{% trans "Перевіряємо швидкість, індексацію та помилки на сайті" %}</p>
-                            </div>
-                        </li>
-                        <li class="pl-kr-card pl-kr-scope__card">
-                            <p class="pl-kr-scope__num">02/</p>
-                            <div>
-                                <h3 class="pl-kr-card__title">{% trans "Семантика" %}</h3>
-                                <p class="pl-kr-card__text">{% trans "Збираємо запити, за якими вас шукають клієнти" %}</p>
-                            </div>
-                        </li>
-                        <li class="pl-kr-card pl-kr-scope__card">
-                            <p class="pl-kr-scope__num">03/</p>
-                            <div>
-                                <h3 class="pl-kr-card__title">{% trans "Структура сторінок і перелінковка" %}</h3>
-                                <p class="pl-kr-card__text">{% trans "Розподіляємо запити по сторінках і з'єднуємо їх посиланнями" %}</p>
-                            </div>
-                        </li>
-                    </ul>
-                    <ul class="pl-kr-scope__row pl-kr-scope__row--b">
-                        <li class="pl-kr-card pl-kr-scope__card">
-                            <p class="pl-kr-scope__num">04/</p>
-                            <div>
-                                <h3 class="pl-kr-card__title">{% trans "Контент" %}</h3>
-                                <p class="pl-kr-card__text">{% trans "Оптимізуємо наявні тексти та готуємо нові" %}</p>
-                            </div>
-                        </li>
-                        <li class="pl-kr-card pl-kr-scope__card">
-                            <p class="pl-kr-scope__num">05/</p>
-                            <div>
-                                <h3 class="pl-kr-card__title">{% trans "Посилання" %}</h3>
-                                <p class="pl-kr-card__text">{% trans "Нарощуємо посилальний профіль" %}</p>
-                            </div>
-                        </li>
-                        <li class="pl-kr-card pl-kr-scope__card pl-kr-scope__card--glow">
-                            <img class="pl-kr-scope__glow" src="{% static 'images/kontekstna/figma/kr-glow-scope06@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-glow-scope06@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-glow-scope06@2x.webp' %} 2x" alt="" width="530" height="207" loading="lazy" aria-hidden="true">
-                            <p class="pl-kr-scope__num">06/</p>
-                            <div>
-                                <h3 class="pl-kr-card__title">{% trans "Щомісячний звіт" %}</h3>
-                                <p class="pl-kr-card__text">{% trans "Показуємо дані зі Search Console і GA4" %}</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+                <ul class="pl-seo-scope__grid">
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Технічний аудит" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Перевіряємо швидкість, індексацію та помилки на сайті" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Семантика" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Збираємо запити, за якими вас шукають клієнти" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Структура сторінок і перелінковка" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Розподіляємо запити по сторінках і з'єднуємо їх посиланнями" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Контент" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Оптимізуємо наявні тексти та готуємо нові" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Посилання" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Нарощуємо посилальний профіль" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Щомісячний звіт" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "Показуємо дані зі Search Console і GA4" %}</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
@@ -613,9 +590,9 @@
                         <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'corporate_website_v2' %}">{% trans "Детальніше" %}</a>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
-                        <h3 class="pl-kr-card__title">{% trans "Розробка сайтів" %}</h3>
-                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Сайти й інтернет-магазини під ключ" %}</span></p>
-                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'rozrobka_sajtiv' %}">{% trans "Детальніше" %}</a>
+                        <h3 class="pl-kr-card__title">{% trans "Розробка інтернет-магазинів" %}</h3>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Індивідуальний дизайн, каталог, кошик, оплата й Нова Пошта." %}</span></p>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'internet_shop_v2' %}">{% trans "Детальніше" %}</a>
                     </li>
                 </ul>
             </div>
@@ -691,11 +668,12 @@
                         </div>
 
                         <div class="pl-kr-quiz__step" data-step="5" hidden>
-                            <p class="pl-kr-quiz__question">{% trans "Хто готуватиме тексти для сайту?" %}</p>
+                            <p class="pl-kr-quiz__question">{% trans "Коли вам потрібен результат?" %}</p>
                             <div class="pl-kr-quiz__options">
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="own"><span>{% trans "Ми самі" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="you"><span>{% trans "Потрібно, щоб тексти писали ви" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="ask"><span>{% trans "Не знаю, порадьте" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="asap"><span>{% trans "Заявки потрібні якнайшвидше" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="mid"><span>{% trans "Готові чекати 3–6 місяців" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="long"><span>{% trans "Плануємо довгострокову роботу, 6+ місяців" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q5" value="compare"><span>{% trans "Поки що порівнюємо варіанти" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             </div>
                         </div>
                         </div>

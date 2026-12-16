@@ -11433,12 +11433,8 @@ msgid "SEO — довгостроковий канал: помітні змін�
 msgstr "SEO is a long-term channel: noticeable changes usually appear after months, not days. We don't promise exact timelines: they depend on the niche, the state of the website and the competition. We show the progress in a monthly report"
 
 #: templates/pages/seo-prosuvannia.html
-msgid "Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. Щомісяця показуємо звіт зі Search Console і GA4: що зроблено і що змінилось у пошуку. Без обіцянок «топ-1»: результат залежить від ніші, сайту та конкуренції"
-msgstr "Technical audit, keyword research, content and links for service websites and online stores. Every month we show a report from Search Console and GA4: what was done and what changed in search. No “top-1” promises: results depend on the niche, the website and the competition"
-
-#: templates/pages/seo-prosuvannia.html
-msgid "Без гарантій «топ-1» — лише чесні прогнози"
-msgstr "No “top-1” guarantees — only honest forecasts"
+msgid "Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. Щомісяця показуємо звіт зі Search Console і GA4: що зроблено і що змінилось у пошуку."
+msgstr "Technical audit, keyword research, content and links for service websites and online stores. Every month we show a report from Search Console and GA4: what was done and what changed in search."
 
 #: templates/pages/seo-prosuvannia.html
 msgid "Звіт зі Search Console і GA4"
@@ -11745,10 +11741,6 @@ msgid "Merchant Center, товарний фід, Shopping і Performance Max"
 msgstr "Merchant Center, product feed, Shopping and Performance Max"
 
 #: templates/pages/seo-prosuvannia.html
-msgid "Сайти й інтернет-магазини під ключ"
-msgstr "Turnkey websites and online stores"
-
-#: templates/pages/seo-prosuvannia.html
 msgid "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок"
 msgstr "Answer 5 questions — then we'll advise you free of charge and send an estimate"
 
@@ -11845,17 +11837,33 @@ msgid "Усе разом"
 msgstr "All of the above"
 
 #: templates/pages/seo-prosuvannia.html
-msgid "Хто готуватиме тексти для сайту?"
-msgstr "Who will prepare the site copy?"
-
-#: templates/pages/seo-prosuvannia.html
-msgid "Ми самі"
-msgstr "We will"
-
-#: templates/pages/seo-prosuvannia.html
-msgid "Потрібно, щоб тексти писали ви"
-msgstr "We need you to write the copy"
-
-#: templates/pages/seo-prosuvannia.html
 msgid "Можемо створити сайт одразу з урахуванням SEO."
 msgstr "We can also build the site with SEO in mind from the start."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO-просування сайту"
+msgstr "Website SEO"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Лише чесні прогнози"
+msgstr "Honest forecasts only"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Коли вам потрібен результат?"
+msgstr "When do you need results?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Заявки потрібні якнайшвидше"
+msgstr "We need leads as soon as possible"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Готові чекати 3–6 місяців"
+msgstr "We can wait 3–6 months"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Плануємо довгострокову роботу, 6+ місяців"
+msgstr "We plan long-term work, 6+ months"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Поки що порівнюємо варіанти"
+msgstr "Still comparing options"
