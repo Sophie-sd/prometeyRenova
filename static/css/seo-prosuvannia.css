@@ -348,3 +348,32 @@
         white-space: nowrap;
     }
 }
+
+/* ===== Правки Софії 16.12 (16:57): 7 карток «Що входить у SEO-просування?» ===== */
+/* 700–1023: 2 колонки, остання (7-ма) картка на всю ширину — без «сироти». */
+@media (min-width: 700px) and (max-width: 1023px) {
+    .pl-seo-scope__grid > :last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Від 1024: сітка з 12 частин. Перші 4 картки по 3 частини (ряд 4), останні 3 по 4 частини (ряд 3) — обидва ряди повні. */
+@media (min-width: 1024px) {
+    .pl-seo-scope__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .pl-seo-scope__grid > * {
+        grid-column: span 3;
+    }
+
+    .pl-seo-scope__grid > :nth-child(n + 5) {
+        grid-column: span 4;
+    }
+}
+
+@media (min-width: 1280px) {
+    .pl-seo-scope__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}

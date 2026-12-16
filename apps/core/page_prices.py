@@ -6,8 +6,8 @@ None = ціну ще не затверджено: на сторінці стої
 """
 
 # /seo-prosuvannia/
-SEO_AUDIT_EUR = None  # «Аудит і стратегія», від … €
-SEO_MANAGE_EUR = None  # «Ведення SEO», від … €/міс
+SEO_AUDIT_EUR = 150  # «Аудит і стратегія», від … €
+SEO_MANAGE_EUR = 200  # «Ведення SEO», від … €/міс
 
 # /marketynhova-ahentsiia/
 MKT_CHANNEL_EUR = None  # «Один канал», від … €/міс

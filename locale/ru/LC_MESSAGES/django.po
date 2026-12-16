@@ -8611,8 +8611,8 @@ msgid "Аудит і стратегія"
 msgstr "Аудит и стратегия"
 
 #: templates/pages/seo-prosuvannia.html
-msgid "Разова робота: аудит сайту, семантика, план"
-msgstr "Разовая работа: аудит сайта, семантика, план"
+msgid "Разова робота: аудит сайту, семантика, план на 3 місяці. Строк 5–7 робочих днів"
+msgstr "Разовая работа: аудит сайта, семантика, план на 3 месяца. Срок 5–7 рабочих дней"
 
 #: templates/pages/seo-prosuvannia.html
 msgid "Ведення SEO"
@@ -8829,3 +8829,12 @@ msgstr "Планируем долгосрочную работу, 6+ месяц�
 #: templates/pages/seo-prosuvannia.html
 msgid "Поки що порівнюємо варіанти"
 msgstr "Пока сравниваем варианты"
+
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Видимість у пошуку ШІ"
+msgstr "Видимость в поиске ИИ"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "FAQ і розмітка для Google AI Overviews і ChatGPT"
+msgstr "FAQ и разметка для Google AI Overviews и ChatGPT"

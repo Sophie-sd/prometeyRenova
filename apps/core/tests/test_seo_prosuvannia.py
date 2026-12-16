@@ -30,8 +30,8 @@ class SeoProsuvanniaPageTests(TestCase):
 
     def test_ru_en_are_translated(self):
         cases = (
-            ('/ru/seo-prosuvannia/', 'SEO-продвижение сайта', 'от [HOLD] €'),
-            ('/en/seo-prosuvannia/', 'Website SEO', 'from [HOLD] €'),
+            ('/ru/seo-prosuvannia/', 'SEO-продвижение сайта', 'от 150 €'),
+            ('/en/seo-prosuvannia/', 'Website SEO', 'from €150'),
         )
         for url, h1, price in cases:
             with self.subTest(url=url):
@@ -39,7 +39,7 @@ class SeoProsuvanniaPageTests(TestCase):
                 self.assertRegex(html, r'<h1[^>]*>\s*' + re.escape(h1) + r'\s*</h1>')
                 self.assertIn(price, html)
                 main = html[html.index('<main'):html.index('</main>')] if '<main' in html else html
-                for uk in ('Кому підходить', 'Звіти й гарантії', 'Часті питання про SEO', 'від [HOLD]'):
+                for uk in ('Кому підходить', 'Звіти й гарантії', 'Часті питання про SEO', 'від [HOLD]'):  # ціни SEO задані, [HOLD] на сторінці немає
                     self.assertNotIn(uk, main)
 
     def test_canonical_and_hreflang_per_language(self):
@@ -101,22 +101,27 @@ class SeoProsuvanniaTzTests(TestCase):
 
     def test_faq_answers_from_tz(self):
         html = self._html(self.url)
-        self.assertEqual(html.count('[HOLD]'), 3)  # лише ціна: аудит, ведення, відповідь FAQ 1
+        self.assertEqual(html.count('[HOLD]'), 0)  # ціни SEO задані в apps/core/page_prices.py
         self.assertIn('Ні. Ніхто не може гарантувати перше місце в Google', html)
         self.assertIn('Гарантій потрапляння у відповіді ШІ немає', html)
-        self.assertIn('Ведення SEO коштує від [HOLD] € на місяць', html)
+        self.assertIn('Ведення SEO коштує від 200 € на місяць', html)
 
     def test_faq_schema_excludes_hold_question_until_price_set(self):
         def schema(html):
             blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
             return json.loads([b for b in blocks if '"FAQPage"' in b][0])['mainEntity']
 
-        self.assertEqual(len(schema(self._html(self.url))), 8)
+        html = self._html(self.url)
+        self.assertEqual(len(schema(html)), 9)  # ціна ведення задана — питання з ціною в schema
+        self.assertIn('Ведення SEO коштує від 200 € на місяць', html)
         with mock.patch.object(page_prices, 'SEO_MANAGE_EUR', 250), mock.patch.object(page_prices, 'SEO_AUDIT_EUR', 300):
             html = self._html(self.url)
             self.assertEqual(len(schema(html)), 9)
             self.assertIn('Ведення SEO коштує від 250 € на місяць', html)
             self.assertNotIn('[HOLD]', html[html.index('<main'):html.index('</main>')])
+
+        with mock.patch.object(page_prices, 'SEO_MANAGE_EUR', None):
+            self.assertEqual(len(schema(self._html(self.url))), 8)
 
     def test_prices_live_in_one_place_and_switch_currency(self):
         html = self._html(self.url)

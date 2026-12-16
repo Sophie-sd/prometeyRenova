@@ -103,7 +103,7 @@
 
 {% block page_css %}
 <link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=10">
-<link rel="stylesheet" href="{% static 'css/seo-prosuvannia.css' %}?v=4">
+<link rel="stylesheet" href="{% static 'css/seo-prosuvannia.css' %}?v=5">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
@@ -219,6 +219,10 @@
                     <li class="pl-kr-card">
                         <h3 class="pl-kr-card__title">{% trans "Посилання" %}</h3>
                         <p class="pl-kr-card__text">{% trans "Нарощуємо посилальний профіль" %}</p>
+                    </li>
+                    <li class="pl-kr-card">
+                        <h3 class="pl-kr-card__title">{% trans "Видимість у пошуку ШІ" %}</h3>
+                        <p class="pl-kr-card__text">{% trans "FAQ і розмітка для Google AI Overviews і ChatGPT" %}</p>
                     </li>
                     <li class="pl-kr-card">
                         <h3 class="pl-kr-card__title">{% trans "Щомісячний звіт" %}</h3>
@@ -361,7 +365,7 @@
                                 <h3 class="pl-kr-price__name">{% trans "Аудит і стратегія" %}</h3>
                                 {% include 'fx/seo_prices.html' with what='audit' %}
                             </div>
-                            <p class="pl-kr-price__text">{% trans "Разова робота: аудит сайту, семантика, план" %}</p>
+                            <p class="pl-kr-price__text">{% trans "Разова робота: аудит сайту, семантика, план на 3 місяці. Строк 5–7 робочих днів" %}</p>
                         </article>
                         <article class="pl-kr-card pl-kr-price__card">
                             <div class="pl-kr-price__top">
