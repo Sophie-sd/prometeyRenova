@@ -418,3 +418,38 @@ body.pl-rim-body button.pl-kr-btn--light {
         grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 }
+
+/* ===== Правки Софії 16.12 =====
+   Картки на фото-фоні — як картки «Як ми створюємо сайт» на головній
+   (.hf-step): темне скло, тонка рамка, розмиття. Ті самі значення, без нових токенів. */
+.pl-rim-team .pl-kr-card,
+.pl-rim-steps .pl-kr-steps__item {
+    background: rgba(12, 12, 12, .72);
+    border-color: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .pl-rim-team .pl-kr-card,
+    .pl-rim-steps .pl-kr-steps__item {
+        background: rgba(12, 12, 12, .86);
+    }
+}
+
+/* Опис блоку «Реклама і магазин — від однієї команди» на фото-фоні: основний колір тексту замість сірого. */
+.pl-rim-team .pl-kr-section__lead {
+    color: var(--pl-text);
+}
+
+/* «Вартість»: опис одразу під лінією, без розтягування картки. */
+.pl-rim-price .pl-kr-price__card {
+    justify-content: flex-start;
+    min-height: 0;
+}
+
+/* «Від чого залежить вартість?»: підпис по центру своєї комірки. */
+.pl-rim-price .pl-kr-factors__label {
+    text-align: center;
+}

@@ -11476,8 +11476,8 @@ msgstr "Yes, we work with stores on any platform. First we check the site and wh
 msgid "Ми налаштовуємо відстеження через Google Analytics 4 і Google Tag Manager. Фіксуються замовлення в кошику, відправлені форми й кліки на телефон і месенджери. Так ви бачите, які кампанії й товари приносять продажі, а ми оптимізуємо рекламу саме під них."
 msgstr "We set up tracking with Google Analytics 4 and Google Tag Manager. It records cart orders, submitted forms and clicks on the phone number and messengers. This way you see which campaigns and products bring sales, and we optimize the ads for them."
 
-msgid "Налаштовуємо Merchant Center, товарний фід і рекламу товарів у Google: Shopping та Performance Max. Магазини ми й самі створюємо, тому помилки у фіді та розмітці виправляємо прямо на сайті. Показуємо ваші товари людям, які вже шукають, що купити"
-msgstr "We set up Merchant Center, the product feed and product ads on Google: Shopping and Performance Max. We build online stores ourselves, so we fix feed and markup errors right on the site. We show your products to people who are already looking for something to buy"
+msgid "Налаштовуємо Merchant Center, товарний фід і рекламу товарів у Google: Shopping та Performance Max. Магазини ми й самі створюємо, тому помилки у фіді та розмітці виправляємо прямо на сайті"
+msgstr "We set up Merchant Center, the product feed and product ads on Google: Shopping and Performance Max. We build online stores ourselves, so we fix feed and markup errors right on the site."
 
 msgid "Merchant Center і товарний фід під ключ"
 msgstr "Turnkey Merchant Center and product feed"
@@ -11644,12 +11644,6 @@ msgstr "Product status"
 msgid "Показуємо, які товари схвалено, а які відхилено і чому"
 msgstr "We show which products are approved, which are disapproved and why"
 
-msgid "Чого ми не обіцяємо?"
-msgstr "What don't we promise?"
-
-msgid "Не обіцяємо швидку модерацію Google, фіксовану кількість замовлень чи окупність до запуску: результат залежить від каталогу, цін, конкуренції й бюджету"
-msgstr "We don't promise fast Google moderation, a fixed number of orders or payback before launch: results depend on your catalog, prices, competition and budget"
-
 msgid "Merchant Center, фід, кампанії, відстеження"
 msgstr "Merchant Center, feed, campaigns, tracking"
 
@@ -11688,12 +11682,6 @@ msgstr "Setup and management of Google Search ads"
 
 msgid "Аудит, семантика, контент і звіти з Search Console"
 msgstr "Audit, keywords, content and Search Console reports"
-
-msgid "Маркетингова агенція"
-msgstr "Marketing agency"
-
-msgid "Реклама й сайт в одній команді"
-msgstr "Ads and website in one team"
 
 msgid "Інтернет-магазин під ключ"
 msgstr "Turnkey online store"
