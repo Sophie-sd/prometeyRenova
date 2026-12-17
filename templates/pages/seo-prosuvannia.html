@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% load static i18n calc_cta_tags fx_tags %}
+{% load static i18n calc_cta_tags fx_tags seo_price_text %}
 {# /seo-prosuvannia/ — Figma «СЕО просуваня» (desktop 20:1235, mobile 20:783). uk, ru, en. #}
-{# [HOLD]: дві ціни (apps/core/page_prices.py), блок «Кейси» (немає скрінів — не рендеримо). Решта — за ТЗ «маркетингові сторінки». #}
+{# Блок «Кейси» (немає скрінів — не рендеримо). Ціни — apps/core/page_prices.py. Решта — за ТЗ «маркетингові сторінки». #}
 
 {% block body_attrs %} class="pl-kr-body" data-modal-source-page="seo-prosuvannia-modal"{% endblock %}
 
@@ -85,7 +85,7 @@
       "name": "{% filter escapejs %}{% trans "Скільки коштує SEO-просування сайту?" %}{% endfilter %}",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "{% trans "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту." as faq_a %}{% filter escapejs %}{% fx_page_text faq_a 'SEO_MANAGE_EUR' %}{% endfilter %}"
+        "text": "{% filter escapejs %}{% trans "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Аудит і стратегія — від {audit} разово. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту." as faq_a %}{% fx_seo_faq_text faq_a %}{% endfilter %}"
       }
     }{% endif %}
   ]
@@ -222,7 +222,7 @@
                     </li>
                     <li class="pl-kr-card">
                         <h3 class="pl-kr-card__title">{% trans "Видимість у пошуку ШІ" %}</h3>
-                        <p class="pl-kr-card__text">{% trans "FAQ і розмітка для Google AI Overviews і ChatGPT" %}</p>
+                        <p class="pl-kr-card__text">{% trans "FAQ і структура контенту для Google AI Overviews і ChatGPT" %}</p>
                     </li>
                     <li class="pl-kr-card">
                         <h3 class="pl-kr-card__title">{% trans "Щомісячний звіт" %}</h3>
@@ -243,7 +243,7 @@
                     </li>
                     <li class="pl-kr-card">
                         <h3 class="pl-kr-card__title">{% trans "Сайти інших студій" %}</h3>
-                        <p class="pl-kr-card__text">{% trans "Проводимо аудит і самостійно вносимо правки в поточний сайт" %}</p>
+                        <p class="pl-kr-card__text">{% trans "Передаємо завдання вашому розробнику або вносимо зміни за домовленістю" %}</p>
                     </li>
                     <li class="pl-kr-card">
                         <h3 class="pl-kr-card__title">{% trans "Інтернет-магазини" %}</h3>
@@ -584,7 +584,7 @@
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Реклама інтернет-магазину" %}</h3>
-                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Merchant Center, товарний фід, Shopping і Performance Max" %}</span></p>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Merchant Center, товарний фід, Shopping і Performance Max." %}</span></p>
                         {# Сторінки ще немає в main (PR #34) — поки без посилання. #}
                         <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
                     </li>

@@ -8838,3 +8838,15 @@ msgstr "Видимость в поиске ИИ"
 #: templates/pages/seo-prosuvannia.html
 msgid "FAQ і розмітка для Google AI Overviews і ChatGPT"
 msgstr "FAQ и разметка для Google AI Overviews и ChatGPT"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "FAQ і структура контенту для Google AI Overviews і ChatGPT"
+msgstr "FAQ и структура контента для Google AI Overviews и ChatGPT"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Передаємо завдання вашому розробнику або вносимо зміни за домовленістю"
+msgstr "Передаём задачи вашему разработчику или вносим изменения по договорённости"
+
+#: templates/fx/seo_prices.html #: templates/pages/seo-prosuvannia.html
+msgid "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Аудит і стратегія — від {audit} разово. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту."
+msgstr "Стоимость зависит от типа сайта, количества страниц и языков, конкуренции и объёма контента. Аудит и стратегия — от {audit} разово. Ведение SEO стоит от {price} в месяц. Точную сумму пришлём после короткого теста."

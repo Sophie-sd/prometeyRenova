@@ -1,8 +1,8 @@
-{% load i18n fx_tags %}
+{% load i18n fx_tags seo_price_text %}
 {% if what == 'audit' %}
 <p id="fx-seo-audit" class="pl-kr-price__cost"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>{% fx_page_from 'SEO_AUDIT_EUR' %}</p>
 {% elif what == 'manage' %}
 <p id="fx-seo-manage" class="pl-kr-price__cost"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>{% fx_page_from 'SEO_MANAGE_EUR' %}<span class="pl-kr-price__per">{% trans "/міс" %}</span></p>
 {% elif what == 'faq' %}
-<p id="fx-seo-faq-q1" class="pl-kr-faq__a"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>{% trans "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту." as t %}{% fx_page_text t 'SEO_MANAGE_EUR' %}</p>
+<p id="fx-seo-faq-q1" class="pl-kr-faq__a"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>{% trans "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Аудит і стратегія — від {audit} разово. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту." as t %}{% fx_seo_faq_text t %}</p>
 {% endif %}

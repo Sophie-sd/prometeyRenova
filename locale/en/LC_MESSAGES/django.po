@@ -10527,7 +10527,7 @@ msgstr "Pick a format"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Прозорість і гарантії"
-msgstr "Transparency, guarantees"
+msgstr "Transparency and guarantees"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Рекламний кабінет — ваш"
@@ -11876,3 +11876,15 @@ msgstr "Visibility in AI search"
 #: templates/pages/seo-prosuvannia.html
 msgid "FAQ і розмітка для Google AI Overviews і ChatGPT"
 msgstr "FAQ and markup for Google AI Overviews and ChatGPT"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "FAQ і структура контенту для Google AI Overviews і ChatGPT"
+msgstr "FAQ and content structure for Google AI Overviews and ChatGPT"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Передаємо завдання вашому розробнику або вносимо зміни за домовленістю"
+msgstr "We pass the tasks to your developer or make the changes by agreement"
+
+#: templates/fx/seo_prices.html #: templates/pages/seo-prosuvannia.html
+msgid "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Аудит і стратегія — від {audit} разово. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту."
+msgstr "The cost depends on the type of site, the number of pages and languages, competition and the volume of content. Audit and strategy — from {audit} one-time. SEO management costs from {price} per month. We will send the exact amount after a short quiz."
