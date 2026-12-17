@@ -46,6 +46,8 @@ PAGE_LANGUAGES: dict[str, tuple[str, ...]] = {
     'rozrobka_sajtiv': ('uk', 'ru', 'en'),
     'kontekstna_reklama': ALL_LANGS,
     'seo_prosuvannia': ALL_LANGS,
+    # Shopping landing: ru/en are translated (2026-12-14), all three are indexable.
+    'reklama_internet_magazynu': ALL_LANGS,
 }
 
 BLOG_DETAIL = 'blog:blog_detail'
@@ -150,6 +152,18 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
         'SEO Promotion in Ukraine: Audit and Reports | PrometeyLabs',
         'Technical audit, keyword research, content and links for service websites and online '
         'stores. A monthly Search Console and GA4 report. No “top-1” promises.',
+    ),
+    ('reklama_internet_magazynu', 'uk'): (
+        'Реклама інтернет-магазину в Google Shopping | PrometeyLabs',
+        'Налаштовуємо Google Shopping і Performance Max для інтернет-магазину: від 200 €, супровід від 150 €/міс. Merchant Center, товарний фід і запуск за 3 робочі дні.',
+    ),
+    ('reklama_internet_magazynu', 'ru'): (
+        'Реклама интернет-магазина в Google Shopping | PrometeyLabs',
+        'Настраиваем Google Shopping и Performance Max для интернет-магазина: от 200 €, ведение от 150 €/мес. Merchant Center, товарный фид и запуск за 3 рабочих дня.',
+    ),
+    ('reklama_internet_magazynu', 'en'): (
+        'Google Shopping Ads for Online Stores | PrometeyLabs',
+        'Google Shopping and Performance Max setup for online stores from €200, management from €150/mo. Merchant Center, product feed and launch in 3 business days.',
     ),
     ('portfolio', 'uk'): (
         'Портфоліо PrometeyLabs: сайти під ключ для бізнесу',

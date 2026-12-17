@@ -261,7 +261,7 @@
                         </div>
                     </li>
                 </ul>
-                <span class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next"><span>{% trans "Детальніше про рекламу інтернет-магазину" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></span>
+                <a class="pl-kr-btn pl-kr-btn--accent pl-kr-btn--next" href="{% url 'reklama_internet_magazynu' %}"><span>{% trans "Детальніше про рекламу інтернет-магазину" %}</span><span class="pl-kr-btn__icon pl-kr-btn__icon--arrow" aria-hidden="true"><img src="{% static 'images/kontekstna/figma/kr-icon-arrow.svg' %}" alt="" width="18" height="12"></span></a>
             </div>
         </section>
 
@@ -301,7 +301,7 @@
             </div>
         </section>
 
-        <section class="pl-kr-section pl-kr-steps" aria-labelledby="kr-steps-title">
+        <section class="pl-kr-section pl-kr-steps pl-kr-steps--glass" aria-labelledby="kr-steps-title">
             <picture class="pl-kr-bg pl-kr-bg--steps">
                 <source media="(max-width: 1023px)" srcset="{% static 'images/kontekstna/figma/kr-m-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-m-bg-steps@2x.webp' %} 2x" width="390" height="1017">
                 <img src="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-steps@2x.webp' %} 2x" alt="" width="1440" height="734" loading="lazy" aria-hidden="true">
@@ -368,13 +368,6 @@
                         <p class="pl-kr-card__text">{% trans "Не платите за кліки по нецільових запитах." %}</p>
                     </li>
                 </ul>
-                <div class="pl-kr-note">
-                    <span class="pl-kr-note__iconbox"><img class="pl-kr-note__icon" src="{% static 'images/kontekstna/figma/kr-icon-question.svg' %}" alt="" width="41" height="41" aria-hidden="true"></span>
-                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
-                    <h3 class="pl-kr-note__title">{% trans "Чого ми не обіцяємо" %}</h3>
-                    <span class="pl-kr-note__rule" aria-hidden="true"></span>
-                    <p class="pl-kr-note__text">{% trans "Не обіцяємо фіксовану кількість заявок чи ціну заявки до запуску: результат залежить від ніші, конкуренції, сайту й бюджету. Обіцяємо прозору звітність і доступ до всіх даних." %}</p>
-                </div>
             </div>
         </section>
 
@@ -607,7 +600,7 @@
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Реклама інтернет-магазину" %}</h3>
                         <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Merchant Center, товарний фід, Shopping і Performance Max." %}</span></p>
-                        <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'reklama_internet_magazynu' %}">{% trans "Детальніше" %}</a>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "SEO-просування" %}</h3>
