@@ -585,8 +585,7 @@
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Реклама інтернет-магазину" %}</h3>
                         <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Merchant Center, товарний фід, Shopping і Performance Max." %}</span></p>
-                        {# Сторінки ще немає в main (PR #34) — поки без посилання. #}
-                        <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
+                        <a class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block" href="{% url 'reklama_internet_magazynu' %}">{% trans "Детальніше" %}</a>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "Розробка корпоративних сайтів і лендингів" %}</h3>
