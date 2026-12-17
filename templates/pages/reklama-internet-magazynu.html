@@ -43,7 +43,7 @@
       "name": "{% filter escapejs %}{% trans "Скільки коштує налаштування Google Shopping?" %}{% endfilter %}",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "{% filter escapejs %}{% trans "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Супровід після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта." %}{% endfilter %}"
+        "text": "{% filter escapejs %}{% trans "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Ведення після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта." %}{% endfilter %}"
       }
     },
     {
@@ -80,7 +80,7 @@
     },
     {
       "@type": "Question",
-      "name": "{% filter escapejs %}{% trans "Як ви відстежуєте заявки: форми, дзвінки, месенджери?" %}{% endfilter %}",
+      "name": "{% filter escapejs %}{% trans "Як ви відстежуєте замовлення: форми, дзвінки, месенджери?" %}{% endfilter %}",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "{% filter escapejs %}{% trans "Ми налаштовуємо відстеження через Google Analytics 4 і Google Tag Manager. Фіксуються замовлення в кошику, відправлені форми й кліки на телефон і месенджери. Так ви бачите, які кампанії й товари приносять продажі, а ми оптимізуємо рекламу саме під них." %}{% endfilter %}"
@@ -293,7 +293,7 @@
                 <img src="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %}" srcset="{% static 'images/kontekstna/figma/kr-bg-steps@1x.webp' %} 1x, {% static 'images/kontekstna/figma/kr-bg-steps@2x.webp' %} 2x" alt="" width="1440" height="734" loading="lazy" aria-hidden="true">
             </picture>
             <div class="pl-kr__inner">
-                <h2 class="pl-kr-section__title" id="rim-steps-title">{% trans "Як ми працюємо?" %}</h2>
+                <h2 class="pl-kr-section__title" id="rim-steps-title">{% trans "Як ми працюємо" %}</h2>
                 <ol class="pl-kr-steps__list">
                     <li class="pl-kr-steps__item">
                         <h3 class="pl-kr-steps__title">{% trans "Заявка" %}</h3>
@@ -369,7 +369,7 @@
                     </article>
                     <article class="pl-kr-card pl-kr-price__card">
                         <div class="pl-kr-price__top">
-                            <h3 class="pl-kr-price__name">{% trans "Супровід" %}</h3>
+                            <h3 class="pl-kr-price__name">{% trans "Ведення" %}</h3>
                             {% include 'fx/kr_prices.html' with what='manage' %}
                         </div>
                         <p class="pl-kr-price__text">{% trans "Оптимізація фіду й кампаній, звіти" %}</p>
@@ -549,7 +549,7 @@
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Скільки коштує налаштування Google Shopping?" %}</summary>
-                        <p class="pl-kr-faq__a">{% trans "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Супровід після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта." %}</p>
+                        <p class="pl-kr-faq__a">{% trans "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Ведення після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Чим Shopping відрізняється від Performance Max?" %}</summary>
@@ -568,7 +568,7 @@
                         <p class="pl-kr-faq__a">{% trans "Так, ми працюємо з магазинами на будь-якій платформі. Спочатку перевіряємо сайт і можливість вивантажити товарний фід, потім налаштовуємо Merchant Center і кампанію. Запуск займає 3 робочі дні. Усі акаунти реєструються на вас і залишаються вашими." %}</p>
                     </details>
                     <details class="pl-kr-faq__item">
-                        <summary class="pl-kr-faq__q">{% trans "Як ви відстежуєте заявки: форми, дзвінки, месенджери?" %}</summary>
+                        <summary class="pl-kr-faq__q">{% trans "Як ви відстежуєте замовлення: форми, дзвінки, месенджери?" %}</summary>
                         <p class="pl-kr-faq__a">{% trans "Ми налаштовуємо відстеження через Google Analytics 4 і Google Tag Manager. Фіксуються замовлення в кошику, відправлені форми й кліки на телефон і месенджери. Так ви бачите, які кампанії й товари приносять продажі, а ми оптимізуємо рекламу саме під них." %}</p>
                     </details>
                 </div>
@@ -586,7 +586,7 @@
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">
                         <h3 class="pl-kr-card__title">{% trans "SEO-просування" %}</h3>
-                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Аудит, семантика, контент і звіти з Search Console" %}</span></p>
+                        <p class="pl-kr-more__desc"><img class="pl-kr-more__quote" src="{% static 'images/kontekstna/figma/kr-icon-quote.svg' %}" alt="" width="35" height="33" aria-hidden="true"><span>{% trans "Аудит, семантика, контент і звіти зі Search Console." %}</span></p>
                         <span class="pl-kr-btn pl-kr-btn--outline pl-kr-btn--block">{% trans "Детальніше" %}</span>
                     </li>
                     <li class="pl-kr-card pl-kr-more__card">

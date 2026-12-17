@@ -10524,7 +10524,7 @@ msgstr "Pick a format"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Прозорість і гарантії"
-msgstr "Transparency, guarantees"
+msgstr "Transparency and guarantees"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Рекламний кабінет — ваш"
@@ -11792,3 +11792,11 @@ msgstr "Social media ads only"
 #: templates/pages/reklama-internet-magazynu.html
 msgid "Можемо також створити інтернет-магазин, готовий до Google Shopping."
 msgstr "We can also build an online store that is ready for Google Shopping."
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Як ви відстежуєте замовлення: форми, дзвінки, месенджери?"
+msgstr "How do you track orders: forms, calls, messengers?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Ведення після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта."
+msgstr "Setup costs from €200. The final price depends on the number of products, the state of the feed and what is already connected on the site. Management after launch is from €150 a month. You pay the ad budget to Google separately, from your own account."
