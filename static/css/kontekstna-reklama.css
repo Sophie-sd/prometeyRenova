@@ -1989,3 +1989,9 @@ span.pl-kr-btn {
         background: rgba(12, 12, 12, .86);
     }
 }
+
+/* «Від чого залежить вартість»: номер і підпис по центру своєї зони (правило Софії 17.12). */
+.pl-kr-factors__item {
+    align-items: center;
+    text-align: center;
+}
