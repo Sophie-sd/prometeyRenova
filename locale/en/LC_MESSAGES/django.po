@@ -10579,7 +10579,7 @@ msgstr "Ad setup and launch: analysis, campaign structure, ads and lead tracking
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Ведення"
-msgstr "Manage"
+msgstr "Management"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Оптимізація кампаній, звіти, зміни в налаштуваннях і пропозиції з масштабування."

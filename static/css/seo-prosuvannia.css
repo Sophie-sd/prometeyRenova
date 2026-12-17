@@ -200,15 +200,20 @@
         max-width: 620px;
     }
 
+    /* Плашки однакової ширини й висоти; найдовший текст (uk/ru/en) — максимум 2 рядки. */
     .pl-seo-hero__chips {
         flex-direction: row;
         justify-content: center;
-        width: auto;
+        align-items: stretch;
+        gap: 20px;
+        width: 100%;
+        max-width: 920px;
+        margin-inline: auto;
     }
 
     .pl-seo-hero__chip {
-        flex: 0 1 246px;
-        align-items: flex-start;
+        flex: 1 1 0;
+        align-items: center;
         font-size: 14px;
     }
 
