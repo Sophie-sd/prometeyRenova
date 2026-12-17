@@ -453,3 +453,28 @@ body.pl-rim-body button.pl-kr-btn--light {
 .pl-rim-price .pl-kr-factors__label {
     text-align: center;
 }
+
+/* ===== Правки Софії 17.12 (мобільна): «Як ми працюємо» =====
+   320–767: одна колонка, як у Figma mobile (27:4907), тож картки не
+   розтягуються під сусідку й не лишаються порожніми. Опис одразу під
+   заголовком, заголовки — кольором бренду. */
+@media (max-width: 767px) {
+    .pl-rim-steps .pl-kr-steps__list {
+        grid-template-columns: 1fr;
+    }
+
+    .pl-rim-steps .pl-kr-steps__item,
+    .pl-rim-steps .pl-kr-steps__item:nth-child(3),
+    .pl-rim-steps .pl-kr-steps__item:nth-child(4),
+    .pl-rim-steps .pl-kr-steps__item:last-child {
+        grid-column: auto;
+        min-height: 0;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .pl-rim-steps .pl-kr-steps__title {
+        color: var(--pl-acc);
+        text-wrap: balance;
+    }
+}

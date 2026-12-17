@@ -9198,3 +9198,23 @@ msgstr "Как вы отслеживаете заказы: формы, звон�
 #: templates/pages/reklama-internet-magazynu.html
 msgid "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Ведення після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта."
 msgstr "Настройка стоит от 200 €. Итоговая цена зависит от количества товаров, состояния фида и того, что уже подключено на сайте. Ведение после запуска — от 150 € в месяц. Рекламный бюджет вы оплачиваете Google отдельно, со своего аккаунта."
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Merchant і модерація"
+msgstr "Merchant и модерация"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Конструктор"
+msgstr "Конструктор"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Сайт, створений у PrometeyLabs"
+msgstr "Сайт, созданный в PrometeyLabs"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Сайт, написаний з нуля (код)"
+msgstr "Сайт, написанный с нуля (код)"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Маркетплейс (Rozetka, Prom)"
+msgstr "Маркетплейс (Rozetka, Prom)"

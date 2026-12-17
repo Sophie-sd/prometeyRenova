@@ -1995,3 +1995,21 @@ span.pl-kr-btn {
     align-items: center;
     text-align: center;
 }
+
+/* ===== Правки Софії 17.12 (мобільна): квіз компактніший =====
+   Спільний min-height кроків лишається, щоб кнопки не стрибали, але
+   підігнаний під найвищий крок кожної сторінки (uk/ru/en, 320–1023)
+   з малим запасом. Desktop (>=1024) без змін. */
+@media (max-width: 1023px) {
+    .pl-kr .pl-kr-quiz__stage {
+        min-height: 396px;
+    }
+
+    .pl-rim .pl-kr-quiz__stage {
+        min-height: 448px;
+    }
+
+    .pl-seo .pl-kr-quiz__stage {
+        min-height: 364px;
+    }
+}

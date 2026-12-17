@@ -30,7 +30,7 @@ class ReklamaInternetMagazynuPageTests(TestCase):
 
     def test_quiz_has_tz_questions_and_note(self):
         html = self._html('/reklama-internet-magazynu/')
-        for text in ('На чому створено ваш магазин?', 'Створений у PrometeyLabs', 'Магазину ще немає',
+        for text in ('На чому створено ваш магазин?', 'Сайт, створений у PrometeyLabs', 'Магазину ще немає',
                      'Скільки товарів у каталозі?', 'Що з Merchant Center?',
                      'Яку рекламу в Google ви вже запускали?', 'Не знаю, порадьте'):
             self.assertIn(text, html)
