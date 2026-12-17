@@ -382,3 +382,14 @@
         grid-template-columns: repeat(12, minmax(0, 1fr));
     }
 }
+
+/* ===== Правки Софії 17.12 (мобільна): лід у hero — більший і жирніший.
+   Уже по центру разом з H1 (.pl-kr-hero__copy). Desktop без змін. */
+@media (max-width: 1023px) {
+    .pl-seo-hero .pl-kr-hero__text {
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--pl-text);
+    }
+}

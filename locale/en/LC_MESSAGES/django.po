@@ -12235,3 +12235,23 @@ msgstr "How do you track orders: forms, calls, messengers?"
 #: templates/pages/reklama-internet-magazynu.html
 msgid "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Ведення після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта."
 msgstr "Setup costs from €200. The final price depends on the number of products, the state of the feed and what is already connected on the site. Management after launch is from €150 a month. You pay the ad budget to Google separately, from your own account."
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Merchant і модерація"
+msgstr "Merchant and moderation"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Конструктор"
+msgstr "Website builder"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Сайт, створений у PrometeyLabs"
+msgstr "Website built by PrometeyLabs"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Сайт, написаний з нуля (код)"
+msgstr "Custom-coded website"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Маркетплейс (Rozetka, Prom)"
+msgstr "Marketplace (Rozetka, Prom)"

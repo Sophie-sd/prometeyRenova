@@ -5880,3 +5880,23 @@ msgstr "PrometeyLabs — веб-студія з Києва. Працюємо з 
 msgid "розробку сайтів під ключ"
 msgstr "розробку сайтів під ключ"
 
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Merchant і модерація"
+msgstr ""
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Конструктор"
+msgstr ""
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Сайт, створений у PrometeyLabs"
+msgstr ""
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Сайт, написаний з нуля (код)"
+msgstr ""
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Маркетплейс (Rozetka, Prom)"
+msgstr ""

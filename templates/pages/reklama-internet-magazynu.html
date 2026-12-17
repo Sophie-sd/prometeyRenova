@@ -100,8 +100,8 @@
 {% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=10">
-<link rel="stylesheet" href="{% static 'css/reklama-internet-magazynu.css' %}?v=3">
+<link rel="stylesheet" href="{% static 'css/kontekstna-reklama.css' %}?v=12">
+<link rel="stylesheet" href="{% static 'css/reklama-internet-magazynu.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/pl-proof-blocks.css' %}?v=4">
 <link rel="stylesheet" href="{% static 'css/components/calc-cta.css' %}?v=9">
 {% endblock %}
@@ -304,7 +304,7 @@
                         <p class="pl-kr-steps__text">{% trans "Безкоштовно консультуємо й дивимось, чи готові магазин і фід до Shopping" %}</p>
                     </li>
                     <li class="pl-kr-steps__item">
-                        <h3 class="pl-kr-steps__title">{% trans "Merchant Center і модерація" %}</h3>
+                        <h3 class="pl-kr-steps__title">{% trans "Merchant і модерація" %}</h3>
                         <p class="pl-kr-steps__text">{% trans "Готуємо фід, підключаємо акаунт, проходимо модерацію" %}</p>
                     </li>
                     <li class="pl-kr-steps__item">
@@ -539,7 +539,7 @@
                         <summary class="pl-kr-faq__q">{% trans "Що таке Google Shopping і чим він відрізняється від реклами в пошуку?" %}</summary>
                         <p class="pl-kr-faq__a">{% trans "Google Shopping — це товарні оголошення з фото, назвою, ціною й назвою магазину просто у видачі Google. У пошуковій рекламі людина бачить лише текст і посилання. У Shopping вона ще до кліку бачить товар і ціну. Тому на сайт переходять ті, хто вже готовий купити." %}</p>
                     </details>
-                    <details class="pl-kr-faq__item" open>
+                    <details class="pl-kr-faq__item">
                         <summary class="pl-kr-faq__q">{% trans "Що таке Merchant Center і навіщо потрібен товарний фід?" %}</summary>
                         <p class="pl-kr-faq__a">{% trans "Merchant Center — сервіс Google, у якому зберігаються дані про ваші товари. Товарний фід — файл із назвою, ціною, наявністю, фото й описом кожного товару. З нього працюють Shopping і Performance Max. Якщо у фіді помилки, товари можуть не показуватися" %}</p>
                     </details>
@@ -635,13 +635,12 @@
                         <div class="pl-kr-quiz__step" data-step="1">
                             <p class="pl-kr-quiz__question">{% trans "На чому створено ваш магазин?" %}</p>
                             <div class="pl-kr-quiz__options">
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="horoshop"><span>{% trans "Horoshop" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="shopify"><span>{% trans "Shopify" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="woo"><span>{% trans "WooCommerce" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="opencart"><span>{% trans "OpenCart" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="ours"><span>{% trans "Створений у PrometeyLabs" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
-                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="other"><span>{% trans "Інша платформа або самописний" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="constructor"><span>{% trans "Конструктор" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="ours"><span>{% trans "Сайт, створений у PrometeyLabs" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="custom"><span>{% trans "Сайт, написаний з нуля (код)" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="marketplace"><span>{% trans "Маркетплейс (Rozetka, Prom)" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="none"><span>{% trans "Магазину ще немає" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
+                            <label class="pl-kr-quiz__option"><input type="radio" name="q1" value="other"><span>{% trans "Інше" %}</span><span class="pl-kr-quiz__tick" aria-hidden="true"></span></label>
                             </div>
                         </div>
 
