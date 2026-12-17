@@ -1,8 +1,10 @@
 import re
 
 from django import template
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
+from apps.core import page_prices
 from apps.core.fx import SWITCH, format_amount, format_from, format_package_price, format_range
 
 register = template.Library()
@@ -38,6 +40,34 @@ def fx_from(context, amount):
     return format_from(amount, currency, rates)
 
 
+@register.simple_tag
+def page_price_set(name):
+    """True, коли ціну сторінки задано в apps/core/page_prices.py."""
+    return getattr(page_prices, name, None) is not None
+
+
+@register.simple_tag(takes_context=True)
+def fx_page_from(context, name):
+    """«від 250 €» у вибраній валюті; поки ціни немає — «від [HOLD] €»."""
+    amount = getattr(page_prices, name, None)
+    if amount is None:
+        return f'{_("від")} [HOLD] €'
+    currency, rates = _fx(context)
+    return format_from(amount, currency, rates)
+
+
+@register.simple_tag(takes_context=True)
+def fx_page_text(context, text, name):
+    """Підставляє ціну з page_prices замість {price} у тексті; поки ціни немає — [HOLD] €."""
+    amount = getattr(page_prices, name, None)
+    if amount is None:
+        price = '[HOLD] €'
+    else:
+        currency, rates = _fx(context)
+        price = format_amount(amount, currency, rates)
+    return mark_safe((text or '').replace('{price}', price))
+
+
 @register.simple_tag(takes_context=True)
 def fx_package(context, package):
     currency, rates = _fx(context)
@@ -67,7 +97,7 @@ def fx_text(context, text):
 def currency_switcher(context, variant='light', region='home', oob=False, slot=''):
     if variant not in _VARIANTS:
         variant = 'light'
-    if region not in {'home', 'shop', 'proposal', 'soft', 'ads'}:
+    if region not in {'home', 'shop', 'proposal', 'soft', 'ads', 'seo', 'marketing'}:
         region = 'home'
     request = context.get('request')
     codes = context.get('fx_codes') or ['EUR']

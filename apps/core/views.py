@@ -326,6 +326,21 @@ class ReklamaInternetMagazynuView(BasePageView):
         return context
 
 
+class SeoProsuvanniaView(BasePageView):
+    """Посадкова SEO-просування: uk, ru і en індексуються. Ціни — apps/core/page_prices.py."""
+
+    template_name = 'pages/seo-prosuvannia.html'
+
+    def get_context_data(self, **kwargs):
+        from .ads_context import seo_prosuvannia_ads_context
+        from .rozrobka_reviews import rozrobka_review_bodies
+        context = super().get_context_data(**kwargs)
+        context['hide_lang_suggest'] = True
+        context['rs_review_bodies'] = rozrobka_review_bodies()
+        context.update(seo_prosuvannia_ads_context())
+        return context
+
+
 class ThankYouView(BasePageView):
     template_name = 'pages/thank_you.html'
     page_title = _('Дякуємо за вашу заявку | PrometeyLabs')

@@ -6171,7 +6171,6 @@ msgstr ""
 #~ msgid "Оберіть варіанти — наприкінці залиште контакт і завантажте PDF."
 #~ msgstr "Выберите варианты — в конце оставьте контакт и скачайте PDF."
 
-
 #~ msgid "Які головні цілі сайту?"
 #~ msgstr "Какие главные цели сайта?"
 
@@ -6205,7 +6204,6 @@ msgstr ""
 #~ msgid "Куди надіслати розширене ТЗ?"
 #~ msgstr "Куда отправить расширенное ТЗ?"
 
-
 #~ msgid "Чому без ТЗ проєкти зриваються"
 #~ msgstr "Почему без ТЗ проекты срываются"
 
@@ -6217,7 +6215,6 @@ msgstr ""
 
 #~ msgid "Хочете одразу більше?"
 #~ msgstr "Хотите сразу больше?"
-
 
 #~ msgid "КОНТАКТ"
 #~ msgstr "КОНТАКТ"
@@ -6548,13 +6545,11 @@ msgstr "ФЛП Дмитренко София Дмитриевна"
 msgid "РНОКПП 3770706565"
 msgstr "РНУКПН 3770706565"
 
-
 msgid "Цілодобово"
 msgstr "Круглосуточно"
 
 msgid "Рік заснування: травень 2025"
 msgstr "Год основания: май 2025"
-
 
 msgid "Бейдж PrometeyLabs: роки практики у веб-розробці, дизайні, інтеграціях, мобільних додатках та інтернет-маркетингу"
 msgstr "Бейдж PrometeyLabs: многолетний опыт в веб-разработке, дизайне, интеграциях, мобильных приложениях и интернет-маркетинге"
@@ -6564,7 +6559,6 @@ msgstr "Читать полностью"
 
 msgid "Згорнути"
 msgstr "Свернуть"
-
 
 #: templates/pages/corporate-website-v2.html
 msgid "Корпоративні сайти та лендінги під ключ, що домінують у пошуку"
@@ -7111,7 +7105,6 @@ msgctxt "corp"
 msgid "Переглянути портфоліо"
 msgstr "Смотреть портфолио"
 
-
 #: templates/components/corporate_website_v2/demo.html
 msgid "Що входить у пакети"
 msgstr "Что входит в пакеты"
@@ -7234,7 +7227,6 @@ msgstr "Широкое портфолио сайтов"
 #: templates/components/rozrobka_sajtiv/portfolio.html
 msgid "на різну тематику"
 msgstr "на разную тематику"
-
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Налаштування контекстної реклами Google Ads"
@@ -7966,7 +7958,6 @@ msgstr "Google Карта"
 msgid "Детальний розбір"
 msgstr "Подробный разбор"
 
-
 msgid "Розробка <span class=\"pl-shop__nowrap\">інтернет-магазину</span> <strong class=\"pl-shop__hero-acc\">від 650 €</strong> · запуск <strong class=\"pl-shop__hero-acc\">за 3 тижні</strong> · гарантія на код"
 msgstr "Разработка <span class=\"pl-shop__nowrap\">интернет-магазина</span> <strong class=\"pl-shop__hero-acc\">от 650 €</strong> · запуск <strong class=\"pl-shop__hero-acc\">за 3 недели</strong> · гарантия на код"
 
@@ -8370,6 +8361,474 @@ msgstr "PrometeyLabs — веб-студия из Киева. Работаем �
 msgid "розробку сайтів під ключ"
 msgstr "разработке сайтов под ключ"
 
+# /seo-prosuvannia/ (2026-12-14)
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO-просування сайту в Україні"
+msgstr "SEO-продвижение сайта в Украине"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Через скільки місяців буде результат від SEO?"
+msgstr "Через сколько месяцев будет результат от SEO?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті"
+msgstr "SEO — долгосрочный канал: заметные изменения обычно появляются через месяцы, а не дни. Точных сроков не обещаем: они зависят от ниши, состояния сайта и конкуренции. Динамику показываем в ежемесячном отчёте"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. Щомісяця показуємо звіт зі Search Console і GA4: що зроблено і що змінилось у пошуку."
+msgstr "Технический аудит, семантика, контент и ссылки для сайтов услуг и интернет-магазинов. Каждый месяц показываем отчёт из Search Console и GA4: что сделано и что изменилось в поиске."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Звіт зі Search Console і GA4"
+msgstr "Отчёт из Search Console и GA4"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Отримати розрахунок SEO для вашого сайту"
+msgstr "Получить расчёт SEO для вашего сайта"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Кому підходить SEO-просування?"
+msgstr "Кому подходит SEO-продвижение?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайти послуг"
+msgstr "Сайты услуг"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Щоб клієнти знаходили вас у Google за запитами про ваші послуги"
+msgstr "Чтобы клиенты находили вас в Google по запросам о ваших услугах"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Щоб категорії й товари з'являлися в пошуку"
+msgstr "Чтобы категории и товары появлялись в поиске"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Щоб компанію знаходили за назвою та профільними запитами"
+msgstr "Чтобы компанию находили по названию и профильным запросам"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Бізнес, якому потрібен довгостроковий потік заявок"
+msgstr "Бизнес, которому нужен долгосрочный поток заявок"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO накопичує трафік, за який не потрібно платити за кожен клік"
+msgstr "SEO накапливает трафик, за который не нужно платить за каждый клик"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Коли SEO не підійде?"
+msgstr "Когда SEO не подойдёт?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Якщо заявки потрібні вже цього тижня, SEO не допоможе: результат з'являється за місяці. У такому разі радимо почати з контекстної реклами, а SEO запустити паралельно"
+msgstr "Если заявки нужны уже на этой неделе, SEO не поможет: результат появляется через месяцы. В таком случае советуем начать с контекстной рекламы, а SEO запустить параллельно"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Розкажемо, з чого почати SEO на вашому сайті і чого очікувати за місяці роботи"
+msgstr "Расскажем, с чего начать SEO на вашем сайте и чего ожидать за месяцы работы"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Що входить у SEO-просування?"
+msgstr "Что входит в SEO-продвижение?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Технічний аудит"
+msgstr "Технический аудит"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Перевіряємо швидкість, індексацію та помилки на сайті"
+msgstr "Проверяем скорость, индексацию и ошибки на сайте"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Семантика"
+msgstr "Семантика"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Збираємо запити, за якими вас шукають клієнти"
+msgstr "Собираем запросы, по которым вас ищут клиенты"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Структура сторінок і перелінковка"
+msgstr "Структура страниц и перелинковка"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Розподіляємо запити по сторінках і з'єднуємо їх посиланнями"
+msgstr "Распределяем запросы по страницам и связываем их ссылками"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Оптимізуємо наявні тексти та готуємо нові"
+msgstr "Оптимизируем существующие тексты и готовим новые"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Посилання"
+msgstr "Ссылки"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Нарощуємо посилальний профіль"
+msgstr "Наращиваем ссылочный профиль"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Щомісячний звіт"
+msgstr "Ежемесячный отчёт"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Показуємо дані зі Search Console і GA4"
+msgstr "Показываем данные из Search Console и GA4"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайт і SEO — від однієї команди"
+msgstr "Сайт и SEO — от одной команды"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайти PrometeyLabs створюємо з технічним SEO, тому після запуску їх не потрібно «лікувати». Якщо сайт уже є — навіть якщо його робили не ми — внесемо правки в поточний сайт самостійно"
+msgstr "Сайты PrometeyLabs создаём с техническим SEO, поэтому после запуска их не нужно «лечить». Если сайт уже есть — даже если его делали не мы — внесём правки в текущий сайт самостоятельно"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайти від PrometeyLabs"
+msgstr "Сайты от PrometeyLabs"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Технічне SEO закладене в розробку"
+msgstr "Техническое SEO заложено в разработку"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайти інших студій"
+msgstr "Сайты других студий"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Проводимо аудит і самостійно вносимо правки в поточний сайт"
+msgstr "Проводим аудит и самостоятельно вносим правки в текущий сайт"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Категорії, фільтри, картки товарів і розмітка Product"
+msgstr "Категории, фильтры, карточки товаров и разметка Product"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Покажемо, за якими запитами вас шукають клієнти та хто з конкурентів уже в топі пошуку"
+msgstr "Покажем, по каким запросам вас ищут клиенты и кто из конкурентов уже в топе поиска"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO і реклама разом"
+msgstr "SEO и реклама вместе"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Google Ads"
+msgstr "Google Ads"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Швидкий трафік. Ви платите за кліки"
+msgstr "Быстрый трафик. Вы платите за клики"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO"
+msgstr "SEO"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Довгий результат. Трафік без оплати за клік"
+msgstr "Долгий результат. Трафик без оплаты за клик"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Проходите короткий тест або залишаєте номер"
+msgstr "Проходите короткий тест или оставляете номер"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Безкоштовно обговорюємо ваш сайт, нішу й цілі"
+msgstr "Бесплатно обсуждаем ваш сайт, нишу и цели"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Аудит і план"
+msgstr "Аудит и план"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Проводимо аудит сайту й складаємо план робіт"
+msgstr "Проводим аудит сайта и составляем план работ"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Роботи щомісяця"
+msgstr "Работы каждый месяц"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Технічні правки, контент, посилання"
+msgstr "Технические правки, контент, ссылки"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Звіт"
+msgstr "Отчёт"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Показуємо, що зроблено та як змінилися позиції, кліки й заявки"
+msgstr "Показываем, что сделано и как изменились позиции, клики и заявки"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Напишіть нам — відповімо й безкоштовно проконсультуємо щодо вашого сайту"
+msgstr "Напишите нам — ответим и бесплатно проконсультируем по вашему сайту"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Звіти й гарантії"
+msgstr "Отчёты и гарантии"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Доступ — у вас"
+msgstr "Доступ — у вас"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Search Console і GA4 залишаються у вашій власності"
+msgstr "Search Console и GA4 остаются в вашей собственности"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Покази, кліки, позиції, заявки, що зроблено й план на наступний місяць"
+msgstr "Показы, клики, позиции, заявки, что сделано и план на следующий месяц"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Чесна динаміка"
+msgstr "Честная динамика"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Показуємо зміни по місяцях без вигаданих термінів"
+msgstr "Показываем изменения по месяцам без выдуманных сроков"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Аудит і стратегія"
+msgstr "Аудит и стратегия"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Разова робота: аудит сайту, семантика, план на 3 місяці. Строк 5–7 робочих днів"
+msgstr "Разовая работа: аудит сайта, семантика, план на 3 месяца. Срок 5–7 рабочих дней"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Ведення SEO"
+msgstr "Ведение SEO"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Щомісячні роботи та звіт"
+msgstr "Ежемесячные работы и отчёт"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "*Точну суму надішлемо після короткого тесту"
+msgstr "*Точную сумму пришлём после короткого теста"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Від чого залежить вартість?"
+msgstr "От чего зависит стоимость?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Кількість сторінок і мов"
+msgstr "Количество страниц и языков"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Обсяг контенту"
+msgstr "Объём контента"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Технічний стан сайту"
+msgstr "Техническое состояние сайта"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Конкуренція у вашій ніші"
+msgstr "Конкуренция в вашей нише"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Відповісте на 5 питань за хвилину — надішлемо розрахунок і безкоштовно проконсультуємо"
+msgstr "Ответьте на 5 вопросов за минуту — пришлём расчёт и бесплатно проконсультируем"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Замовте зворотний дзвінок"
+msgstr "Закажите обратный звонок"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Залиште номер — передзвонимо й відповімо на ваші питання"
+msgstr "Оставьте номер — перезвоним и ответим на ваши вопросы"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Часті питання про SEO-просування"
+msgstr "Частые вопросы о SEO-продвижении"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Скільки коштує SEO-просування сайту?"
+msgstr "Сколько стоит SEO-продвижение сайта?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Чи гарантуєте топ-1 у Google?"
+msgstr "Гарантируете ли вы топ-1 в Google?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Чим SEO відрізняється від Google Ads?"
+msgstr "Чем SEO отличается от Google Ads?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Чи можна просувати сайт, зроблений не у вас?"
+msgstr "Можно ли продвигать сайт, сделанный не у вас?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Чим відрізняється SEO для інтернет-магазину?"
+msgstr "Чем отличается SEO для интернет-магазина?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Які звіти я отримуватиму?"
+msgstr "Какие отчёты я буду получать?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Чи допоможе SEO потрапити у відповіді ШІ?"
+msgstr "Поможет ли SEO попасть в ответы ИИ?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Контекстна реклама Google Ads"
+msgstr "Контекстная реклама Google Ads"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Налаштування й ведення реклами в пошуку Google"
+msgstr "Настройка и ведение рекламы в поиске Google"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Merchant Center, товарний фід, Shopping і Performance Max"
+msgstr "Merchant Center, товарный фид, Shopping и Performance Max"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок"
+msgstr "Ответьте на 5 вопросов — после этого бесплатно проконсультируем и пришлём расчёт"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO — довгостроковий канал: помітні зміни зазвичай з'являються через місяці, а не дні. Точних строків не обіцяємо: вони залежать від ніші, стану сайту та конкуренції. Динаміку показуємо в щомісячному звіті."
+msgstr "SEO — долгосрочный канал: заметные изменения обычно появляются через месяцы, а не дни. Точных сроков не обещаем: они зависят от ниши, состояния сайта и конкуренции. Динамику показываем в ежемесячном отчёте."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Ні. Ніхто не може гарантувати перше місце в Google, і сам Google про це попереджає. Ми гарантуємо чесну роботу над сайтом і прозорий звіт: що зроблено та як змінилися покази, кліки й позиції."
+msgstr "Нет. Никто не может гарантировать первое место в Google, и сам Google об этом предупреждает. Мы гарантируем честную работу над сайтом и прозрачный отчёт: что сделано и как изменились показы, клики и позиции."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Технічний аудит сайту, збір семантики, оптимізація сторінок, контент, внутрішня перелінковка та посилання. Склад робіт залежить від стану вашого сайту."
+msgstr "Технический аудит сайта, сбор семантики, оптимизация страниц, контент, внутренняя перелинковка и ссылки. Состав работ зависит от состояния вашего сайта."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO працює довго й накопичує трафік без оплати за клік. Google Ads дає трафік одразу, але ви платите за кожен клік. Багато бізнесів поєднують обидва канали. Детальніше — на сторінці «Контекстна реклама»."
+msgstr "SEO работает долго и накапливает трафик без оплаты за клик. Google Ads даёт трафик сразу, но вы платите за каждый клик. Многие бизнесы сочетают оба канала. Подробнее — на странице «Контекстная реклама»."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Так. Проводимо аудит і готуємо список правок. Якщо сайт створено не нами, передаємо завдання вашому розробнику або вносимо зміни за домовленістю."
+msgstr "Да. Проводим аудит и готовим список правок. Если сайт создан не нами, передаём задачи вашему разработчику или вносим изменения по договорённости."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Для магазину важливі категорії, фільтри, картки товарів, товарний фід і розмітка Product. Якщо магазин створено у нас, технічні правки вносимо самі."
+msgstr "Для магазина важны категории, фильтры, карточки товаров, товарный фид и разметка Product. Если магазин создан у нас, технические правки вносим сами."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Щомісяця показуємо дані зі Search Console і GA4: покази, кліки, позиції, заявки, а також що зроблено та що плануємо на наступний місяць."
+msgstr "Ежемесячно показываем данные из Search Console и GA4: показы, клики, позиции, заявки, а также что сделано и что планируем на следующий месяц."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Зрозумілий, корисний контент і чітка структура сторінок допомагають і в звичайному пошуку, і у відповідях на основі ШІ. Гарантій потрапляння у відповіді ШІ немає. Спеціальної розмітки для цього Google не вимагає."
+msgstr "Понятный, полезный контент и чёткая структура страниц помогают и в обычном поиске, и в ответах на основе ИИ. Гарантий попадания в ответы ИИ нет. Специальной разметки для этого Google не требует."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту."
+msgstr "Стоимость зависит от типа сайта, количества страниц и языков, конкуренции и объёма контента. Ведение SEO стоит от {price} в месяц. Точную сумму пришлём после короткого теста."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Контекстна реклама приводить заявки зараз, SEO накопичує трафік надовго. Поєднуємо обидва канали й показуємо заявки в одному звіті"
+msgstr "Контекстная реклама приводит заявки сейчас, SEO накапливает трафик надолго. Сочетаем оба канала и показываем заявки в одном отчёте"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Який у вас сайт?"
+msgstr "Какой у вас сайт?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайт послуг"
+msgstr "Сайт услуг"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Сайту ще немає"
+msgstr "Сайта ещё нет"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Що вже робили з SEO?"
+msgstr "Что уже делали с SEO?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Нічого"
+msgstr "Ничего"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Займалися, але позиції впали"
+msgstr "Занимались, но позиции упали"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Є підрядник, але результат не влаштовує"
+msgstr "Есть подрядчик, но результат не устраивает"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Потрібна лише консультація щодо сайту"
+msgstr "Нужна только консультация по сайту"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Що для вас найважливіше?"
+msgstr "Что для вас важнее всего?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Заявки з пошуку Google"
+msgstr "Заявки из поиска Google"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Видимість на Google Картах"
+msgstr "Видимость на Google Картах"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Відповіді ШІ, ChatGPT, AI Overviews"
+msgstr "Ответы ИИ, ChatGPT, AI Overviews"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Усе разом"
+msgstr "Всё вместе"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Можемо створити сайт одразу з урахуванням SEO."
+msgstr "Можем создать сайт сразу с учётом SEO."
+
+#: templates/pages/seo-prosuvannia.html
+msgid "SEO-просування сайту"
+msgstr "SEO-продвижение сайта"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Лише чесні прогнози"
+msgstr "Только честные прогнозы"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Коли вам потрібен результат?"
+msgstr "Когда вам нужен результат?"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Заявки потрібні якнайшвидше"
+msgstr "Заявки нужны как можно скорее"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Готові чекати 3–6 місяців"
+msgstr "Готовы ждать 3–6 месяцев"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Плануємо довгострокову роботу, 6+ місяців"
+msgstr "Планируем долгосрочную работу, 6+ месяцев"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Поки що порівнюємо варіанти"
+msgstr "Пока сравниваем варианты"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Видимість у пошуку ШІ"
+msgstr "Видимость в поиске ИИ"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "FAQ і розмітка для Google AI Overviews і ChatGPT"
+msgstr "FAQ и разметка для Google AI Overviews и ChatGPT"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "FAQ і структура контенту для Google AI Overviews і ChatGPT"
+msgstr "FAQ и структура контента для Google AI Overviews и ChatGPT"
+
+#: templates/pages/seo-prosuvannia.html
+msgid "Передаємо завдання вашому розробнику або вносимо зміни за домовленістю"
+msgstr "Передаём задачи вашему разработчику или вносим изменения по договорённости"
+
+#: templates/fx/seo_prices.html #: templates/pages/seo-prosuvannia.html
+msgid "Вартість залежить від типу сайту, кількості сторінок і мов, конкуренції та обсягу контенту. Аудит і стратегія — від {audit} разово. Ведення SEO коштує від {price} на місяць. Точну суму надішлемо після короткого тесту."
+msgstr "Стоимость зависит от типа сайта, количества страниц и языков, конкуренции и объёма контента. Аудит и стратегия — от {audit} разово. Ведение SEO стоит от {price} в месяц. Точную сумму пришлём после короткого теста."
 
 # /reklama-internet-magazynu/ (Google Shopping) ru/en, 2026-12-14. Faithful to the approved uk copy; existing msgids were not duplicated.
 
@@ -8556,9 +9015,6 @@ msgstr "Если магазина ещё нет, создадим его с уч
 msgid "Як ми працюємо?"
 msgstr "Как мы работаем?"
 
-msgid "Проходите короткий тест або залишаєте номер"
-msgstr "Проходите короткий тест или оставляете номер"
-
 msgid "Консультація та перевірка магазину"
 msgstr "Консультация и проверка магазина"
 
@@ -8610,9 +9066,6 @@ msgstr "Оптимизация фида и кампаний, отчёты"
 msgid "*Рекламний бюджет сплачується напряму в Google і не входить у вартість. Точну суму надішлемо після короткого тесту"
 msgstr "*Рекламный бюджет оплачивается напрямую в Google и не входит в стоимость. Точную сумму пришлём после короткого теста"
 
-msgid "Від чого залежить вартість?"
-msgstr "От чего зависит стоимость?"
-
 msgid "Розмір каталогу"
 msgstr "Размер каталога"
 
@@ -8628,40 +9081,19 @@ msgstr "Подскажем, что лучше для вашего каталог
 msgid "Часті питання про Google Shopping"
 msgstr "Частые вопросы о Google Shopping"
 
-msgid "Контекстна реклама Google Ads"
-msgstr "Контекстная реклама Google Ads"
-
-msgid "Налаштування й ведення реклами в пошуку Google"
-msgstr "Настройка и ведение рекламы в поиске Google"
-
 msgid "Аудит, семантика, контент і звіти з Search Console"
 msgstr "Аудит, семантика, контент и отчёты из Search Console"
 
 msgid "Інтернет-магазин під ключ"
 msgstr "Интернет-магазин под ключ"
 
-msgid "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок"
-msgstr "Ответьте на 5 вопросов — после этого бесплатно проконсультируем и пришлём расчёт"
-
 #: templates/pages/reklama-internet-magazynu.html
 msgid "Подивимось, як рекламуються конкуренти у вашій категорії та які запити приводять покупців"
 msgstr "Посмотрим, как рекламируются конкуренты в вашей категории и какие запросы приводят покупателей"
 
 #: templates/pages/reklama-internet-magazynu.html
-msgid "Замовте зворотний дзвінок"
-msgstr "Закажите обратный звонок"
-
-#: templates/pages/reklama-internet-magazynu.html
-msgid "Залиште номер — передзвонимо й відповімо на ваші питання"
-msgstr "Оставьте номер — перезвоним и ответим на ваши вопросы"
-
-#: templates/pages/reklama-internet-magazynu.html
 msgid "Напишіть нам — відповімо й безкоштовно проконсультуємо щодо реклами вашого магазину"
 msgstr "Напишите нам — ответим и бесплатно проконсультируем по рекламе вашего магазина"
-
-#: templates/pages/reklama-internet-magazynu.html
-msgid "Відповісте на 5 питань за хвилину — надішлемо розрахунок і безкоштовно проконсультуємо"
-msgstr "Ответьте на 5 вопросов за минуту — пришлём расчёт и бесплатно проконсультируем"
 
 #: templates/pages/reklama-internet-magazynu.html
 msgid "На чому створено ваш магазин?"

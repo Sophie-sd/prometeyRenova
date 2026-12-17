@@ -45,6 +45,7 @@ PAGE_LANGUAGES: dict[str, tuple[str, ...]] = {
     'internet_shop_v2': ALL_LANGS,
     'rozrobka_sajtiv': ('uk', 'ru', 'en'),
     'kontekstna_reklama': ALL_LANGS,
+    'seo_prosuvannia': ALL_LANGS,
     # Shopping landing: ru/en are translated (2026-12-14), all three are indexable.
     'reklama_internet_magazynu': ALL_LANGS,
 }
@@ -136,6 +137,21 @@ META_OVERRIDES: dict[tuple[str, str], tuple[str | None, str | None]] = {
         'Google Ads Setup in Ukraine from €200 | PrometeyLabs',
         'Google Ads setup from €200 and management from €150 a month. Niche and competitor '
         'research, campaign launch and clear reports for businesses in Ukraine.',
+    ),
+    ('seo_prosuvannia', 'uk'): (
+        'SEO-просування сайту в Україні: аудит і звіти | PrometeyLabs',
+        'Технічний аудит, семантика, контент і посилання для сайтів послуг та інтернет-магазинів. '
+        'Щомісяця показуємо звіт зі Search Console і GA4. Без обіцянок «топ-1».',
+    ),
+    ('seo_prosuvannia', 'ru'): (
+        'SEO-продвижение сайта в Украине: аудит | PrometeyLabs',
+        'Технический аудит, семантика, контент и ссылки для сайтов услуг и интернет-магазинов. '
+        'Каждый месяц — отчёт из Search Console и GA4. Без обещаний «топ-1».',
+    ),
+    ('seo_prosuvannia', 'en'): (
+        'SEO Promotion in Ukraine: Audit and Reports | PrometeyLabs',
+        'Technical audit, keyword research, content and links for service websites and online '
+        'stores. A monthly Search Console and GA4 report. No “top-1” promises.',
     ),
     ('reklama_internet_magazynu', 'uk'): (
         'Реклама інтернет-магазину в Google Shopping | PrometeyLabs',

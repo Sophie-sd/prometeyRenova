@@ -150,3 +150,13 @@ def shopping_ads_context():
         {'name': _('Реклама інтернет-магазину'), 'url': _abs(_reverse('reklama_internet_magazynu', code))},
     ]
     return {'ads_json_ld': schema_scripts(crumbs)}
+
+
+def seo_prosuvannia_ads_context():
+    """BreadcrumbList only. FAQ JSON-LD stays in the landing template."""
+    code = lang()
+    crumbs = [
+        {'name': crumbs_copy()['home'], 'url': _abs(_reverse('home', code))},
+        {'name': _('SEO-просування'), 'url': _abs(_reverse('seo_prosuvannia', code))},
+    ]
+    return {'ads_json_ld': schema_scripts(crumbs)}
