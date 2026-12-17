@@ -94,6 +94,29 @@ CALC_CTA = {
             'micro': '',
         },
     },
+    # /reklama-internet-magazynu/: той самий sticky, що в ads. Label повторює
+    # hero-кнопку сторінки в кожній мові.
+    'shopping': {
+        'target': '#kr-quiz',
+        'sticky_desktop': True,
+        'sticky_arrow': False,
+        'sticky_event': 'sticky_cta_click',
+        'uk': {
+            'label': 'Отримати розрахунок реклами магазину',
+            'sticky': 'Розрахуйте вартість онлайн',
+            'micro': '',
+        },
+        'ru': {
+            'label': 'Получить расчёт рекламы магазина',
+            'sticky': 'Рассчитайте стоимость онлайн',
+            'micro': '',
+        },
+        'en': {
+            'label': 'Get a store ads cost estimate',
+            'sticky': 'Calculate the cost online',
+            'micro': '',
+        },
+    },
     # /kontekstna-reklama/: sticky як на shop — і на десктопі, без стрілки,
     # sticky_cta_click. Ціль — квіз на цій сторінці. Label повторює hero-кнопку.
     'ads': {

@@ -13,7 +13,7 @@
         <nav class="nav-menu" role="navigation" aria-label="{% trans 'Основне меню' %}">
             <a href="{% url 'home' %}" class="nav-link mobile-touch-target mobile-focus-visible">{% trans "головна" %}</a>
             <a href="{% url 'portfolio' %}" class="nav-link mobile-touch-target mobile-focus-visible">{% trans "портфоліо" %}</a>
-            <div class="nav-dropdown{% if request.resolver_match.url_name == 'internet_shop_v2' or request.resolver_match.url_name == 'corporate_website_v2' or request.resolver_match.url_name == 'telegram_bot' or request.resolver_match.url_name == 'kontekstna_reklama' %} is-active{% endif %}">
+            <div class="nav-dropdown{% if request.resolver_match.url_name == 'internet_shop_v2' or request.resolver_match.url_name == 'corporate_website_v2' or request.resolver_match.url_name == 'telegram_bot' or request.resolver_match.url_name == 'kontekstna_reklama' or request.resolver_match.url_name == 'reklama_internet_magazynu' %} is-active{% endif %}">
                 <button type="button"
                     class="nav-link nav-dropdown__toggle mobile-touch-target mobile-focus-visible"
                     aria-expanded="false"
@@ -37,6 +37,9 @@
                     <a href="{% url 'kontekstna_reklama' %}"
                         class="nav-dropdown__link mobile-touch-target mobile-focus-visible"
                         role="menuitem">{% trans "Контекстна реклама" %}</a>
+                    <a href="{% url 'reklama_internet_magazynu' %}"
+                        class="nav-dropdown__link mobile-touch-target mobile-focus-visible{% if request.resolver_match.url_name == 'reklama_internet_magazynu' %} is-active{% endif %}"
+                        role="menuitem">{% trans "Реклама інтернет-магазину" %}</a>
                 </div>
             </div>
             <a href="{% url 'calculator' %}" class="nav-link mobile-touch-target mobile-focus-visible">{% trans "розрахувати вартість сайту" %}</a>

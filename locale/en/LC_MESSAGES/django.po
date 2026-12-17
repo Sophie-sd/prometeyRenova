@@ -9254,9 +9254,6 @@ msgstr "Website development"
 #~ msgid "До 50к"
 #~ msgstr "Up to 50k"
 
-#~ msgid "Не знаю"
-#~ msgstr "Not sure"
-
 #~ msgid "Референси, обмеження, інтеграції…"
 #~ msgstr "References, constraints, integrations…"
 
@@ -10527,7 +10524,7 @@ msgstr "Pick a format"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Прозорість і гарантії"
-msgstr "Transparency, guarantees"
+msgstr "Transparency and guarantees"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Рекламний кабінет — ваш"
@@ -10562,14 +10559,6 @@ msgid "Не платите за кліки по нецільових запит�
 msgstr "You do not pay for clicks on irrelevant queries."
 
 #: templates/pages/kontekstna-reklama.html
-msgid "Чого ми не обіцяємо"
-msgstr "What we don't promise"
-
-#: templates/pages/kontekstna-reklama.html
-msgid "Не обіцяємо фіксовану кількість заявок чи ціну заявки до запуску: результат залежить від ніші, конкуренції, сайту й бюджету. Обіцяємо прозору звітність і доступ до всіх даних."
-msgstr "We do not promise a fixed lead count or lead price before launch: the result depends on the niche, competition, the site and the budget. We promise clear reports and access to every figure."
-
-#: templates/pages/kontekstna-reklama.html
 msgid "Налаштування"
 msgstr "Setup"
 
@@ -10579,7 +10568,7 @@ msgstr "Ad setup and launch: analysis, campaign structure, ads and lead tracking
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Ведення"
-msgstr "Manage"
+msgstr "Management"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "Оптимізація кампаній, звіти, зміни в налаштуваннях і пропозиції з масштабування."
@@ -10818,8 +10807,8 @@ msgid "В інших країнах"
 msgstr "In other countries"
 
 #: templates/pages/kontekstna-reklama.html
-msgid "Який місячний бюджет на рекламу в Google ви розглядаєте, без вартості наших послуг?"
-msgstr "What monthly Google Ads budget do you have in mind, not counting our fee?"
+msgid "Який місячний бюджет на рекламу в Google ви розглядаєте?"
+msgstr "What monthly Google Ads budget do you have in mind?"
 
 #: templates/pages/kontekstna-reklama.html
 msgid "До 10 000 грн"
@@ -11419,3 +11408,395 @@ msgstr "PrometeyLabs is a web studio based in Kyiv. We work with clients across 
 msgid "розробку сайтів під ключ"
 msgstr "turnkey website development"
 
+
+# /reklama-internet-magazynu/ (Google Shopping) ru/en, 2026-12-14. Faithful to the approved uk copy; existing msgids were not duplicated.
+
+msgid "Реклама інтернет-магазину в Google: Shopping і Performance Max"
+msgstr "Online Store Ads on Google: Shopping and Performance Max"
+
+msgid "Налаштовуємо Google Shopping і Performance Max для інтернет-магазину: від 200 €, супровід від 150 €/міс. Merchant Center, товарний фід і запуск за 3 робочі дні."
+msgstr "We set up Google Shopping and Performance Max for online stores: from €200, ongoing management from €150/mo. Merchant Center, product feed and launch in 3 business days."
+
+msgid "Що таке Google Shopping і чим він відрізняється від реклами в пошуку?"
+msgstr "What is Google Shopping and how is it different from search ads?"
+
+msgid "Google Shopping — це товарні оголошення з фото, назвою, ціною й назвою магазину просто у видачі Google. У пошуковій рекламі людина бачить лише текст і посилання. У Shopping вона ще до кліку бачить товар і ціну. Тому на сайт переходять ті, хто вже готовий купити."
+msgstr "Google Shopping shows product ads with a photo, name, price and store name right in Google results. In search ads, people see only text and a link. In Shopping, they see the product and its price before they click. So the people who come to your site are already ready to buy."
+
+msgid "Що таке Merchant Center і навіщо потрібен товарний фід?"
+msgstr "What is Merchant Center and why do you need a product feed?"
+
+msgid "Merchant Center — сервіс Google, у якому зберігаються дані про ваші товари. Товарний фід — файл із назвою, ціною, наявністю, фото й описом кожного товару. З нього працюють Shopping і Performance Max. Якщо у фіді помилки, товари можуть не показуватися"
+msgstr "Merchant Center is a Google service that stores data about your products. A product feed is a file with the name, price, availability, photo and description of each product. Shopping and Performance Max work from it. If the feed has errors, products may not be shown"
+
+msgid "Чи доступний Google Shopping в Україні?"
+msgstr "Is Google Shopping available in Ukraine?"
+
+msgid "Перед запуском ми перевіряємо, які формати зараз доступні для вашого магазину, і пропонуємо робочий варіант."
+msgstr "Before launch, we check which formats are currently available for your store and offer an option that works."
+
+msgid "Скільки коштує налаштування Google Shopping?"
+msgstr "How much does Google Shopping setup cost?"
+
+msgid "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Супровід після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта."
+msgstr "Setup costs from €200. The final price depends on the number of products, the state of the feed and what is already connected on the site. Ongoing management after launch is from €150 a month. You pay the ad budget to Google separately, from your own account."
+
+msgid "Чим Shopping відрізняється від Performance Max?"
+msgstr "How is Shopping different from Performance Max?"
+
+msgid "Shopping показує товарні оголошення в пошуку Google і на вкладці «Покупки». Performance Max використовує той самий фід, але показує рекламу ще й на YouTube, у Gmail, на сайтах партнерів і в Картах. Shopping дає більше ручного контролю, а Performance Max більше покладається на алгоритми Google. Яку кампанію обрати, ми радимо під ваш асортимент і бюджет."
+msgstr "Shopping shows product ads in Google Search and on the Shopping tab. Performance Max uses the same feed but also shows ads on YouTube, in Gmail, on partner sites and in Maps. Shopping gives more manual control, while Performance Max relies more on Google's algorithms. We recommend which campaign to choose based on your product range and budget."
+
+msgid "Чому Merchant Center відхиляє товари або блокує акаунт?"
+msgstr "Why does Merchant Center disapprove products or suspend the account?"
+
+msgid "Найчастіше причина в тому, що дані у фіді не збігаються із сайтом: інша ціна, наявність або фото. Також Google перевіряє, чи є на сайті контакти, умови доставки й повернення та політика конфіденційності. Деякі товари обмежені правилами Google. Ми перевіряємо фід і сайт до запуску, а якщо акаунт уже заблоковано, знаходимо причину й готуємо звернення на перевірку."
+msgstr "Most often, the feed data does not match the site: a different price, availability or photo. Google also checks that the site has contacts, delivery and return terms and a privacy policy. Some products are restricted by Google's rules. We check the feed and the site before launch, and if the account is already suspended, we find the cause and prepare a review request."
+
+msgid "Які вимоги до сайту магазину для Shopping?"
+msgstr "What are the store website requirements for Shopping?"
+
+msgid "Сайт має працювати на захищеному протоколі HTTPS. На ньому мають бути сторінки товарів із ціною й наявністю та можливість оформити замовлення. Потрібні контакти магазину, умови доставки й повернення та політика конфіденційності. Якщо чогось бракує, ми підкажемо, що додати, або допрацюємо сайт самі."
+msgstr "The site must run on secure HTTPS. It needs product pages with price and availability and a way to place an order. It also needs store contacts, delivery and return terms and a privacy policy. If something is missing, we will tell you what to add or improve the site ourselves."
+
+msgid "Чи можна запустити Shopping, якщо магазин зроблено не у вас?"
+msgstr "Can you launch Shopping for a store built by someone else?"
+
+msgid "Так, ми працюємо з магазинами на будь-якій платформі. Спочатку перевіряємо сайт і можливість вивантажити товарний фід, потім налаштовуємо Merchant Center і кампанію. Запуск займає 3 робочі дні. Усі акаунти реєструються на вас і залишаються вашими."
+msgstr "Yes, we work with stores on any platform. First we check the site and whether a product feed can be exported, then we set up Merchant Center and the campaign. Launch takes 3 business days. All accounts are registered to you and stay yours."
+
+msgid "Ми налаштовуємо відстеження через Google Analytics 4 і Google Tag Manager. Фіксуються замовлення в кошику, відправлені форми й кліки на телефон і месенджери. Так ви бачите, які кампанії й товари приносять продажі, а ми оптимізуємо рекламу саме під них."
+msgstr "We set up tracking with Google Analytics 4 and Google Tag Manager. It records cart orders, submitted forms and clicks on the phone number and messengers. This way you see which campaigns and products bring sales, and we optimize the ads for them."
+
+msgid "Налаштовуємо Merchant Center, товарний фід і рекламу товарів у Google: Shopping та Performance Max. Магазини ми й самі створюємо, тому помилки у фіді та розмітці виправляємо прямо на сайті"
+msgstr "We set up Merchant Center, the product feed and product ads on Google: Shopping and Performance Max. We build online stores ourselves, so we fix feed and markup errors right on the site."
+
+msgid "Merchant Center і товарний фід під ключ"
+msgstr "Turnkey Merchant Center and product feed"
+
+msgid "Shopping або Performance Max — підберемо під ваш каталог"
+msgstr "Shopping or Performance Max — we'll match it to your catalog"
+
+msgid "Отримати розрахунок реклами магазину"
+msgstr "Get a store ads cost estimate"
+
+msgid "Чи підходить вам Google Shopping?"
+msgstr "Is Google Shopping right for you?"
+
+msgid "Shopping працює, коли в магазині є що показати: товари з цінами та наявністю"
+msgstr "Shopping works when your store has something to show: products with prices and availability"
+
+msgid "Якщо на сайті немає фіду, відстеження чи карток товарів або вони не працюють — наша команда розробників зробить це самостійно"
+msgstr "If the site has no feed, tracking or product cards, or they don't work, our development team will handle it"
+
+msgid "Актуальні ціни й наявність"
+msgstr "Up-to-date prices and availability"
+
+msgid "Ціни та залишки на сайті збігаються з даними у фіді"
+msgstr "Prices and stock on the site match the feed data"
+
+msgid "Контакти та умови"
+msgstr "Contacts and terms"
+
+msgid "На сайті є контакти, умови доставки, оплати й повернення"
+msgstr "The site has contacts and delivery, payment and return terms"
+
+msgid "Товарний фід"
+msgstr "Product feed"
+
+msgid "Є експорт товарів із вашої платформи, або ми підготуємо його"
+msgstr "Your platform can export products, or we will prepare the export"
+
+msgid "Попит на товари"
+msgstr "Demand for your products"
+
+msgid "Люди шукають ваші товари в Google"
+msgstr "People search for your products on Google"
+
+msgid "Коли краще почати з пошукової реклами?"
+msgstr "When is it better to start with search ads?"
+
+msgid "Якщо каталог невеликий або товар унікальний і його ще ніхто не шукає, спочатку запускаємо пошукову рекламу. Підкажемо на консультації"
+msgstr "If the catalog is small or the product is unique and nobody searches for it yet, we start with search ads. We'll advise you during the consultation"
+
+msgid "Що входить у налаштування Google Shopping"
+msgstr "What Google Shopping setup includes"
+
+msgid "Merchant Center"
+msgstr "Merchant Center"
+
+msgid "Створюємо акаунт і підключаємо ваш сайт"
+msgstr "We create the account and connect your site"
+
+msgid "Готуємо фід: назви, ціни, наявність, фото, категорії"
+msgstr "We prepare the feed: names, prices, availability, photos, categories"
+
+msgid "Проходження модерації"
+msgstr "Passing moderation"
+
+msgid "Виправляємо помилки й допомагаємо, якщо товари відхилено"
+msgstr "We fix errors and help if products are disapproved"
+
+msgid "Кампанії Shopping або Performance Max"
+msgstr "Shopping or Performance Max campaigns"
+
+msgid "Структура кампаній під ваш каталог і бюджет"
+msgstr "Campaign structure for your catalog and budget"
+
+msgid "Ремаркетинг"
+msgstr "Remarketing"
+
+msgid "Повертаємо відвідувачів, які дивилися товари"
+msgstr "We bring back visitors who viewed products"
+
+msgid "Аналітика продажів"
+msgstr "Sales analytics"
+
+msgid "Налаштовуємо відстеження замовлень і виручки в GA4"
+msgstr "We set up order and revenue tracking in GA4"
+
+msgid "Shopping чи Performance Max"
+msgstr "Shopping or Performance Max"
+
+msgid "Товари з фото, ціною й назвою магазину у вкладці Shopping і у видачі Google"
+msgstr "Products with a photo, price and store name on the Shopping tab and in Google results"
+
+msgid "Автоматична кампанія за вашим фідом: показується на всіх майданчиках Google — пошук, Shopping, YouTube та інші"
+msgstr "An automated campaign based on your feed: it shows across all Google channels — Search, Shopping, YouTube and more"
+
+msgid "Який формат обрати, залежить від каталогу та бюджету. Підкажемо на консультації"
+msgstr "Which format to choose depends on your catalog and budget. We'll advise you during the consultation"
+
+msgid "Реклама і магазин — від однієї команди"
+msgstr "Ads and store from one team"
+
+msgid "Якість фіду й картки товару впливає на результат реклами. Ми відповідаємо і за рекламу, і за магазин, тому правимо фід і розмітку прямо на сайті"
+msgstr "The quality of the feed and product pages affects ad results. We are responsible for both the ads and the store, so we fix the feed and markup right on the site"
+
+msgid "Правки у фіді та на сайті"
+msgstr "Feed and site fixes"
+
+msgid "Вносимо їх самі, без черги на іншого розробника"
+msgstr "We make them ourselves, without waiting for another developer"
+
+msgid "Магазини на нашому коді"
+msgstr "Stores built on our code"
+
+msgid "Якщо магазин створено в PrometeyLabs, виправляємо фід і розмітку напряму в коді сайту"
+msgstr "If the store was built by PrometeyLabs, we fix the feed and markup directly in the site code"
+
+msgid "Новий магазин"
+msgstr "New store"
+
+msgid "Якщо магазину ще немає, створимо його з урахуванням вимог Google Shopping"
+msgstr "If you don't have a store yet, we'll build one that meets Google Shopping requirements"
+
+msgid "Як ми працюємо?"
+msgstr "How do we work?"
+
+msgid "Проходите короткий тест або залишаєте номер"
+msgstr "You take a short quiz or leave your number"
+
+msgid "Консультація та перевірка магазину"
+msgstr "Consultation and store check"
+
+msgid "Безкоштовно консультуємо й дивимось, чи готові магазин і фід до Shopping"
+msgstr "We consult you for free and check whether the store and feed are ready for Shopping"
+
+msgid "Merchant Center і модерація"
+msgstr "Merchant Center and moderation"
+
+msgid "Готуємо фід, підключаємо акаунт, проходимо модерацію"
+msgstr "We prepare the feed, connect the account and pass moderation"
+
+msgid "Запускаємо кампанії Shopping або Performance Max за 3 робочі дні"
+msgstr "We launch Shopping or Performance Max campaigns in 3 business days"
+
+msgid "Показуємо замовлення та витрати на рекламу й покращуємо кампанії"
+msgstr "We show orders and ad spend and improve the campaigns"
+
+msgid "Акаунти — ваші"
+msgstr "The accounts are yours"
+
+msgid "Google Ads і Merchant Center створюємо на вас. Доступ до них маєте завжди"
+msgstr "We create Google Ads and Merchant Center in your name. You always have access to them"
+
+msgid "Рекламний бюджет ви сплачуєте безпосередньо Google. Наша робота оплачується окремо"
+msgstr "You pay the ad budget directly to Google. Our work is paid separately"
+
+msgid "Звіт про замовлення"
+msgstr "Order report"
+
+msgid "Показуємо замовлення, виручку та витрати на рекламу"
+msgstr "We show orders, revenue and ad spend"
+
+msgid "Статус товарів"
+msgstr "Product status"
+
+msgid "Показуємо, які товари схвалено, а які відхилено і чому"
+msgstr "We show which products are approved, which are disapproved and why"
+
+msgid "Merchant Center, фід, кампанії, відстеження"
+msgstr "Merchant Center, feed, campaigns, tracking"
+
+msgid "Супровід"
+msgstr "Ongoing management"
+
+msgid "Оптимізація фіду й кампаній, звіти"
+msgstr "Feed and campaign optimization, reports"
+
+msgid "*Рекламний бюджет сплачується напряму в Google і не входить у вартість. Точну суму надішлемо після короткого тесту"
+msgstr "*The ad budget is paid directly to Google and is not included in the price. We'll send the exact amount after a short quiz"
+
+msgid "Від чого залежить вартість?"
+msgstr "What affects the price?"
+
+msgid "Розмір каталогу"
+msgstr "Catalog size"
+
+msgid "Якість фіду"
+msgstr "Feed quality"
+
+msgid "Обсяг супроводу"
+msgstr "Scope of ongoing management"
+
+msgid "Підкажемо, що краще для вашого каталогу: Shopping, Performance Max чи обидва формати"
+msgstr "We'll tell you what works best for your catalog: Shopping, Performance Max or both formats"
+
+msgid "Часті питання про Google Shopping"
+msgstr "Google Shopping FAQ"
+
+msgid "Контекстна реклама Google Ads"
+msgstr "Google Ads search advertising"
+
+msgid "Налаштування й ведення реклами в пошуку Google"
+msgstr "Setup and management of Google Search ads"
+
+msgid "Аудит, семантика, контент і звіти з Search Console"
+msgstr "Audit, keywords, content and Search Console reports"
+
+msgid "Інтернет-магазин під ключ"
+msgstr "Turnkey online store"
+
+msgid "Дайте відповідь на 5 питань — після цього безкоштовно проконсультуємо й надішлемо розрахунок"
+msgstr "Answer 5 questions — then we'll advise you free of charge and send an estimate"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Подивимось, як рекламуються конкуренти у вашій категорії та які запити приводять покупців"
+msgstr "We will look at how competitors in your category advertise and which queries bring in buyers"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Замовте зворотний дзвінок"
+msgstr "Request a callback"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Залиште номер — передзвонимо й відповімо на ваші питання"
+msgstr "Leave your number — we'll call you back and answer your questions"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Напишіть нам — відповімо й безкоштовно проконсультуємо щодо реклами вашого магазину"
+msgstr "Message us — we will reply and give you a free consultation on advertising your store"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Відповісте на 5 питань за хвилину — надішлемо розрахунок і безкоштовно проконсультуємо"
+msgstr "Answer 5 questions in a minute — we'll send an estimate and advise you free of charge"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "На чому створено ваш магазин?"
+msgstr "What platform is your store built on?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Horoshop"
+msgstr "Horoshop"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Shopify"
+msgstr "Shopify"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "OpenCart"
+msgstr "OpenCart"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Створений у PrometeyLabs"
+msgstr "Built by PrometeyLabs"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Інша платформа або самописний"
+msgstr "Another platform or a custom build"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Магазину ще немає"
+msgstr "No store yet"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "До 100"
+msgstr "Up to 100"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "100–1 000"
+msgstr "100–1 000"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "1 000–10 000"
+msgstr "1 000–10 000"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Понад 10 000"
+msgstr "Over 10 000"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Що з Merchant Center?"
+msgstr "What is the status of Merchant Center?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Акаунта немає"
+msgstr "No account"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Акаунт є, але товари відхилено або акаунт заблоковано"
+msgstr "We have an account, but products were rejected or the account is suspended"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Акаунт є й працює"
+msgstr "The account exists and works"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Не знаю"
+msgstr "Not sure"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Яку рекламу в Google ви вже запускали?"
+msgstr "What Google ads have you already run?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Жодної"
+msgstr "None"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Пошукову рекламу"
+msgstr "Search ads"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Shopping або Performance Max, але вона не окупається"
+msgstr "Shopping or Performance Max, but it does not pay off"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Лише рекламу в соцмережах"
+msgstr "Social media ads only"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Можемо також створити інтернет-магазин, готовий до Google Shopping."
+msgstr "We can also build an online store that is ready for Google Shopping."
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Як ви відстежуєте замовлення: форми, дзвінки, месенджери?"
+msgstr "How do you track orders: forms, calls, messengers?"
+
+#: templates/pages/reklama-internet-magazynu.html
+msgid "Налаштування коштує від 200 €. Остаточна ціна залежить від кількості товарів, стану фіду й того, що вже підключено на сайті. Ведення після запуску — від 150 € на місяць. Рекламний бюджет ви оплачуєте Google окремо, зі свого акаунта."
+msgstr "Setup costs from €200. The final price depends on the number of products, the state of the feed and what is already connected on the site. Management after launch is from €150 a month. You pay the ad budget to Google separately, from your own account."

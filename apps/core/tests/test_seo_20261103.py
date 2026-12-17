@@ -19,6 +19,7 @@ INDEXABLE = (
     '/corporate-website-v2/', '/en/corporate-website-v2/',
     '/internet-shop-v2/', '/ru/internet-shop-v2/', '/en/internet-shop-v2/',
     '/kontekstna-reklama/', '/ru/kontekstna-reklama/', '/en/kontekstna-reklama/',
+    '/reklama-internet-magazynu/', '/ru/reklama-internet-magazynu/', '/en/reklama-internet-magazynu/',
     '/rozrobka-sajtiv/', '/ru/rozrobka-sajtiv/', '/en/rozrobka-sajtiv/',
     '/privacy/', '/ru/privacy/', '/en/privacy/', '/offer/', '/refund/', '/cookies/',
 )
