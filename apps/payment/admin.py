@@ -308,9 +308,9 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
         return obj.use_acquiring
 
 
-    @admin.display(description=_('Розбіжність суми'), boolean=True)
+    @admin.display(description=_('Розбіжність суми'))
     def mismatch_badge(self, obj):
-        return obj.monobank_amount_mismatch
+        return _('Перевірити оплату') if obj.monobank_amount_mismatch else '—'
 
     @admin.display(description=_('Підписка'))
     def subscription_badge(self, obj):
