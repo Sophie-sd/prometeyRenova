@@ -62,10 +62,83 @@ def _build_requisites_payload(requisites_rows: list, payment_link: PaymentLink) 
             continue
         label = row.get('label') or ''
         payload.append(f'{label}: {value}' if label else str(value))
-    if payment_link.description:
-        payload.append(f"{_('Призначення')}: {payment_link.description}")
+    purpose = payment_link.payment_purpose()
+    if purpose:
+        payload.append(f"{_('Призначення')}: {purpose}")
     payload.append(f"{_('Сума')}: {payment_link.final_amount_uah} UAH")
     return payload
+
+
+
+def _kop_from_uah(amount_uah) -> int:
+    value = Decimal(amount_uah).quantize(Decimal('0.01'))
+    return int((value * 100).to_integral_value())
+
+
+def _parse_minor_units(value):
+    """Повертає ціле число копійок або None, якщо значення некоректне."""
+    if value is None or isinstance(value, bool):
+        return None
+    try:
+        parsed = Decimal(str(value))
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+    if parsed != parsed.to_integral_value():
+        return None
+    return int(parsed)
+
+
+def _webhook_amount_problem(payload: dict, invoice: dict, expected_kop: int) -> str:
+    """
+    Порожній рядок — сума й валюта збігаються.
+    Інакше — текст розбіжності для менеджера.
+
+    За документацією monobank acquiring:
+    - amount — сума у мінімальних одиницях валюти (копійки);
+    - finalAmount — підсумкова сума у мінімальних одиницях, змінюється після оплати та повернень;
+    - ccy — валюта, 980 = гривня.
+    Для успішної оплати без повернення обидві суми мають дорівнювати сумі посилання.
+    """
+    def pick(key):
+        if key in payload and payload.get(key) is not None:
+            return payload.get(key)
+        if isinstance(invoice, dict) and key in invoice:
+            return invoice.get(key)
+        return None
+
+    amount = _parse_minor_units(pick('amount'))
+    final_amount = pick('finalAmount')
+    ccy = pick('ccy')
+    problems = []
+    if amount is None:
+        problems.append('у webhook немає коректної суми amount')
+    elif amount != expected_kop:
+        problems.append(f'amount={amount} коп., очікувалось {expected_kop} коп.')
+    if final_amount is not None:
+        final_parsed = _parse_minor_units(final_amount)
+        if final_parsed is None:
+            problems.append('finalAmount некоректний')
+        elif final_parsed != expected_kop:
+            problems.append(f'finalAmount={final_parsed} коп., очікувалось {expected_kop} коп.')
+    if ccy is not None:
+        try:
+            ccy_int = int(ccy)
+        except (TypeError, ValueError):
+            ccy_int = None
+        if ccy_int != 980:
+            problems.append(f'валюта ccy={ccy}, очікувалась 980 (UAH)')
+    return '; '.join(problems)
+
+
+def _record_mismatch(payment_link: PaymentLink, note: str) -> None:
+    payment_link.monobank_amount_mismatch = True
+    payment_link.monobank_mismatch_note = note[:2000]
+    payment_link.save(update_fields=['monobank_amount_mismatch', 'monobank_mismatch_note'])
+    logger.error(
+        'Monobank webhook amount/currency mismatch, not marking paid: link=%s %s',
+        payment_link.unique_id,
+        note,
+    )
 
 
 def _next_month_first(from_date: date) -> date:
@@ -125,6 +198,20 @@ def _handle_subscription_charge_webhook(
         return HttpResponseBadRequest('Unknown subscription charge reference')
 
     if status in ('success', 'paid'):
+        try:
+            expected_kop = _kop_from_uah(charge.amount_uah)
+        except (TypeError, ValueError, InvalidOperation):
+            expected_kop = None
+        problem = 'не вдалося визначити очікувану суму списання' if expected_kop is None else _webhook_amount_problem(
+            payload, payload.get('invoice') if isinstance(payload.get('invoice'), dict) else {}, expected_kop
+        )
+        if problem:
+            if charge.status != SubscriptionCharge.Status.SUCCESS:
+                charge.status = SubscriptionCharge.Status.FAILED
+                charge.error_message = f'Розбіжність суми Monobank: {problem}'[:2000]
+                charge.save(update_fields=['status', 'error_message'])
+            logger.error('Subscription charge %s amount mismatch: %s', charge_id, problem)
+            return JsonResponse({'ok': True})
         now = timezone.now()
         charge.status = SubscriptionCharge.Status.SUCCESS
         charge.monobank_invoice_id = invoice_id or ''
@@ -182,6 +269,8 @@ def payment_page(request: HttpRequest, unique_id):
         'requisites_rows': requisites_rows,
         'requisites_payload': requisites_payload,
         'has_bank_rows': has_bank_rows,
+        'acquiring_available': payment_link.acquiring_available(),
+        'payment_purpose': payment_link.payment_purpose(),
     })
 
 
@@ -198,7 +287,7 @@ def create_invoice(request: HttpRequest, unique_id):
     if payment_link.status in inactive_statuses or payment_link.is_expired():
         return render(request, 'payment/link_inactive.html', {'payment_link': payment_link})
 
-    if not payment_link.use_acquiring:
+    if not payment_link.acquiring_available():
         return HttpResponseBadRequest('Acquiring disabled for this payment link')
 
     validity = payment_link.duration_minutes * 60 if payment_link.duration_minutes else 3600
@@ -280,21 +369,37 @@ def monobank_webhook(request: HttpRequest):
         )
         return HttpResponseBadRequest('invoiceId mismatch')
 
-    if amount_kop is not None:
-        try:
-            expected_kop = int((payment_link.final_amount_uah * 100).to_integral_value())
-            if int(amount_kop) != expected_kop:
-                logger.warning(
-                    'Monobank webhook amount mismatch: link=%s expected=%s got=%s',
-                    payment_link.unique_id, expected_kop, amount_kop,
-                )
-        except (TypeError, ValueError, InvalidOperation):
-            pass
-
     if status in ('success', 'paid'):
+        try:
+            expected_kop = _kop_from_uah(payment_link.final_amount_uah)
+        except (TypeError, ValueError, InvalidOperation):
+            expected_kop = None
+        problem = ''
+        if expected_kop is None:
+            problem = 'не вдалося визначити очікувану суму посилання'
+        else:
+            problem = _webhook_amount_problem(payload, invoice, expected_kop)
+        if problem:
+            if payment_link.status == PaymentLink.Status.PAID:
+                logger.warning(
+                    'Monobank webhook mismatch on already paid link=%s: %s',
+                    payment_link.unique_id, problem,
+                )
+            else:
+                _record_mismatch(payment_link, problem)
+            return JsonResponse({'ok': True})
+        if payment_link.monobank_amount_mismatch:
+            payment_link.monobank_amount_mismatch = False
+            payment_link.monobank_mismatch_note = ''
+            payment_link.save(update_fields=['monobank_amount_mismatch', 'monobank_mismatch_note'])
+        already_paid = payment_link.status == PaymentLink.Status.PAID
         payment_link.mark_paid()
-        if payment_link.is_subscription:
+        if payment_link.is_subscription and not already_paid:
             _activate_subscription(payment_link, payload)
+        elif payment_link.is_subscription and already_paid:
+            # Повторний успішний webhook: картку зберігаємо, якщо її ще немає.
+            if not payment_link.card_token:
+                _activate_subscription(payment_link, payload)
     elif status in ('expired', 'reversed', 'failure'):
         if payment_link.status not in (PaymentLink.Status.PAID, PaymentLink.Status.DEACTIVATED):
             payment_link.status = PaymentLink.Status.EXPIRED

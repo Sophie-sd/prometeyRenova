@@ -105,6 +105,14 @@ def invoice_context(invoice) -> dict:
         'recipient_mfo': invoice.recipient_mfo_snapshot,
         'recipient_bank_edrpou': invoice.recipient_bank_edrpou_snapshot,
         'sign_name': _short_recipient_name(invoice.recipient_name_snapshot).replace(' ', '\u00a0'),
+        'is_tov': (invoice.recipient_entity_type_snapshot or 'fop') == 'tov',
+        'recipient_full_name': (
+            invoice.recipient_full_name_snapshot or invoice.recipient_name_snapshot
+        ),
+        'recipient_address': invoice.recipient_address_snapshot,
+        'recipient_tax_status': invoice.recipient_tax_status_snapshot,
+        'signer_position': invoice.recipient_signer_position_snapshot or 'Директор',
+        'signer_name': invoice.recipient_signer_name_snapshot,
     }
 
 

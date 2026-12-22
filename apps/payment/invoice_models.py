@@ -103,6 +103,14 @@ class Invoice(models.Model):
     recipient_mfo_snapshot = models.CharField(max_length=20, blank=True, default='')
     recipient_bank_edrpou_snapshot = models.CharField(max_length=20, blank=True, default='')
 
+    # Snapshot даних ТОВ. Для старих рахунків ФОП лишається «fop» і порожні поля.
+    recipient_entity_type_snapshot = models.CharField(max_length=3, blank=True, default='fop')
+    recipient_full_name_snapshot = models.CharField(max_length=500, blank=True, default='')
+    recipient_address_snapshot = models.CharField(max_length=500, blank=True, default='')
+    recipient_tax_status_snapshot = models.CharField(max_length=255, blank=True, default='')
+    recipient_signer_position_snapshot = models.CharField(max_length=100, blank=True, default='')
+    recipient_signer_name_snapshot = models.CharField(max_length=150, blank=True, default='')
+
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Створено'))
     updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Оновлено'))
     created_by = models.ForeignKey(
@@ -152,6 +160,12 @@ class Invoice(models.Model):
         self.recipient_bank_snapshot = (r.bank or '').strip()
         self.recipient_mfo_snapshot = (r.mfo or '').strip()
         self.recipient_bank_edrpou_snapshot = (r.bank_edrpou or '').strip()
+        self.recipient_entity_type_snapshot = (getattr(r, 'entity_type', '') or 'fop').strip() or 'fop'
+        self.recipient_full_name_snapshot = (getattr(r, 'full_name', '') or '').strip()
+        self.recipient_address_snapshot = (getattr(r, 'legal_address', '') or '').strip()
+        self.recipient_tax_status_snapshot = (getattr(r, 'tax_status_line', '') or '').strip()
+        self.recipient_signer_position_snapshot = (getattr(r, 'signer_position', '') or '').strip()
+        self.recipient_signer_name_snapshot = (getattr(r, 'signer_name', '') or '').strip()
 
     def recalculate_total(self):
         total = Decimal('0.00')
