@@ -15,8 +15,8 @@
     <!-- Клієнт -->
     <div class="pay-section pay-section--client">
         <p class="pay-client-name">{{ payment_link.client_name }}</p>
-        {% if payment_link.description %}
-        <p class="pay-client-desc">{{ payment_link.description }}</p>
+        {% if payment_purpose %}
+        <p class="pay-client-desc">{{ payment_purpose }}</p>
         {% endif %}
     </div>
 
@@ -139,16 +139,16 @@
             {% endfor %}
 
             <!-- Призначення платежу -->
-            {% if payment_link.description %}
+            {% if payment_purpose %}
             <div class="req-row">
                 <div class="req-info">
                     <span class="req-label">{% trans "Призначення платежу" %}</span>
-                    <span class="req-value">{{ payment_link.description }}</span>
+                    <span class="req-value">{{ payment_purpose }}</span>
                 </div>
                 <button type="button"
                         class="btn-copy-row"
                         data-copy
-                        data-copy-value="{{ payment_link.description }}"
+                        data-copy-value="{{ payment_purpose }}"
                         title="{% trans 'Скопіювати' %}"
                         aria-label="{% trans 'Скопіювати призначення платежу' %}"
                         aria-pressed="false">
@@ -223,7 +223,7 @@
     {% endif %}
 
     <!-- Еквайринг (перед інструкціями) -->
-    {% if payment_link.use_acquiring %}
+    {% if acquiring_available %}
     <div class="pay-section pay-section--action">
         <p class="pay-acquiring-title">{% trans "Або оплатіть онлайн" %}</p>
         <p class="pay-acquiring-sub">{% trans "Картка · Apple Pay · Google Pay · Monobank" %}</p>
@@ -245,7 +245,7 @@
     <!-- Інструкції (після еквайрингу) -->
     <div class="pay-section pay-section--instructions">
         <p class="section-label">{% trans "Як оплатити" %}</p>
-        {% if payment_link.use_acquiring %}
+        {% if acquiring_available %}
         <p class="instructions-text">
             {% blocktrans %}Оплату можна провести онлайн карткою, <strong>Apple Pay</strong> або <strong>Google Pay</strong>.
             Також доступний банківський переказ за реквізитами вище.

@@ -103,6 +103,7 @@
       white-space: nowrap;
     }
     .totals { width: 240px; margin-left: auto; }
+    .totals-tov { width: 380px; }
     .totals td { padding: 3px 0; white-space: nowrap; }
     .totals .label {
       color: #E86A17;
@@ -191,8 +192,15 @@
     <tr>
       <td class="party">
         <div class="section-label">Виконавець</div>
+        {% if is_tov %}
+        <div class="party-name">{{ recipient_full_name }}</div>
+        {% if recipient_ipn %}<div class="party-line">ЄДРПОУ {{ recipient_ipn }}</div>{% endif %}
+        {% if recipient_address %}<div class="party-line">{{ recipient_address }}</div>{% endif %}
+        {% if recipient_tax_status %}<div class="party-line">{{ recipient_tax_status }}</div>{% endif %}
+        {% else %}
         <div class="party-name">{{ recipient_name }}</div>
         {% if recipient_ipn %}<div class="party-line">РНОКПП {{ recipient_ipn }}</div>{% endif %}
+        {% endif %}
         {% if recipient_iban %}
         <div class="party-line">
           IBAN {{ recipient_iban }}{% if recipient_bank %} · {{ recipient_bank }}{% endif %}
@@ -236,9 +244,10 @@
     </tbody>
   </table>
 
-  <table class="totals">
+  <table class="totals{% if is_tov %} totals-tov{% endif %}">
     <tr>
       <td class="label">До сплати</td>
+      {% if is_tov %}<td class="value">Без ПДВ</td>{% endif %}
       <td class="value">{{ total_formatted }} грн</td>
     </tr>
   </table>
@@ -256,7 +265,11 @@
       </td>
       <td class="bottom-right" width="50%">
         <div class="section-label">Виконавець</div>
+        {% if is_tov %}
+        <p class="sign-row">{{ signer_position }}&nbsp;&nbsp;__________________{% if signer_name %}&nbsp;&nbsp;{{ signer_name }}{% endif %}</p>
+        {% else %}
         <p class="sign-row">{{ sign_name }}&nbsp;&nbsp;__________________</p>
+        {% endif %}
       </td>
     </tr>
   </table>

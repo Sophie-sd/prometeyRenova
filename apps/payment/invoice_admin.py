@@ -111,9 +111,13 @@ class InvoiceAdminForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if 'recipient' in self.fields:
-            self.fields['recipient'].queryset = RecipientProfile.objects.filter(
-                is_active=True
-            ).order_by('name')
+            from django.db.models import Q
+            current_id = getattr(self.instance, 'recipient_id', None)
+            if current_id:
+                qs = RecipientProfile.objects.filter(Q(is_active=True) | Q(pk=current_id))
+            else:
+                qs = RecipientProfile.objects.filter(is_active=True)
+            self.fields['recipient'].queryset = qs.order_by('name')
             self.fields['recipient'].label = _('Отримувач / Виконавець')
             self.fields['recipient'].empty_label = _('— оберіть отримувача —')
         if 'client_name' in self.fields:

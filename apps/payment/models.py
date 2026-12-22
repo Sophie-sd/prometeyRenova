@@ -32,8 +32,23 @@ class PaymentSettings(models.Model):
         return self.title or f'Payment Settings #{self.pk}'
 
 
+# РНОКПП ФОП Дмитренко Софії Дмитрівни (публічні реквізити сайту, футер).
+# Еквайринг дозволено лише цьому ФОП. Директор ТОВ теж Дмитренко, тому
+# перевіряємо і тип «ФОП», і точний податковий номер, а не прізвище.
+FOP_DMYTRENKO_TAX_ID = '3770706565'
+
+
+def normalize_tax_id(value) -> str:
+    return ''.join(ch for ch in str(value or '') if ch.isdigit())
+
+
 class RecipientProfile(models.Model):
-    """ФОП / юрособа — профіль отримувача платежу."""
+    """ФОП / ТОВ — профіль отримувача платежу."""
+
+    class EntityType(models.TextChoices):
+        FOP = 'fop', _('ФОП')
+        TOV = 'tov', _('ТОВ')
+
     name = models.CharField(max_length=255, verbose_name=_('Назва профілю'))
     recipient = models.CharField(max_length=255, verbose_name=_('Отримувач'))
     iban = models.CharField(max_length=100, verbose_name=_('IBAN'))
@@ -43,19 +58,111 @@ class RecipientProfile(models.Model):
     bank_edrpou = models.CharField(max_length=20, blank=True, default='', verbose_name=_('ЄДРПОУ Банку'))
     is_active = models.BooleanField(default=True, verbose_name=_('Активний'))
 
+    entity_type = models.CharField(
+        max_length=3,
+        choices=EntityType.choices,
+        default=EntityType.FOP,
+        verbose_name=_('Тип отримувача'),
+    )
+    full_name = models.CharField(
+        max_length=500,
+        blank=True,
+        default='',
+        verbose_name=_('Повна назва'),
+        help_text=_('Для ТОВ — повна юридична назва. Якщо порожньо, використовується поле «Отримувач».'),
+    )
+    legal_address = models.CharField(
+        max_length=500,
+        blank=True,
+        default='',
+        verbose_name=_('Юридична адреса'),
+    )
+    signer_position = models.CharField(
+        max_length=100,
+        blank=True,
+        default='',
+        verbose_name=_('Підписант: посада'),
+    )
+    signer_name = models.CharField(
+        max_length=150,
+        blank=True,
+        default='',
+        verbose_name=_('Підписант: ПІБ'),
+        help_text=_('Наприклад: Дмитренко С.Д.'),
+    )
+    tax_status_line = models.CharField(
+        max_length=255,
+        blank=True,
+        default='',
+        verbose_name=_('Податковий статус'),
+        help_text=_('Рядок для рахунка від ТОВ. Можна змінити, якщо зміниться система оподаткування.'),
+    )
+    card_payment_allowed = models.BooleanField(
+        default=False,
+        verbose_name=_('Дозволена оплата карткою (еквайринг)'),
+        help_text=_('Еквайринг можна увімкнути лише для ФОП Дмитренко. Для інших отримувачів — лише переказ на рахунок.'),
+    )
+
     class Meta:
         ordering = ['name']
-        verbose_name = _('Профіль отримувача (ФОП)')
-        verbose_name_plural = _('Профілі отримувачів (ФОП)')
+        verbose_name = _('Профіль отримувача')
+        verbose_name_plural = _('Профілі отримувачів')
 
     def __str__(self):
         return self.name
 
+    @property
+    def is_tov(self) -> bool:
+        return self.entity_type == self.EntityType.TOV
+
+    def is_fop_dmytrenko(self) -> bool:
+        return (
+            self.entity_type == self.EntityType.FOP
+            and normalize_tax_id(self.ipn) == FOP_DMYTRENKO_TAX_ID
+        )
+
+    def acquiring_allowed(self) -> bool:
+        """Картка доступна лише якщо ознаку ввімкнено і профіль — ФОП Дмитренко."""
+        return bool(self.card_payment_allowed) and self.is_fop_dmytrenko()
+
+    def clean(self):
+        super().clean()
+        if self.card_payment_allowed and not self.is_fop_dmytrenko():
+            raise ValidationError({
+                'card_payment_allowed': _(
+                    'Оплату карткою (еквайринг) можна увімкнути лише для ФОП Дмитренко '
+                    '(тип «ФОП» і РНОКПП цього ФОП). Для інших отримувачів, зокрема '
+                    'ФОП Боніславський і ТОВ, доступний лише переказ на рахунок.'
+                ),
+            })
+
+    def save(self, *args, **kwargs):
+        # Захист і поза адмінкою: перейменування чи зміна типу не вмикають картку.
+        if self.card_payment_allowed and not self.is_fop_dmytrenko():
+            raise ValidationError({
+                'card_payment_allowed': _(
+                    'Оплату карткою (еквайринг) можна увімкнути лише для ФОП Дмитренко '
+                    '(тип «ФОП» і РНОКПП цього ФОП). Для інших отримувачів, зокрема '
+                    'ФОП Боніславський і ТОВ, доступний лише переказ на рахунок.'
+                ),
+            })
+        super().save(*args, **kwargs)
+
     def as_requisites_rows(self) -> list:
+        if self.is_tov:
+            recipient_value = (self.full_name or self.recipient or '').strip()
+            tax_label = 'ЄДРПОУ'
+        else:
+            recipient_value = self.recipient
+            tax_label = 'ІПН/ЄДРПОУ'
         fields = [
-            ('Отримувач',    self.recipient,   True),
+            ('Отримувач',    recipient_value,  True),
             ('IBAN',         self.iban,         True),
-            ('ІПН/ЄДРПОУ',  self.ipn,          True),
+            (tax_label,      self.ipn,          True),
+        ]
+        if self.is_tov and self.legal_address:
+            fields.append(('Адреса', self.legal_address, True))
+        fields += [
             ('Банк',         self.bank,         False),
             ('МФО',          self.mfo,          False),
             ('ЄДРПОУ Банку', self.bank_edrpou,  False),
@@ -90,7 +197,7 @@ class PaymentLink(models.Model):
         RecipientProfile,
         on_delete=models.SET_NULL,
         null=True, blank=True,
-        verbose_name=_('Отримувач (ФОП)'),
+        verbose_name=_('Отримувач'),
         related_name='payment_links',
     )
     company_info = models.TextField(blank=True, default='', verbose_name=_('Реквізити (авто з профілю)'))
@@ -134,6 +241,16 @@ class PaymentLink(models.Model):
     monobank_invoice_id = models.CharField(max_length=128, blank=True, default='')
     monobank_invoice_url = models.URLField(blank=True, default='')
     payment_processed_at = models.DateTimeField(blank=True, null=True)
+
+    monobank_amount_mismatch = models.BooleanField(
+        default=False,
+        verbose_name=_('Розбіжність суми Monobank'),
+    )
+    monobank_mismatch_note = models.TextField(
+        blank=True,
+        default='',
+        verbose_name=_('Деталі розбіжності Monobank'),
+    )
 
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Створено'))
     updated_at = models.DateTimeField(auto_now=True, verbose_name=_('Оновлено'))
@@ -210,6 +327,39 @@ class PaymentLink(models.Model):
         self.status = self.Status.PAID
         self.payment_processed_at = timezone.now()
         self.save(update_fields=['status', 'payment_processed_at'])
+
+
+    def acquiring_available(self) -> bool:
+        """Чи показувати й приймати оплату карткою для цього посилання."""
+        if not self.use_acquiring or not self.recipient_id:
+            return False
+        return self.recipient.acquiring_allowed()
+
+    def payment_purpose(self) -> str:
+        """Призначення платежу. Для ТОВ додає «Без ПДВ», якщо його ще немає."""
+        text = (self.description or '').strip()
+        recipient = self.recipient if self.recipient_id else None
+        if recipient is not None and recipient.is_tov and text:
+            if 'без пдв' not in text.lower():
+                text = f'{text.rstrip(",. ")}, Без ПДВ'
+        return text
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        recipient = self.recipient if self.recipient_id else None
+        allowed = bool(recipient and recipient.acquiring_allowed())
+        if self.use_acquiring and not allowed:
+            errors['use_acquiring'] = _(
+                'Оплата карткою доступна лише для отримувача ФОП Дмитренко. '
+                'Для цього отримувача залиште лише переказ на рахунок.'
+            )
+        if self.is_subscription and not allowed:
+            errors['is_subscription'] = _(
+                'Підписка з оплатою карткою доступна лише для отримувача ФОП Дмитренко.'
+            )
+        if errors:
+            raise ValidationError(errors)
 
 
 class PaymentLinkFile(models.Model):

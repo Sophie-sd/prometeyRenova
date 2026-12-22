@@ -34,7 +34,7 @@ class PaymentSettingsAdmin(UnfoldModelAdmin):
 
 @admin.register(RecipientProfile)
 class RecipientProfileAdmin(UnfoldModelAdmin):
-    list_display = ('name', 'recipient', 'iban', 'ipn', 'bank', 'is_active')
+    list_display = ('name', 'entity_type', 'recipient', 'iban', 'ipn', 'bank', 'is_active', 'card_payment_allowed')
     list_editable = ('is_active',)
     search_fields = ('name', 'recipient', 'iban')
     list_filter_sheet = False
@@ -45,7 +45,24 @@ class RecipientProfileAdmin(UnfoldModelAdmin):
         (_('Реквізити'), {
             'fields': ('recipient', 'iban', 'ipn', 'bank', 'mfo', 'bank_edrpou'),
         }),
+        (_('ТОВ та оплата карткою'), {
+            'fields': (
+                'entity_type', 'full_name', 'legal_address',
+                'signer_position', 'signer_name', 'tax_status_line',
+                'card_payment_allowed',
+            ),
+            'description': _(
+                'Оплату карткою (еквайринг) можна увімкнути лише для ФОП Дмитренко. '
+                'Для інших отримувачів доступний лише переказ на рахунок.'
+            ),
+        }),
     )
+
+
+
+def models_q_active_or_current(current_id):
+    from django.db.models import Q
+    return Q(is_active=True) | Q(pk=current_id)
 
 
 # ── PaymentLink form ───────────────────────────────────────────────────────
@@ -77,6 +94,42 @@ class PaymentLinkAdminForm(forms.ModelForm):
         ):
             self.initial['use_acquiring'] = False
             self.fields['use_acquiring'].initial = False
+
+        if 'recipient' in self.fields:
+            qs = RecipientProfile.objects.filter(is_active=True)
+            current_id = getattr(self.instance, 'recipient_id', None)
+            if current_id:
+                qs = RecipientProfile.objects.filter(
+                    models_q_active_or_current(current_id)
+                )
+            self.fields['recipient'].queryset = qs.order_by('name')
+            self.fields['recipient'].label = _('Отримувач')
+
+        if 'description' in self.fields:
+            self.fields['description'].help_text = _(
+                'Що саме замовлено. Це поле використовується як призначення платежу — '
+                'клієнт зможе його скопіювати. Для ТОВ: «Оплата за Договором № N від '
+                'ДД.ММ.РРРР р., аванс 50%» або «залишок 50%». «Без ПДВ» додається автоматично.'
+            )
+
+    def clean(self):
+        cleaned = super().clean()
+        recipient = cleaned.get('recipient')
+        allowed = bool(recipient and recipient.acquiring_allowed())
+        if cleaned.get('use_acquiring') and not allowed:
+            self.add_error(
+                'use_acquiring',
+                _(
+                    'Оплата карткою доступна лише для отримувача ФОП Дмитренко. '
+                    'Для цього отримувача залиште лише переказ на рахунок.'
+                ),
+            )
+        if cleaned.get('is_subscription') and not allowed:
+            self.add_error(
+                'is_subscription',
+                _('Підписка з оплатою карткою доступна лише для отримувача ФОП Дмитренко.'),
+            )
+        return cleaned
 
 
 # ── PaymentLink inline ─────────────────────────────────────────────────────
@@ -164,7 +217,7 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
     list_filter_sheet = False
     list_display = (
         'client_name', 'recipient', 'amount', 'currency', 'amount_uah_display',
-        'status', 'subscription_badge', 'acquiring_enabled', 'created_at_compact',
+        'status', 'subscription_badge', 'acquiring_enabled', 'mismatch_badge', 'created_at_compact',
         'client_link_cell',
     )
     list_filter = (
@@ -181,6 +234,7 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
         'first_opened_at', 'expires_at',
         'monobank_invoice_id', 'monobank_invoice_url', 'payment_processed_at',
         'subscription_status', 'card_token', 'next_charge_date', 'last_charged_at',
+        'monobank_amount_mismatch', 'monobank_mismatch_note',
     )
     inlines = [PaymentLinkFileInline, SubscriptionChargeInline]
     actions = [
@@ -201,7 +255,7 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
         (_('Отримувач платежу'), {
             'fields': ('recipient', 'company_info'),
             'description': _(
-                'Оберіть профіль ФОП — реквізити на сторінці підставляться автоматично. '
+                'Оберіть активний профіль отримувача — реквізити на сторінці підставляться автоматично. '
                 'Поле «Реквізити» нижче — тільки для перегляду.'
             ),
         }),
@@ -235,6 +289,7 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
             'fields': (
                 'first_opened_at', 'expires_at', 'payment_processed_at',
                 'monobank_invoice_id', 'monobank_invoice_url',
+                'monobank_amount_mismatch', 'monobank_mismatch_note',
             ),
             'classes': ('collapse',),
         }),
@@ -251,6 +306,11 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
     @admin.display(description=_('Еквайринг'), boolean=True)
     def acquiring_enabled(self, obj):
         return obj.use_acquiring
+
+
+    @admin.display(description=_('Розбіжність суми'), boolean=True)
+    def mismatch_badge(self, obj):
+        return obj.monobank_amount_mismatch
 
     @admin.display(description=_('Підписка'))
     def subscription_badge(self, obj):
@@ -392,8 +452,13 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
 
         svc = MonobankSubscriptionService()
         success_count = failed_count = pending_count = 0
+        blocked_count = 0
 
-        for pl in eligible:
+        for pl in eligible.select_related('recipient'):
+            recipient = pl.recipient if pl.recipient_id else None
+            if not (recipient and recipient.acquiring_allowed()):
+                blocked_count += 1
+                continue
             charge = SubscriptionCharge.objects.create(
                 source_payment=pl,
                 amount_uah=pl.final_amount_uah,
@@ -440,6 +505,8 @@ class PaymentLinkAdmin(UnfoldModelAdmin):
             parts.append(_('В обробці: %(n)s') % {'n': pending_count})
         if failed_count:
             parts.append(_('Помилок: %(n)s') % {'n': failed_count})
+        if blocked_count:
+            parts.append(_('Пропущено, бо оплата карткою недоступна для отримувача: %(n)s') % {'n': blocked_count})
         level = 'error' if failed_count and not success_count and not pending_count else 'success'
         self.message_user(request, ' | '.join(parts) or _('Немає результатів'), level=level)
 
